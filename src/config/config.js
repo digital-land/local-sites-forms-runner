@@ -117,13 +117,13 @@ export const config = convict({
   ordnanceSurveyApiKey: {
     doc: 'ordnanceSurveyApiKey',
     format: String,
-    default: 'BEBbo3tjR4TXuAW055dBAiwDpTHVfxXB',
+    default: 'ORDNANCE_SURVEY_API_KEY',
     env: 'ORDNANCE_SURVEY_API_KEY'
   },
   ordnanceSurveyApiSecret: {
     doc: 'ordnanceSurveyApiSecret',
     format: String,
-    default: 'SGKOpeKb0FYztvfp',
+    default: 'ORDNANCE_SURVEY_API_SECRET',
     env: 'ORDNANCE_SURVEY_API_SECRET'
   },
   session: {
