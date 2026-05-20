@@ -1,0 +1,29 @@
+{% extends 'layouts/page.njk' %}
+
+
+{% block content %}
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <h1 class="govuk-heading-m">Planning constraints</h1>
+       <div id="event-name-hint" class="govuk-hint">
+        Planning constraints might limit how you can develop or use the site
+      </div>
+
+      <h2>Constraints retrieved from the PDP API</h2>
+        <ul class="govuk-list govuk-list--bullet">
+        {% for item in data.payload %}
+          <li>{{ item.name }} -- {{ item.company }} -- {{ item.email }} -- {{ item.country }} </li>
+        {% else %}
+          <li>This would display if the 'item' collection were empty</li>
+        {% endfor %}
+        </ul>
+
+
+
+    </div>
+  </div>
+{% endblock %}

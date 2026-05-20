@@ -1,0 +1,348 @@
+{
+  "engine": "V2",
+  "name": "Call to sites",
+  "pages": [
+    {
+      "path": "/on-behalf-of-someone-else",
+      "title": "Are you submitting this site on behalf of someone else?",
+      "components": [
+        {
+          "type": "YesNoField",
+          "name": "behalfOfSomeoneElse",
+          "title": "Are you submitting this site on behalf of someone else?",
+          "hint": "Answer 'No' if you are submitting this site on behalf of your employer.",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363"
+        },
+        {
+          "type": "Html",
+          "name": "moreInfo",
+          "title": "More information",
+          "content": "<details class=\"govuk-details\"><summary class=\"govuk-details__summary\"><span class=\"govuk-details__summary-text\">More information</span></summary><div class=\"govuk-details__text\">We'll use this information to make sure we ask you for the correct information.</div></details>",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761364"
+        }
+      ],
+       "next": [
+        {
+          "path": "/submitting-organisation"
+        }
+      ],
+      "id": "a4e63a6f-f107-4bb0-8bb1-a64331822422"
+    },
+    {
+      "path": "/submitting-organisation",
+      "title": "",
+      "components": [
+         {
+          "type": "RadiosField",
+          "title": "Which of the following best describes the person you are submitting on behalf of?",
+          "name": "DyfjJC",
+          "shortDescription": "Type of organisation",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
+        }
+      ],
+      "condition": "6696addd-8827-4a71-9241-69679c7bf444"
+    },
+    {
+      "path": "/submitting-yourself",
+      "title": "",
+      "components": [
+        {
+          "type": "RadiosField",
+          "title": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
+          "name": "DyfjJC",
+          "shortDescription": "Type of person",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72499-c881-44e4-b212-f7865f5fc69a"
+        }
+      ],
+      "condition": "6696addd-8827-4a71-9241-69679c7bf888"
+    },
+    {
+      "path": "/connection-to-site",
+      "title": "",
+      "components": [
+        {
+          "type": "RadiosField",
+          "title": "What is your connection to the site?",
+          "name": "DyfjCS",
+          "shortDescription": "Connection to site",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a1",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
+        }
+      ]
+    },
+    {
+      "path": "/their-contact-details",
+      "title": "Their contact details",
+      "components": [
+           {
+          "type": "Html",
+          "name": "moreInfo",
+          "title": "More information",
+          "content": "<div class=\"govuk-hint\">Their contact details will not be shared with anyone else or published</div>",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e711364"
+          },
+          {
+            "type": "TextField",
+            "title": "Title",
+            "name": "DyfjAF",
+            "shortDescription": "Title",
+            "hint": "",
+            "options": {
+              "required": false
+            },
+            "schema": {},
+            "id": "3dd72499-c881-44e4-b211-f7865f5fc69b"
+          },
+          {
+            "type": "TextField",
+            "title": "First name",
+            "name": "DyfjAG",
+            "shortDescription": "First name",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd72499-c881-44e4-b211-f7865f5fc69c"
+          },
+          {
+            "type": "TextField",
+            "title": "Last name",
+            "name": "DyfjAA",
+            "shortDescription": "Last name",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd72499-c881-44e4-b211-f7865f5fc69d"
+          },
+          {
+            "type": "TextField",
+            "title": "Organisation",
+            "name": "DyfaAA",
+            "shortDescription": "Organisation",
+            "options": {
+              "required": false
+            },
+            "schema": {},
+            "id": "3dd72499-c881-41e4-b211-f7865f5fc69d"
+          },
+          {
+            "type": "TelephoneNumberField",
+            "name": "DyfaAI",
+            "title": "Phone number",
+            "hint": "",
+            "shortDescription": "Telephone number",
+            "options": {
+               "required": true
+            },
+            "schema": {},
+            "id": "3dd72499-c881-44e4-b211-f1865f5fc69d"
+          },
+          {
+            "type": "EmailAddressField",
+            "title": "Email address",
+            "name": "DyfjAH",
+            "shortDescription": "Email address",
+            "hint": "",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd72499-c881-44e4-b211-f7865f5fa61d"
+          }
+      ]
+    },
+    {
+      "path": "/find-the-site",
+      "title": "Find the site",
+      "components": [
+        {
+          "type": "UkAddressField",
+          "title": "Find the site",
+          "name": "DzfjCS",
+          "shortDescription": "Site location",
+          "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
+          "options": {
+            "usePostcodeLookup": true,
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72419-c881-44e4-b212-f7865f5fc69b"
+        }
+      ]
+    },
+    {
+      "path": "/find-the-new-site",
+      "title": "Find the new site",
+      "components": [
+        {
+          "type": "LatLongField",
+          "title": "Find the new site",
+          "name": "DzYjCS",
+          "shortDescription": "Site location",
+          "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72419-c181-44e4-b212-f7865f5fc69b"
+        }
+      ]
+    },
+    {
+      "path": "/which-constraints-apply",
+      "title": "Which constraints apply?",
+      "controller": "ConstraintsPageController",
+      "components": [
+        {
+          "type": "Html",
+          "name": "moreInfo",
+          "title": "More information",
+          "content": "",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4add-8ae2-737f8e761364"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331822422"
+    },
+    {
+      "path": "/summary",
+      "title": "Check your answers",
+      "controller": "SummaryPageController"
+    }
+  ],
+  "lists": [
+        {
+      "title": "List for question DyfjJC",
+      "name": "fXiZrL",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
+          "text": "Private individual",
+          "value": "Private individual"
+        },
+        {
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3360",
+          "text": "Company",
+          "value": "Company"
+        },
+        {
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448023",
+          "text": "Charity",
+          "value": "Charity"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175295",
+          "text": "Public sector organisation",
+          "value": "Public sector organisation"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
+          "text": "Parish or community council",
+          "value": "Parish or community council"
+        }
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a0"
+    },
+    {
+      "title": "List for question DyfjCS",
+      "name": "fXiZlR",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Land owner",
+          "value": "Land owner"
+        },
+        {
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Property owner",
+          "value": "Property owner"
+        },
+        {
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
+          "text": "Developer",
+          "value": "Developer"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
+          "text": "Commericial or business operator",
+          "value": "Commericial or business operator"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175297",
+          "text": "Local resident",
+          "value": "Local resident"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
+          "text": "Community group",
+          "value": "Community group"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
+          "text": "Other",
+          "value": "Other"
+        }
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a1"
+    }
+  ],
+  "sections": [],
+  "conditions": [
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318221ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363",
+          "operator": "is",
+          "value": false,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "Yes, has been convicted of a wildlife-related or animal welfare offence",
+      "id": "6696addd-8827-4a71-9241-69679c7bf444"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318221ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "No, has not been convicted of a wildlife-related or animal welfare offence",
+      "id": "6696addd-8827-4a71-9241-69679c7bf888"
+    }
+  ],
+  "schema": 2
+}
