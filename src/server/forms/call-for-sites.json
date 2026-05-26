@@ -232,6 +232,344 @@
       "id": "a4e63a1f-f107-4bb0-8bb1-a64331822422"
     },
     {
+      "path": "/no-constraints",
+      "title": "",
+      "components": [
+       {
+          "type": "YesNoField",
+          "name": "noConstraints",
+          "title": "Do you know of any constraints on your site?",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821422"
+    },
+    {
+      "path": "/explain-constraints",
+      "title": "Explain what these constraints are and how you plan to deal with them",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "explainConstraints",
+          "title": "Explain what these constraints are and how you plan to deal with them",
+          "hint": "",
+          "options": {
+            "required": true,
+            "maxWords": 750
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-731f8e761313"
+        }
+      ],
+      "id": "a4e63a1f-f106-4bb0-8bb1-a64331821422",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf111"
+    },
+    {
+      "path": "/what-is-site-currently-used-for",
+      "title": "What is the site currently used for?",
+      "components": [
+       {
+          "type": "CheckboxesField",
+          "name": "currentSiteUsage",
+          "title": "What is the site currently used for?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011b0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e771313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821322",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf333"
+    },
+    {
+      "path": "/existing-uses-of-site-with-lease",
+      "title": "Are there existing uses on this site with a lease?",
+      "components": [
+       {
+          "type": "RadiosField",
+          "name": "existingUseOfSiteWithLease",
+          "title": "Are there existing uses on this site with a lease?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8a761313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a54331821322"
+    },
+    {
+      "path": "/how-many-jobs-will-this-create",
+      "title": "How many jobs will this site create?",
+      "components": [
+       {
+          "type": "NumberField",
+          "name": "jobsCreated",
+          "title": "How many jobs will this site create?",
+          "hint": "State how many permanent jobs the site will create when completed.",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-767f8a761313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a54331811322"
+    },
+    {
+      "path": "/site-used-for-multiple-developments",
+      "title": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
+      "components": [
+       {
+          "type": "RadiosField",
+          "name": "siteUsedForMultipleDevelopments",
+          "title": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-717f8a761313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a24331811322"
+    },
+    {
+      "path": "/site-multiple-owners",
+      "title": "Does the site have multiple land owners?",
+      "components": [
+       {
+          "type": "RadiosField",
+          "name": "siteMultipleOwners",
+          "title": "Does the site have multiple land owners?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f4a761313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a23331811322"
+    },
+    {
+      "path": "/site-multiple-owners-name-and-address",
+      "title": "Name and address of the site owners",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "siteMultipleOwnersAddress",
+          "title": "Name and address of the site owners",
+          "hint": "",
+          "options": {
+            "required": true,
+            "maxWords": 250
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb1-4cdd-8ae2-737f4a761313"
+        }
+      ],
+      "id": "a4e13a1f-f107-4bb0-8bb1-a21131811322",
+      "condition": "6696addd-8827-4a71-9141-69679c7bf333"
+    },
+    {
+      "path": "/any-site-access-issues",
+      "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
+      "components": [
+       {
+          "type": "YesNoField",
+          "name": "anySiteAccessIssues",
+          "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cad-8ae2-737f8e761313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-5bb1-a64331821422"
+    },
+    {
+      "path": "/existing-vehicle-access-to-site",
+      "title": "Is there existing vehicle access to and from the public highway?",
+      "components": [
+       {
+          "type": "RadiosField",
+          "name": "existingVehicleAccess",
+          "title": "Is there existing vehicle access to and from the public highway?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c1",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cad-8ae2-737f4a761313"
+        }
+      ],
+      "id": "a4e63a1f-f207-4bb0-8bb1-a23331811322"
+    },
+    {
+      "path": "/contamination-or-pollution-constraints",
+      "title": "",
+      "components": [
+       {
+          "type": "YesNoField",
+          "name": "contaminationOrPollutionConstraints",
+          "title": "Does the site have any contamination or pollution constraints?",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb1-4cad-8ae2-737f4a761313"
+        }
+      ],
+      "id": "a4e61a1f-f207-4bb0-8bb1-a23331811322"
+    },
+    {
+      "path": "/dangerous-substances-on-site",
+      "title": "",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "dangerousSubstancesOnSite",
+          "title": "Explain what dangerous substances are present at this site?",
+          "hint": "Find out if your site is covered by the Control of Major Accident Hazards (COMAH) regulations.",
+          "options": {
+            "required": true,
+            "maxWords": 750
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb1-4cad-4ae2-737f4a761313"
+        }
+      ],
+      "id": "a4e61a1f-f207-4bb0-9bb1-a23331811322"
+    },
+    {
+      "path": "/any-of-these-constraints-apply",
+      "title": "",
+      "components": [
+       {
+          "type": "CheckboxesField",
+          "name": "anyOfTheseConstraintsApply",
+          "title": "Does the site have any of these constraints?",
+          "hint": "",
+          "list": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a4e61a1f-f207-4bb0-9bb1-a23431811322"
+    },
+    {
+      "path": "/provide-details-of-constraints",
+      "title": "",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "provideDetailsOfConstraints",
+          "title": "Provide details of the constraints?",
+          "hint": "",
+          "options": {
+            "required": true,
+            "maxWords": 250
+          },
+          "schema": {},
+          "id": "5675fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a4e73a1f-f207-4bb0-9bb1-a23431811322"
+    },
+     {
+      "path": "/has-the-site-been-marketed",
+      "title": "",
+      "components": [
+       {
+          "type": "YesNoField",
+          "name": "hasTheSiteBeenMarketed",
+          "title": "Has the site been marketed?",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5683fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a4e10a1f-f207-4bb0-9bb1-a23431811322"
+    },
+    {
+      "path": "/site-ready-for-development",
+      "title": "",
+      "components": [
+       {
+          "type": "DatePartsField",
+          "name": "siteReadyForDevelopment",
+          "title": "When do you expect the site to be ready for development?",
+          "hint": "If you do not know the day of completion, enter 01.",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5664fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a4e10a1f-f207-4bb0-9bb1-a23412811322"
+    },
+    {
+      "path": "/site-development-complete",
+      "title": "",
+      "components": [
+       {
+          "type": "DatePartsField",
+          "name": "siteDevelopmentComplete",
+          "title": "When do you expect the development to be complete?",
+          "hint": "If you do not know the day of completion, enter 01.",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5643fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a4e62a1f-f207-4bb0-9bb1-a23431811322"
+    },
+    {
+      "path": "/additional-comments",
+      "title": "",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "additionalComments",
+          "title": "Provide any additional comments you want to make about the site",
+          "hint": "Tell us if there's anything else you'd like us to know about this site, and the use or uses you have suggested for it.",
+          "options": {
+            "required": true,
+            "maxWords": 750
+          },
+          "schema": {},
+          "id": "5661fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a2e61a1f-f207-4bb0-9bb1-a23431811322"
+    },
+    {
       "path": "/summary",
       "title": "Check your answers",
       "controller": "SummaryPageController"
@@ -313,6 +651,155 @@
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a1"
+    },
+    {
+      "title": "List for question existingUseOfSiteWithLease",
+      "name": "fXiXlR",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Yes",
+          "value": "Yes"
+        },
+        {
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "No",
+          "value": "No"
+        },
+        {
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
+          "text": "Don't know",
+          "value": "Don't know"
+        }
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c0"
+    },
+    {
+      "title": "List for question existingVehicleAccess",
+      "name": "fXaXlR",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Yes",
+          "value": "Yes"
+        },
+        {
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "No",
+          "value": "No"
+        },
+        {
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
+          "text": "New access will be provided",
+          "value": "New access will be provided"
+        }
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c1"
+    },
+    {
+      "title": "List for question currentSiteUsage",
+      "name": "fXiZqQ",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Class B2: General industry",
+          "value": "Class B2: General industry"
+        },
+        {
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Class B8: Storage and distribution",
+          "value": "Class B8: Storage and distribution"
+        },
+        {
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
+          "text": "Class C1: Hotels",
+          "value": "Class C1: Hotels"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
+          "text": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes",
+          "value": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175297",
+          "text": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres",
+          "value": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
+          "text": "Class C3: Dwelling-houses",
+          "value": "Class C3: Dwelling-houses"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
+          "text": "Class C4: Houses in multiple occupation",
+          "value": "Class C4: Houses in multiple occupation"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175237",
+          "text": "Class E: Commercial, business and service",
+          "value": "Class E: Commercial, business and service"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175247",
+          "text": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries",
+          "value": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175257",
+          "text": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation",
+          "value": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175267",
+          "text": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list",
+          "value": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list"
+        },
+        {
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175277",
+          "text": "Undeveloped land",
+          "value": "Undeveloped land"
+        }
+
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011b0"
+    },
+    {
+      "title": "List for question any of these constraints apply",
+      "name": "fHiZqQ",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579725-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?",
+          "value": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?"
+        },
+        {
+          "id": "81193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?",
+          "value": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?"
+        },
+        {
+          "id": "3fd4a32f-dd9c-4507-b773-ede566448022",
+          "text": "The site cannot be connected to existing utilities, for example sewers, electricity, gas and broadband",
+          "value": "The site cannot be connected to existing utilities, for example sewers, electricity, gas and broadband"
+        },
+        {
+          "id": "3fd4a22f-dd9c-4507-b773-ede566448022",
+          "text": "Don't know",
+          "value": "Don't know"
+        },
+        {
+          "id": "3fd4a12f-dd9c-4507-b773-ede566448022",
+          "text": "None of the above",
+          "value": "None of the above"
+        }
+
+      ],
+      "id": "f3cd1116-3d94-463c-92b0-3f6cac3011b0"
     }
   ],
   "sections": [],
@@ -327,7 +814,7 @@
           "type": "BooleanValue"
         }
       ],
-      "displayName": "Yes, has been convicted of a wildlife-related or animal welfare offence",
+      "displayName": "Yes, submitting on behalf of someone else",
       "id": "6696addd-8827-4a71-9241-69679c7bf444"
     },
     {
@@ -340,9 +827,49 @@
           "type": "BooleanValue"
         }
       ],
-      "displayName": "No, has not been convicted of a wildlife-related or animal welfare offence",
+      "displayName": "No, not submitting on behalf of someone else",
       "id": "6696addd-8827-4a71-9241-69679c7bf888"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318226ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "No, constraints apply to the site",
+      "id": "6696addd-8827-4a71-9241-69679c7bf111"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a743318229ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313",
+          "operator": "is",
+          "value": false,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "Yes, constraints apply to the site",
+      "id": "6696addd-8827-4a71-9241-69679c7bf333"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a723318229ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f4a761313",
+          "operator": "is",
+          "value": "Yes",
+          "type": "StringValue"
+        }
+      ],
+      "displayName": "Yes, site has owners name and address",
+      "id": "6696addd-8827-4a71-9141-69679c7bf333"
     }
+   
   ],
   "schema": 2
 }

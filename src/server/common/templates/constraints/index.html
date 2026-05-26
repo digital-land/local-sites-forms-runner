@@ -1,4 +1,5 @@
 {% extends 'layouts/page.njk' %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
 
 
 {% block content %}
@@ -13,16 +14,46 @@
         Planning constraints might limit how you can develop or use the site
       </div>
 
-      <h2>Constraints retrieved from the PDP API</h2>
-        <ul class="govuk-list govuk-list--bullet">
-        {% for item in data.payload %}
-          <li>{{ item.name }} -- {{ item.company }} -- {{ item.email }} -- {{ item.country }} </li>
-        {% else %}
-          <li>This would display if the 'item' collection were empty</li>
-        {% endfor %}
-        </ul>
+      <div class="govuk-warning-text">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <strong class="govuk-warning-text__text">
+          <span class="govuk-visually-hidden">Warning</span>
+            The data is only for demonstration purposes.
+        </strong>
+      </div>
 
+      <h2>Constraints retrieved from www.planning.data.gov.uk for latitude=51.5074 & longitude=-0.1278</h2>
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Constraints</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Name</th>
+              <th scope="col" class="govuk-table__header">Prefix</th>
+              <th scope="col" class="govuk-table__header">Typology</th>
+              <th scope="col" class="govuk-table__header">Dataset</th>
+              <th scope="col" class="govuk-table__header">Reference</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+             {% for item in data.payload.entities %}
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">{{ item.name }}</th>
+                <td class="govuk-table__cell">{{ item.prefix }}</td>
+                <td class="govuk-table__cell">{{ item.typology }}</td>
+                <td class="govuk-table__cell">{{ item.dataset }}</td>
+                <td class="govuk-table__cell">{{ item.reference }}</td>
+              </tr>
+              {% else %}
+              <tr class="govuk-table__row">
+                <td colspan="5" class="govuk-table__cell">No constraints found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
 
+        <a href="/call-for-sites/no-constraints" role="button" draggable="false" class="govuk-button govuk-button" data-module="govuk-button">
+          Continue
+        </a>
 
     </div>
   </div>
