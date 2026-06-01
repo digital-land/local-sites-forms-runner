@@ -18,7 +18,7 @@ import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
 import { saveUserAnswers } from './common/helpers/mongo-client.js'
 import services from '~/src/server/forms-service.js'
 import { context as viewContext } from '~/src/config/nunjucks/context/context.js'
-import { ConstraintsPageController } from '~/src/server/constraints/controller.ts'
+import { ConstraintsPageController } from '~/src/server/constraints/controller.js'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
