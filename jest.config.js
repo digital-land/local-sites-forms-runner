@@ -23,7 +23,7 @@ export default {
   ],
   coverageDirectory: '<rootDir>/coverage',
   transform: {
-    '^.+\\.js$': 'babel-jest'
+    '^.+\\.[jt]s$': 'babel-jest'
   },
   transformIgnorePatterns: [
     `node_modules/(?!${[
