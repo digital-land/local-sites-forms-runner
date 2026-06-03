@@ -3,6 +3,7 @@
 {# Import GOVUK components globally #}
 {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 
 {# Import custom components globally #}
 {% from "heading/macro.njk" import appHeading %}
@@ -31,6 +32,10 @@
     {{ govukBreadcrumbs({
       items: breadcrumbs
     }) }}
+  {% endif %}
+
+  {% if backLink %}
+    {{ govukBackLink(backLink) }}
   {% endif %}
 {% endblock %}
 
