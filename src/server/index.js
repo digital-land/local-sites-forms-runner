@@ -15,6 +15,7 @@ import { getCacheEngine } from '~/src/server/common/helpers/session-cache/cache-
 import { pulse } from '~/src/server/common/helpers/pulse.js'
 import { requestTracing } from '~/src/server/common/helpers/request-tracing.js'
 import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
+import { saveUserAnswers } from './common/helpers/mongo-client.js'
 import services from '~/src/server/forms-service.js'
 import { context as viewContext } from '~/src/config/nunjucks/context/context.js'
 import { ConstraintsPageController } from '~/src/server/constraints/controller.ts'
@@ -90,14 +91,29 @@ export async function createServer() {
       },
       viewContext,
       services,
-      saveAndExit: (request, h, context) => {
-        const { params } = request
-        const { slug } = params
+      saveAndExit: async (request, h, context) => {
         const usersAnswers = context.state
-        console.log(usersAnswers)
+        const referenceNumberKey = '$$__referenceNumber'
+        const referenceNumber = usersAnswers?.[referenceNumberKey]
 
-        // Redirect user to custom page to handle saving
-        return h.redirect(`/custom-magic-link-save-and-exit/${slug}`)
+        console.log('Saving usersAnswers', usersAnswers)
+
+        if (!referenceNumber) {
+          const missingReferenceNumberMessage =
+            'Unable to save usersAnswers: $$__referenceNumber not found in context.state'
+          console.error(missingReferenceNumberMessage)
+        } else {
+          try {
+            await saveUserAnswers(referenceNumber, usersAnswers)
+            console.info(
+              `Saved usersAnswers to MongoDB document _id=${referenceNumber}`
+            )
+          } catch (error) {
+            console.error('Failed to save usersAnswers to MongoDB', error)
+          }
+        }
+
+        return h.view('save-exit/index')
       },
       ordnanceSurveyApiKey: config.get('ordnanceSurveyApiKey'),
       ordnanceSurveyApiSecret: config.get('ordnanceSurveyApiSecret')
