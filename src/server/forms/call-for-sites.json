@@ -3,6 +3,91 @@
   "name": "Call to sites",
   "pages": [
     {
+      "path": "/your-contact-details",
+      "title": "Your contact details",
+      "components": [
+           {
+          "type": "Html",
+          "name": "moreInfo",
+          "title": "More information",
+          "content": "<div class=\"govuk-hint\">Your contact details will not be shared with anyone else or published. We will use this information as our main contact for this site</div>",
+          "options": {},
+          "schema": {},
+          "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
+          },
+          {
+            "type": "TextField",
+            "title": "Title",
+            "name": "DxfjAF",
+            "shortDescription": "Title",
+            "hint": "",
+            "options": {
+              "required": false
+            },
+            "schema": {},
+            "id": "3dd12499-c881-44e4-b211-f7865f5fc69b"
+          },
+          {
+            "type": "TextField",
+            "title": "First name",
+            "name": "DxfjAG",
+            "shortDescription": "First name",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd73499-c881-44e4-b211-f7865f5fc69c"
+          },
+          {
+            "type": "TextField",
+            "title": "Last name",
+            "name": "DxfjAA",
+            "shortDescription": "Last name",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd74499-c881-44e4-b211-f7865f5fc69d"
+          },
+          {
+            "type": "TextField",
+            "title": "Organisation",
+            "name": "DxeaAA",
+            "shortDescription": "Organisation",
+            "options": {
+              "required": false
+            },
+            "schema": {},
+            "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
+          },
+          {
+            "type": "TelephoneNumberField",
+            "name": "DxfaAI",
+            "title": "Phone number",
+            "hint": "",
+            "shortDescription": "Telephone number",
+            "options": {
+               "required": true
+            },
+            "schema": {},
+            "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
+          },
+          {
+            "type": "EmailAddressField",
+            "title": "Email address",
+            "name": "DxfjAH",
+            "shortDescription": "Email address",
+            "hint": "",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
+          }
+      ],
+      "id": "a4e63a6f-f107-4bb0-8bb1-a61331822422"
+    },
+    {
       "path": "/on-behalf-of-someone-else",
       "title": "Are you submitting this site on behalf of someone else?",
       "components": [
@@ -27,32 +112,7 @@
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761364"
         }
       ],
-       "next": [
-        {
-          "path": "/submitting-organisation"
-        }
-      ],
       "id": "a4e63a6f-f107-4bb0-8bb1-a64331822422"
-    },
-    {
-      "path": "/submitting-organisation",
-      "title": "",
-      "components": [
-         {
-          "type": "RadiosField",
-          "title": "Which of the following best describes the person you are submitting on behalf of?",
-          "name": "DyfjJC",
-          "shortDescription": "Type of organisation",
-          "hint": "",
-          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
-          "options": {
-            "required": true
-          },
-          "schema": {},
-          "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
-        }
-      ],
-      "condition": "6696addd-8827-4a71-9241-69679c7bf444"
     },
     {
       "path": "/submitting-yourself",
@@ -72,7 +132,94 @@
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69a"
         }
       ],
-      "condition": "6696addd-8827-4a71-9241-69679c7bf888"
+      "condition": "6696addd-8827-4a71-9241-69679c7bf888",
+      "id": "a4f63a6f-f107-4bb0-8bb1-a61332822422"
+    },
+    {
+      "path": "/their-contact-details",
+      "title": "Their contact details",
+      "components": [
+           {
+          "type": "Html",
+          "name": "moreInfo",
+          "title": "More information",
+          "content": "<div class=\"govuk-hint\">Their contact details will not be shared with anyone else or published</div>",
+          "options": {},
+          "schema": {},
+          "id": "5325fa9b-1eb9-4cdd-8ae2-737f8e711364"
+          },
+          {
+            "type": "TextField",
+            "title": "Title",
+            "name": "theirTitle",
+            "shortDescription": "Title",
+            "hint": "",
+            "options": {
+              "required": false
+            },
+            "schema": {},
+            "id": "3dd02499-c881-44e4-b111-f7865f5fc69b"
+          },
+          {
+            "type": "TextField",
+            "title": "First name",
+            "name": "theirFirstName",
+            "shortDescription": "First name",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd73199-c881-44e4-b211-f7815f5fc69c"
+          },
+          {
+            "type": "TextField",
+            "title": "Last name",
+            "name": "theirLastName",
+            "shortDescription": "Last name",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd71499-c881-44e4-b211-f7865f5fc69d"
+          },
+          {
+            "type": "TextField",
+            "title": "Organisation",
+            "name": "theirOrganisation",
+            "shortDescription": "Organisation",
+            "options": {
+              "required": false
+            },
+            "schema": {},
+            "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
+          },
+          {
+            "type": "TelephoneNumberField",
+            "name": "theirPhone",
+            "title": "Phone number",
+            "hint": "",
+            "shortDescription": "Telephone number",
+            "options": {
+               "required": true
+            },
+            "schema": {},
+            "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
+          },
+          {
+            "type": "EmailAddressField",
+            "title": "Email address",
+            "name": "theirEmail",
+            "shortDescription": "Email address",
+            "hint": "",
+            "options": {
+              "required": true
+            },
+            "schema": {},
+            "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
+          }
+      ],
+      "condition": "6696addd-8827-4a71-9241-69679c7bf888",
+      "id": "a4f63a6f-f107-4bb0-8bb1-a61331822422"
     },
     {
       "path": "/connection-to-site",
@@ -91,91 +238,29 @@
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
         }
-      ]
+      ],
+      "condition": "6696addd-8827-4a71-9241-69679c7bf188",
+      "id": "a4f63a1f-f107-4bb0-8bb1-a61331822422"
     },
     {
-      "path": "/their-contact-details",
-      "title": "Their contact details",
+      "path": "/other-site-connection",
+      "title": "",
       "components": [
-           {
-          "type": "Html",
-          "name": "moreInfo",
-          "title": "More information",
-          "content": "<div class=\"govuk-hint\">Their contact details will not be shared with anyone else or published</div>",
-          "options": {},
+       {
+          "type": "MultilineTextField",
+          "name": "otherSiteConnection",
+          "title": "Explain what is your connection to the site?",
+          "hint": "",
+          "options": {
+            "required": true,
+            "maxWords": 250
+          },
           "schema": {},
-          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e711364"
-          },
-          {
-            "type": "TextField",
-            "title": "Title",
-            "name": "DyfjAF",
-            "shortDescription": "Title",
-            "hint": "",
-            "options": {
-              "required": false
-            },
-            "schema": {},
-            "id": "3dd72499-c881-44e4-b211-f7865f5fc69b"
-          },
-          {
-            "type": "TextField",
-            "title": "First name",
-            "name": "DyfjAG",
-            "shortDescription": "First name",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd72499-c881-44e4-b211-f7865f5fc69c"
-          },
-          {
-            "type": "TextField",
-            "title": "Last name",
-            "name": "DyfjAA",
-            "shortDescription": "Last name",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd72499-c881-44e4-b211-f7865f5fc69d"
-          },
-          {
-            "type": "TextField",
-            "title": "Organisation",
-            "name": "DyfaAA",
-            "shortDescription": "Organisation",
-            "options": {
-              "required": false
-            },
-            "schema": {},
-            "id": "3dd72499-c881-41e4-b211-f7865f5fc69d"
-          },
-          {
-            "type": "TelephoneNumberField",
-            "name": "DyfaAI",
-            "title": "Phone number",
-            "hint": "",
-            "shortDescription": "Telephone number",
-            "options": {
-               "required": true
-            },
-            "schema": {},
-            "id": "3dd72499-c881-44e4-b211-f1865f5fc69d"
-          },
-          {
-            "type": "EmailAddressField",
-            "title": "Email address",
-            "name": "DyfjAH",
-            "shortDescription": "Email address",
-            "hint": "",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd72499-c881-44e4-b211-f7865f5fa61d"
-          }
-      ]
+          "id": "5315fd9b-1eb9-4cdd-8ae2-731f8e711313"
+        }
+      ],
+      "id": "a2e63a1f-f106-4bb0-8bb1-a64331821422",
+      "condition": "a3c62596-b6cd-4773-a791-baff64e248b2"
     },
     {
       "path": "/find-the-site",
@@ -194,7 +279,8 @@
           "schema": {},
           "id": "3dd72419-c881-44e4-b212-f7865f5fc69b"
         }
-      ]
+      ],
+      "id": "a4e63a7f-f107-4bb0-8bb1-a61331822422"
     },
     {
       "path": "/find-the-new-site",
@@ -212,7 +298,8 @@
           "schema": {},
           "id": "3dd72419-c181-44e4-b212-f7865f5fc69b"
         }
-      ]
+      ],
+      "id": "a4e63a5f-f107-4bb0-8bb1-a61331822422"
     },
     {
       "path": "/which-constraints-apply",
@@ -328,14 +415,14 @@
     },
     {
       "path": "/site-used-for-multiple-developments",
-      "title": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
+      "title": "",
       "components": [
        {
           "type": "RadiosField",
           "name": "siteUsedForMultipleDevelopments",
           "title": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
           "hint": "",
-          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "list": "f3cd1316-3d74-463c-92b0-3f6cac3011c0",
           "options": {
             "required": true
           },
@@ -456,7 +543,8 @@
           "id": "5315fd9b-1eb1-4cad-4ae2-737f4a761313"
         }
       ],
-      "id": "a4e61a1f-f207-4bb0-9bb1-a23331811322"
+      "id": "a4e61a1f-f207-4bb0-9bb1-a23331811322",
+      "condition": "a3c62597-b6cd-4773-a791-baff64e248b2"
     },
     {
       "path": "/any-of-these-constraints-apply",
@@ -469,7 +557,7 @@
           "hint": "",
           "list": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
           "options": {
-            "required": true
+            "required": false
           },
           "schema": {},
           "id": "5315fd9b-1eb1-4cad-4ae2-747f4a761313"
@@ -494,7 +582,8 @@
           "id": "5675fd9b-1eb1-4cad-4ae2-747f4a761313"
         }
       ],
-      "id": "a4e73a1f-f207-4bb0-9bb1-a23431811322"
+      "id": "a4e73a1f-f207-4bb0-9bb1-a23431811322",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf112"
     },
      {
       "path": "/has-the-site-been-marketed",
@@ -515,6 +604,26 @@
       "id": "a4e10a1f-f207-4bb0-9bb1-a23431811322"
     },
     {
+      "path": "/how-has-the-site-been-marketed",
+      "title": "",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "howHasTheSiteBeenMarketed",
+          "title": "Provide details of how the site has been marketed?",
+          "hint": "",
+          "options": {
+            "required": true,
+            "maxWords": 250
+          },
+          "schema": {},
+          "id": "5613fd9b-1eb1-4cad-4ae2-747f4a761313"
+        }
+      ],
+      "id": "a4e10a1f-f207-4bb0-9bb1-a23431111322",
+      "condition": "6696addd-8827-4a71-9241-69699c7bf113"
+    },
+    {
       "path": "/site-ready-for-development",
       "title": "",
       "components": [
@@ -522,9 +631,9 @@
           "type": "DatePartsField",
           "name": "siteReadyForDevelopment",
           "title": "When do you expect the site to be ready for development?",
-          "hint": "If you do not know the day of completion, enter 01.",
+          "hint": "",
           "options": {
-            "required": true
+            "required": false
           },
           "schema": {},
           "id": "5664fd9b-1eb1-4cad-4ae2-747f4a761313"
@@ -540,9 +649,9 @@
           "type": "DatePartsField",
           "name": "siteDevelopmentComplete",
           "title": "When do you expect the development to be complete?",
-          "hint": "If you do not know the day of completion, enter 01.",
+          "hint": "",
           "options": {
-            "required": true
+            "required": false
           },
           "schema": {},
           "id": "5643fd9b-1eb1-4cad-4ae2-747f4a761313"
@@ -560,7 +669,7 @@
           "title": "Provide any additional comments you want to make about the site",
           "hint": "Tell us if there's anything else you'd like us to know about this site, and the use or uses you have suggested for it.",
           "options": {
-            "required": true,
+            "required": false,
             "maxWords": 750
           },
           "schema": {},
@@ -676,6 +785,29 @@
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c0"
     },
     {
+      "title": "List for question siteUsedForMultipleDevelopments",
+      "name": "fYiXlR",
+      "type": "string",
+      "items": [
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Yes",
+          "value": "Yes"
+        },
+        {
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "No",
+          "value": "No"
+        },
+        {
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
+          "text": "Maybe",
+          "value": "Maybe"
+        }
+      ],
+      "id": "f3cd1316-3d74-463c-92b0-3f6cac3011c0"
+    },
+    {
       "title": "List for question existingVehicleAccess",
       "name": "fXaXlR",
       "type": "string",
@@ -775,29 +907,18 @@
         {
           "id": "a0579725-d87d-4da5-9e17-3ce001c0e168",
           "text": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?",
-          "value": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?"
+          "value": "noise"
         },
         {
           "id": "81193154-ead8-4be9-aed2-0309ce1a3361",
           "text": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?",
-          "value": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?"
+          "value": "legal"
         },
         {
           "id": "3fd4a32f-dd9c-4507-b773-ede566448022",
           "text": "The site cannot be connected to existing utilities, for example sewers, electricity, gas and broadband",
-          "value": "The site cannot be connected to existing utilities, for example sewers, electricity, gas and broadband"
-        },
-        {
-          "id": "3fd4a22f-dd9c-4507-b773-ede566448022",
-          "text": "Don't know",
-          "value": "Don't know"
-        },
-        {
-          "id": "3fd4a12f-dd9c-4507-b773-ede566448022",
-          "text": "None of the above",
-          "value": "None of the above"
+          "value": "utility"
         }
-
       ],
       "id": "f3cd1116-3d94-463c-92b0-3f6cac3011b0"
     }
@@ -833,6 +954,35 @@
     {
       "items": [
         {
+          "id": "a4e63a1f-f107-4bb0-8bb1-a643318221ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363",
+          "operator": "is",
+          "value": false,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "Yes, not submitting on behalf of someone else",
+      "id": "6696addd-8827-4a71-9241-69679c7bf188"
+    },
+    {
+      "items": [
+        {
+          "id": "356b55cc-829f-4c7d-9b35-e080110dbb7a",
+          "componentId": "3dd72499-c881-44e4-b212-f7865f5fc69b",
+          "operator": "is",
+          "value": {
+            "itemId": "8794d07a-8c5b-422d-8fc1-770b8b175227",
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011a1"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "displayName": "Explain site connection",
+      "id": "a3c62596-b6cd-4773-a791-baff64e248b2"
+    },
+    {
+      "items": [
+        {
           "id": "a4e63a6f-f107-4bb0-8bb1-a643318226ef",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313",
           "operator": "is",
@@ -842,6 +992,43 @@
       ],
       "displayName": "No, constraints apply to the site",
       "id": "6696addd-8827-4a71-9241-69679c7bf111"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318226ef",
+          "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
+          "operator": "contains",
+          "value": {
+              "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+              "itemId": "a0579725-d87d-4da5-9e17-3ce001c0e168"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a642318226ef",
+          "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
+          "operator": "contains",
+          "value": {
+              "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+              "itemId": "81193154-ead8-4be9-aed2-0309ce1a3361"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a642118226ef",
+          "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
+          "operator": "contains",
+          "value": {
+              "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+              "itemId": "3fd4a32f-dd9c-4507-b773-ede566448022"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "coordinator": "or",
+      "displayName": "Explain the constraints",
+      "id": "6696addd-8827-4a71-9241-69679c7bf112"
     },
     {
       "items": [
@@ -868,8 +1055,33 @@
       ],
       "displayName": "Yes, site has owners name and address",
       "id": "6696addd-8827-4a71-9141-69679c7bf333"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a723318229ef",
+          "componentId": "5315fd9b-1eb1-4cad-8ae2-737f4a761313",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "Yes, the site has pollution or contamination constraints",
+      "id": "a3c62597-b6cd-4773-a791-baff64e248b2"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb1-8bb1-a723318229ef",
+          "componentId": "5683fd9b-1eb1-4cad-4ae2-747f4a761313",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "Yes, the site has been marketed",
+      "id": "6696addd-8827-4a71-9241-69699c7bf113"
     }
-   
   ],
   "schema": 2
 }

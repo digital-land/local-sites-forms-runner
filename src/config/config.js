@@ -227,6 +227,32 @@ export const config = convict({
       default: 'x-cdp-request-id',
       env: 'TRACING_HEADER'
     }
+  },
+  phase: {
+    doc: 'The current phase of the application.',
+    format: String,
+    default: 'alpha'
+  },
+  mongo: {
+    uri: {
+      doc: 'MongoDB connection URI',
+      format: String,
+      nullable: true,
+      default: 'mongodb+srv://local_sites:',
+      env: 'MONGO_URI'
+    },
+    db: {
+      doc: 'MongoDB database name',
+      format: String,
+      default: 'local-sites',
+      env: 'MONGO_DB'
+    },
+    collection: {
+      doc: 'MongoDB collection used for saving answers',
+      format: String,
+      default: 'sites',
+      env: 'MONGO_COLLECTION'
+    }
   }
 })
 
