@@ -6,6 +6,7 @@ const { NODE_ENV } = process.env
 module.exports = {
   browserslistEnv: 'node',
   presets: [
+    '@babel/preset-typescript',
     [
       '@babel/preset-env',
       {
