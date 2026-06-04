@@ -238,7 +238,8 @@ export const config = convict({
       doc: 'MongoDB connection URI',
       format: String,
       nullable: true,
-      default: 'mongodb+srv://local_sites:',
+      default:
+        'mongodb+srv://<username>:<password>@hostname/?appName=local-sites',
       env: 'MONGO_URI'
     },
     db: {
