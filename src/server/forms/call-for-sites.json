@@ -1,6 +1,9 @@
 {
   "engine": "V2",
   "name": "Call to sites",
+  "options": {
+    "showReferenceNumber": true
+  },
   "pages": [
     {
       "path": "/your-contact-details",
@@ -287,13 +290,14 @@
       "title": "Find the new site",
       "components": [
         {
-          "type": "LatLongField",
+          "type": "GeospatialField",
           "title": "Find the new site",
           "name": "DzYjCS",
           "shortDescription": "Site location",
           "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
           "options": {
-            "required": true
+            "required": true,
+            "geometryTypes": ["point","line","shape"]
           },
           "schema": {},
           "id": "3dd72419-c181-44e4-b212-f7865f5fc69b"
