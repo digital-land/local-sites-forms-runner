@@ -35,7 +35,11 @@
               </a>
             </div>
              <strong class="govuk-tag govuk-tag--blue">
-              Incomplete
+              {% if completedConstraints.includes(item.name) %}
+                Completed
+              {% else %}
+                Incomplete
+              {% endif %}
             </strong>
           </li>
          {% else %}
