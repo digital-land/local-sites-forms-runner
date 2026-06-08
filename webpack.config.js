@@ -206,6 +206,10 @@ export default {
         },
         { from: path.join(defraFormsPath, '.public/assets'), to: 'dxt-assets' },
         {
+          from: path.join(dirname, 'src/client/assets/images'),
+          to: 'assets/images'
+        },
+        {
           from: join(defraFormsPath, '../interactive-map/dist'),
           to: 'assets/interactive-map'
         },

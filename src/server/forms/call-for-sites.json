@@ -297,9 +297,11 @@
           "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
           "options": {
             "required": true,
-            "geometryTypes": ["point","line","shape"]
+            "geometryTypes": ["shape"]
           },
-          "schema": {},
+          "schema": {
+             "max": 1
+          },
           "id": "3dd72419-c181-44e4-b212-f7865f5fc69b"
         }
       ],
@@ -324,7 +326,7 @@
     },
     {
       "path": "/no-constraints",
-      "title": "",
+      "title": "Our records show there are no constraints on your site",
       "components": [
        {
           "type": "YesNoField",
@@ -336,9 +338,36 @@
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313"
+        },
+        {
+          "type": "HiddenField",
+          "name": "fieldName",
+          "title": "hidden field",
+          "hint": "",
+          "options": {
+            "required": false
+          }
         }
       ],
       "id": "a4e63a1f-f107-4bb0-8bb1-a64331821422"
+    },
+    {
+      "path": "/aware-of-any-other-constraints",
+      "title": "",
+      "components": [
+       {
+          "type": "YesNoField",
+          "name": "anyOtherConstraints",
+          "title": "Are you aware of any other constraints?",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761113"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a63331821422"
     },
     {
       "path": "/explain-constraints",
@@ -359,6 +388,45 @@
       ],
       "id": "a4e63a1f-f106-4bb0-8bb1-a64331821422",
       "condition": "6696addd-8827-4a71-9241-69679c7bf111"
+    },
+    {
+      "path": "/site-inside-conservation-area",
+      "title": "",
+      "components": [
+       {
+          "type": "RadiosField",
+          "name": "isSiteInsideConservationArea",
+          "title": "Can you explain how you will deal with this site being inside a conservation area?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-731f8a761313"
+        }
+      ],
+      "id": "a4e63a1f-f106-4bb0-8bb1-a54331821322"
+    },
+    {
+      "path": "/explain-site-inside-conservation-area",
+      "title": "",
+      "components": [
+       {
+          "type": "MultilineTextField",
+          "name": "explainSiteInsideConservationArea",
+          "title": "Can you explain how you will deal with this site being inside a conservation area?",
+          "hint": "",
+          "options": {
+            "required": true,
+            "maxWords": 750
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-731f8e762313"
+        }
+      ],
+      "id": "a4e63a1f-f106-4bb0-8bb1-a64391821422",
+      "condition": "6696abdd-8827-4a71-9241-69679c7bf111"
     },
     {
       "path": "/what-is-site-currently-used-for",
@@ -988,7 +1056,7 @@
       "items": [
         {
           "id": "a4e63a6f-f107-4bb0-8bb1-a643318226ef",
-          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761113",
           "operator": "is",
           "value": true,
           "type": "BooleanValue"
@@ -1085,6 +1153,19 @@
       ],
       "displayName": "Yes, the site has been marketed",
       "id": "6696addd-8827-4a71-9241-69699c7bf113"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-2bb0-8bb1-a723318229ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-731f8a761313",
+          "operator": "is",
+          "value": "Yes",
+          "type": "StringValue"
+        }
+      ],
+      "displayName": "Yes, site is inside a conservation area",
+      "id": "6696abdd-8827-4a71-9241-69679c7bf111"
     }
   ],
   "schema": 2
