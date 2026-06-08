@@ -18,15 +18,15 @@
   <link href="{{assetPath}}/interactive-map/plugins/draw-ml/dist/css/index.css" rel="stylesheet" type="text/css">
 {% endblock %}
 
+{% set bodyClasses = "borchester-template__body" %}
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "https://www.gov.uk/"
-  }) }}
-  {{ govukServiceNavigation({
-    serviceName: "Local Sites",
-    serviceUrl: "/",
-    navigation: navigation
-  }) }}
+<header class="borchester-header" role="banner">
+  <div class="borchester-header__container govuk-width-container">
+    <div class="borchester-header__logo">
+      <a href="/"><img src="{{ assetPath }}/images/borchester-logo-yellow.svg" alt="Borchester District Council" /></a>
+    </div>
+  </div>
+</header>
 {% endblock %}
 
 {% block pageTitle %}
