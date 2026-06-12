@@ -48,7 +48,9 @@ describe('#context', () => {
           }
         ],
         serviceName: 'Local Sites',
-        serviceUrl: '/'
+        serviceUrl: '/',
+        phase: 'alpha',
+        feedbackEmail: 'feedback@test.gov.uk'
       })
     })
 
@@ -137,7 +139,9 @@ describe('#context cache', () => {
           }
         ],
         serviceName: 'Local Sites',
-        serviceUrl: '/'
+        serviceUrl: '/',
+        phase: 'alpha',
+        feedbackEmail: 'lpa-admin@manchester.gov.uk'
       })
     })
   })

@@ -233,6 +233,12 @@ export const config = convict({
     format: String,
     default: 'alpha'
   },
+  feedbackEmail: {
+    doc: 'Email address used for the phase banner feedback link.',
+    format: String,
+    default: 'feedback@example.gov.uk',
+    env: 'FEEDBACK_EMAIL'
+  },
   mongo: {
     uri: {
       doc: 'MongoDB connection URI',
