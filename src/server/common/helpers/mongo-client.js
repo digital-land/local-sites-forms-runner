@@ -24,6 +24,12 @@ async function getMongoDb() {
   return mongoDb
 }
 
+export async function getUserAnswers(id) {
+  const db = await getMongoDb()
+  const collection = db.collection(config.get('mongo.collection'))
+  return collection.findOne({ _id: id })
+}
+
 export async function saveUserAnswers(referenceNumber, usersAnswers) {
   if (!referenceNumber) {
     throw new Error('Missing $$__referenceNumber in context.state')

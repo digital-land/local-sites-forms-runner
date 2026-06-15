@@ -254,6 +254,14 @@ export const config = convict({
       default: 'sites',
       env: 'MONGO_COLLECTION'
     }
+  },
+  saveProgress: {
+    expiryDays: {
+      doc: 'Number of days a saved progress link remains valid',
+      format: Number,
+      default: 28,
+      env: 'SAVE_PROGRESS_EXPIRY_DAYS'
+    }
   }
 })
 
