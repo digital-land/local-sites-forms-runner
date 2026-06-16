@@ -130,10 +130,11 @@ export async function createServer() {
         // return URL rather than the referer, which is unreliable.
         request.yar.set('saveProgress', {
           state,
-          returnUrl: request.path || '/'
+          returnUrl: request.path || '/',
+          refNumber: context.state?.$$__referenceNumber ?? null
         })
 
-        return h.redirect('/save-progress')
+        return h.redirect('/call-for-sites/save-and-exit')
       },
       ordnanceSurveyApiKey: config.get('ordnanceSurveyApiKey'),
       ordnanceSurveyApiSecret: config.get('ordnanceSurveyApiSecret')
@@ -141,6 +142,27 @@ export async function createServer() {
   })
 
   server.ext('onPreResponse', catchAll)
+
+  server.ext('onPreHandler', async (request, h) => {
+    const pendingFormState = request.yar.get('pendingFormState')
+    if (pendingFormState && request.params.slug) {
+      request.yar.clear('pendingFormState')
+      request.yar.clear('pendingReturnUrl')
+      try {
+        const cacheService =
+          request.server.plugins['forms-engine-plugin']?.cacheService
+        if (!cacheService) {
+          request.logger.error('cacheService not found on forms-engine-plugin')
+        } else {
+          await cacheService.setState(request, pendingFormState)
+          request.logger.info('Form state restored from save-and-exit record')
+        }
+      } catch (error) {
+        request.logger.error(error, 'Failed to restore form state on resume')
+      }
+    }
+    return h.continue
+  })
 
   return server
 }

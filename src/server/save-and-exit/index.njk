@@ -1,0 +1,124 @@
+{% extends 'layouts/page.njk' %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: returnUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errorList | length %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">Save your progress for later</h1>
+
+      <p class="govuk-body">
+        Provide your email address and answer a security question to save your progress for {{ expiryDays }} days.
+      </p>
+      <p class="govuk-body">
+        We will email you with a link you can use to return to the form later. You will be asked for the answer to the security question when you resume your form.
+      </p>
+
+      {{ govukWarningText({
+        text: "Enter your email address carefully. You cannot return to the form later if your email is incorrect.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      <form method="post" action="/call-for-sites/save-and-exit" novalidate>
+        <input type="hidden" name="crumb" value="{{ crumb }}">
+
+        {{ govukInput({
+          label: {
+            text: "Your email address",
+            classes: "govuk-label--s"
+          },
+          hint: {
+            text: "Use the email address you want the link to go to"
+          },
+          id: "email",
+          name: "email",
+          type: "email",
+          spellcheck: false,
+          value: values.email,
+          errorMessage: errors.email
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Confirm your email address",
+            classes: "govuk-label--s"
+          },
+          hint: {
+            text: "Check you have entered the correct email address"
+          },
+          id: "confirmEmail",
+          name: "confirmEmail",
+          type: "email",
+          spellcheck: false,
+          value: values.confirmEmail,
+          errorMessage: errors.confirmEmail
+        }) }}
+
+        {% set questionItems = [] %}
+        {% for question in securityQuestions %}
+          {% set questionItems = (questionItems.push({
+            value: question.value,
+            text: question.text,
+            checked: values.securityQuestion == question.value
+          }), questionItems) %}
+        {% endfor %}
+
+        {{ govukRadios({
+          name: "securityQuestion",
+          idPrefix: "securityQuestion",
+          fieldset: {
+            legend: {
+              text: "Choose a security question to answer",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: questionItems,
+          errorMessage: errors.securityQuestion
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Your answer to the security question",
+            classes: "govuk-label--s"
+          },
+          id: "securityAnswer",
+          name: "securityAnswer",
+          value: values.securityAnswer,
+          errorMessage: errors.securityAnswer
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Save progress"
+          }) }}
+
+          {{ govukButton({
+            text: "Cancel",
+            href: returnUrl,
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

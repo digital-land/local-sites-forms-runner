@@ -233,6 +233,35 @@ export const config = convict({
     format: String,
     default: 'alpha'
   },
+  saveAndExit: {
+    expiryDays: {
+      doc: 'Number of days a save-and-exit link remains valid',
+      format: Number,
+      default: 28,
+      env: 'SAVE_AND_EXIT_EXPIRY_DAYS'
+    },
+    maxInvalidAttempts: {
+      doc: 'Max failed security answer attempts before lockout',
+      format: Number,
+      default: 5,
+      env: 'SAVE_AND_EXIT_MAX_INVALID_ATTEMPTS'
+    }
+  },
+  notify: {
+    apiKey: {
+      doc: 'GOV.UK Notify API key',
+      format: String,
+      default: '',
+      sensitive: true,
+      env: 'NOTIFY_API_KEY'
+    },
+    saveAndExitTemplateId: {
+      doc: 'GOV.UK Notify template ID for save-and-exit magic link email',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SAVE_AND_EXIT_TEMPLATE_ID'
+    }
+  },
   mongo: {
     uri: {
       doc: 'MongoDB connection URI',
@@ -249,18 +278,16 @@ export const config = convict({
       env: 'MONGO_DB'
     },
     collection: {
-      doc: 'MongoDB collection used for saving answers',
+      doc: 'MongoDB collection used for final submissions',
       format: String,
       default: 'sites',
       env: 'MONGO_COLLECTION'
-    }
-  },
-  saveProgress: {
-    expiryDays: {
-      doc: 'Number of days a saved progress link remains valid',
-      format: Number,
-      default: 28,
-      env: 'SAVE_PROGRESS_EXPIRY_DAYS'
+    },
+    saveAndExitCollection: {
+      doc: 'MongoDB collection used for save-and-exit drafts',
+      format: String,
+      default: 'save_and_exit',
+      env: 'MONGO_SAVE_AND_EXIT_COLLECTION'
     }
   }
 })
