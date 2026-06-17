@@ -231,7 +231,8 @@ export const config = convict({
   phase: {
     doc: 'The current phase of the application.',
     format: String,
-    default: 'alpha'
+    default: 'alpha',
+    env: 'PHASE'
   },
   feedbackEmail: {
     doc: 'Email address used for the phase banner feedback link.',
