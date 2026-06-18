@@ -1,0 +1,154 @@
+{
+  "project": "Local Plans Digital System",
+  "database_type": "PostgreSQL",
+  "description": "Authoritative data store for the 30-month accelerated planning lifecycle.",
+  "tables": {
+    "lpa": {
+      "columns": {
+        "lpa_id": { "type": "varchar", "pk": true, "pdp": "local-planning-authority", "description": "PDP entity reference (e.g. E60000290)" },
+        "entity": { "type": "bigint", "nullable": true, "pdp": "entity", "description": "PDP entity number" },
+        "reference": { "type": "varchar", "nullable": true, "pdp": "reference", "description": "Persistent identifier" },
+        "name": { "type": "varchar", "pdp": "name" },
+        "type": { "type": "varchar", "pdp": "local-authority-type", "description": "UA, DIS, NMD from PDP" },
+        "statistical_geography": { "type": "varchar", "pdp": "statistical-geography", "description": "For joins with PDP" },
+        "organisation_entity": { "type": "bigint", "nullable": true, "pdp": "organisation-entity" },
+        "document_url": { "type": "varchar", "nullable": true, "pdp": "document-url" },
+        "documentation_url": { "type": "varchar", "nullable": true, "pdp": "documentation-url" },
+        "notes": { "type": "text", "nullable": true, "pdp": "notes" },
+        "start_date": { "type": "date", "nullable": true, "pdp": "start-date" },
+        "end_date": { "type": "date", "nullable": true, "pdp": "end-date" },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date" },
+        "contact_name": { "type": "varchar", "pdp": null, "description": "LPA onboarding contact" },
+        "contact_email": { "type": "varchar", "pdp": null, "description": "For notifications" },
+        "submission_url_slug": { "type": "varchar", "unique": true },
+        "is_active": { "type": "boolean", "default": true }
+      }
+    },
+    "submission": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "site_id": { "type": "uuid", "fk": { "table": "site", "column": "id" } },
+        "lpa_id": { "type": "varchar", "fk": { "table": "lpa", "column": "lpa_id" } },
+        "status": { "type": "varchar", "description": "draft, submitted, archived" },
+        "created_at": { "type": "timestamptz", "default": "now()" },
+        "submitted_at": { "type": "timestamptz" },
+        "draft_expiry": { "type": "timestamptz", "description": "29-day limit" },
+        "retention_expiry": { "type": "timestamptz", "description": "6-month statutory limit" },
+        "notes": { "type": "text", "nullable": true },
+        "start_date": { "type": "date", "nullable": true, "pdp": "start-date" },
+        "end_date": { "type": "date", "nullable": true, "pdp": "end-date" },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date", "description": "When this record was last updated" }
+      }
+    },
+    "site": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "entity_id": { "type": "bigint", "unique": true, "nullable": true, "pdp": "entity", "description": "PDP entity ID if promoted to dataset" },
+        "reference": { "type": "varchar", "nullable": true, "pdp": "reference", "description": "Persistent identifier" },
+        "name": { "type": "varchar", "pdp": "name" },
+        "address_json": { "type": "jsonb", "description": "INTERNAL USE ONLY — structured address, not for public exposure (OS IP constraints)" },
+        "address_text": { "type": "text", "nullable": true, "pdp": "address-text", "description": "Flat address text, paired with uprn" },
+        "boundary": { "type": "geometry(Polygon, 4326)", "description": "PostGIS geometry" },
+        "gross_area_ha": { "type": "float" },
+        "uprn": { "type": "bigint", "nullable": true, "pdp": "uprn" },
+        "grid_reference": { "type": "varchar", "nullable": true },
+        "document_url": { "type": "varchar", "nullable": true, "pdp": "document-url" },
+        "documentation_url": { "type": "varchar", "nullable": true, "pdp": "documentation-url" },
+        "notes": { "type": "text", "nullable": true, "pdp": "notes" },
+        "organisation_entity": { "type": "bigint", "nullable": true, "pdp": "organisation-entity", "description": "LPA entity code" },
+        "start_date": { "type": "date", "nullable": true, "pdp": "start-date" },
+        "end_date": { "type": "date", "nullable": true, "pdp": "end-date" },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date" },
+        "current_use": { "type": "jsonb", "planx": "site.usage.current.*", "description": "Array of current use class vals" },
+        "proposed_use": { "type": "jsonb", "planx": "site.usage.potential.*", "description": "Array of proposed use class vals" },
+        "estimated_jobs": { "type": "text", "nullable": true, "planx": "site.usage.potential.employment.count", "description": "Text to allow range e.g. 50-200" },
+        "estimated_homes": { "type": "text", "nullable": true, "planx": "site.usage.potential.housing.count", "description": "Text to allow range e.g. 20-50" },
+        "is_brownfield": { "type": "varchar", "nullable": true, "planx": "brownfieldSite", "description": "Yes, No, Don't know" },
+        "is_existing_lease": { "type": "varchar", "nullable": true, "description": "Yes, No, Don't know — existing uses on site with a lease" },
+        "multiple_developments": { "type": "varchar", "nullable": true, "description": "Yes, No, Maybe — willing to join with adjacent sites" },
+        "is_marketed": { "type": "varchar", "nullable": true, "description": "Yes, No — has the site been marketed" },
+        "has_access_issues": { "type": "boolean", "nullable": true, "description": "Access issues e.g. reliance on land owned by another party" },
+        "vehicle_access": { "type": "varchar", "nullable": true, "description": "Yes, No, New access will be provided" },
+        "has_contamination": { "type": "boolean", "nullable": true, "description": "Contamination or pollution constraints" },
+        "other_constraints_description": { "type": "text", "nullable": true, "planx": "site.constraints.other.mitigations", "description": "Free text for other constraints" }
+      }
+    },
+    "submitter": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "submission_id": { "type": "uuid", "fk": { "table": "submission", "column": "id" } },
+        "name": { "type": "varchar" },
+        "email": { "type": "varchar" },
+        "phone": { "type": "varchar", "nullable": true },
+        "submitter_type": { "type": "varchar", "nullable": true, "planx": "submitter.type", "description": "individual, company, charity, public, parishCouncil" },
+        "role": { "type": "varchar", "planx": "submitter.siteConnection", "description": "landOwner, propertyOwner, developer, commercial, localResident, communityGroup, other" },
+        "role_other": { "type": "text", "nullable": true, "planx": "submitter.siteConnectionOther", "description": "Free text if role is 'other'" },
+        "acting_on_behalf_of": { "type": "varchar", "nullable": true, "description": "Yes, No — submitting on behalf of someone else" },
+        "client_submitter_type": { "type": "varchar", "nullable": true, "planx": "submitter.client.type", "description": "individual, company, charity, public, parishCouncil" },
+        "client_connection_to_site": { "type": "varchar", "nullable": true, "planx": "submitter.client.siteConnection", "description": "The client's connection to the site" },
+        "notes": { "type": "text", "nullable": true },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date" }
+      }
+    },
+    "owner": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "submission_id": { "type": "uuid", "fk": { "table": "submission", "column": "id" } },
+        "name": { "type": "varchar" },
+        "email": { "type": "varchar", "nullable": true },
+        "address_json": { "type": "jsonb", "description": "INTERNAL USE ONLY — not for public exposure (OS IP constraints)" },
+        "address_text": { "type": "text", "nullable": true, "pdp": "address-text", "description": "Flat address text for public/open data per PDP compliance" },
+        "notes": { "type": "text", "nullable": true },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date" }
+      }
+    },
+    "constraint": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "site_id": { "type": "uuid", "fk": { "table": "site", "column": "id" } },
+        "constraint_type": { "type": "varchar", "planx": "property.constraints.planning", "description": "e.g. designated.conservationArea, flood.zoneThree, greenBelt, tpo" },
+        "constraint_name": { "type": "varchar", "nullable": true, "description": "Human-readable name e.g. Conservation Area" },
+        "reference": { "type": "varchar", "nullable": true, "pdp": "reference", "description": "Persistent identifier" },
+        "document_url": { "type": "varchar", "nullable": true, "pdp": "document-url", "description": "Link to the designation order" },
+        "documentation_url": { "type": "varchar", "nullable": true, "pdp": "documentation-url", "description": "Landing page URL" },
+        "notes": { "type": "text", "nullable": true, "pdp": "notes" },
+        "start_date": { "type": "date", "nullable": true, "pdp": "start-date" },
+        "end_date": { "type": "date", "nullable": true, "pdp": "end-date" },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date" },
+        "pdp_entity_id": { "type": "bigint", "nullable": true, "pdp": "entity", "description": "e.g. 7010002010" },
+        "pdp_entity_url": { "type": "varchar", "nullable": true, "description": "e.g. https://www.planning.data.gov.uk/entity/7010002010" },
+        "source": { "type": "varchar", "default": "user_reported", "description": "user_reported or pdp_verified" },
+        "status": { "type": "varchar", "nullable": true, "description": "Yes, No, Don't know — does this constraint apply?" },
+        "mitigation_text": { "type": "text", "nullable": true, "planx": "property.constraints.planning.mitigations.*", "description": "Explanation of how submitter will deal with this constraint" }
+      }
+    },
+    "assessment": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "site_id": { "type": "uuid", "fk": { "table": "site", "column": "id" } },
+        "suitability_rag": { "type": "varchar", "description": "RAG rating" },
+        "assessed_by": { "type": "varchar" },
+        "assessment_notes": { "type": "text" },
+        "processed_at": { "type": "timestamptz" },
+        "entry_date": { "type": "date", "nullable": true, "pdp": "entry-date" }
+      }
+    },
+    "save_and_exit": {
+      "columns": {
+        "id": { "type": "uuid", "pk": true },
+        "submission_id": { "type": "uuid", "fk": { "table": "submission", "column": "id" } },
+        "magic_link_id": { "type": "varchar", "unique": true },
+        "magic_link_group_id": { "type": "varchar" },
+        "email": { "type": "varchar" },
+        "security_question": { "type": "varchar" },
+        "security_answer_hash": { "type": "varchar" },
+        "form_state": { "type": "jsonb" },
+        "expires_at": { "type": "timestamptz" },
+        "invalid_attempts": { "type": "int", "default": 0 },
+        "locked_at": { "type": "timestamptz", "nullable": true },
+        "created_at": { "type": "timestamptz", "default": "now()" },
+        "resumed_at": { "type": "timestamptz", "nullable": true }
+      }
+    }
+  }
+}

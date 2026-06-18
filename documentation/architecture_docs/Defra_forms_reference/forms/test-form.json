@@ -1,0 +1,72 @@
+{
+  "name": "Example form asking what a users favourite animal are, with an condition based on their answer",
+  "pages": [
+    {
+      "id": "a86ea4ba-ae3b-4324-9acd-3a3f347cb0ec",
+      "title": "What are your favourite animals",
+      "path": "/start",
+      "components": [
+        {
+          "id": "f0f67bf7-cdbb-4247-9f3c-8cd919183968",
+          "type": "CheckboxesField",
+          "title": "What are your favourite animals",
+          "name": "nUaCCW",
+          "shortDescription": "Favourite animals",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "list": "0e047f83-dbb6-4c82-b709-f9dbaddf8644"
+        }
+      ],
+      "next": []
+    }
+  ],
+  "conditions": [
+    {
+      "items": [
+        {
+          "id": "86e63584-12a8-4f2b-b51b-49765518b811",
+          "componentId": "f0f67bf7-cdbb-4247-9f3c-8cd919183968",
+          "operator": "contains",
+          "type": "ListItemRef",
+          "value": {
+            "listId": "0e047f83-dbb6-4c82-b709-f9dbaddf8644",
+            "itemId": "0c546ae1-897e-48d0-9388-b0902fe23baf"
+          }
+        }
+      ],
+      "displayName": "FaveAnimalIsMonkey",
+      "id": "8a3f6bb2-c305-410a-a037-7375be839105"
+    }
+  ],
+  "sections": [],
+  "lists": [
+    {
+      "id": "0e047f83-dbb6-4c82-b709-f9dbaddf8644",
+      "name": "sdewRT",
+      "title": "Animals",
+      "type": "string",
+      "items": [
+        {
+          "id": "fb3519b2-c6c7-40b6-8e03-2fb0db6d4f32",
+          "text": "Horse",
+          "value": "horse"
+        },
+        {
+          "id": "0c546ae1-897e-48d0-9388-b0902fe23baf",
+          "text": "Monkey",
+          "value": "monkey"
+        },
+        {
+          "id": "39f6fa65-1781-4569-9ba3-d8d13931f036",
+          "text": "Giraffe",
+          "value": "giraffe"
+        }
+      ]
+    }
+  ],
+  "engine": "V2",
+  "schema": 2
+}

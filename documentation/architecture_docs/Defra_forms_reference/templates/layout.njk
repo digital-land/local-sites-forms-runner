@@ -1,0 +1,38 @@
+{% extends "govuk/template.njk" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% block head %}
+  <link rel="stylesheet" href="/public/css/main.css">
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Local Sites",
+    serviceUrl: "/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% if backLink %}
+    {{ govukBackLink({
+      text: "Back",
+      href: backLink.href
+    }) }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <!-- The engine plugin will populate this block -->
+{% endblock %}
+
+{% block footer %}
+  {{ govukFooter({}) }}
+{% endblock %}
+
+{% block bodyEnd %}
+  <script src="/assets/all.js"></script>
+  <script>window.GOVUKFrontend.initAll()</script>
+{% endblock %}

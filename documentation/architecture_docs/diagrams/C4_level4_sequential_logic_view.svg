@@ -1,0 +1,2421 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="2630"
+   height="1679"
+   style="width: 2630px; height: 1679px; background: #ffffff"
+   viewBox="0 0 2630 1679"
+   id="svg57"
+   sodipodi:docname="C4_level4_sequential_logic_view.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview57"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.28571579"
+     inkscape:cx="804.99577"
+     inkscape:cy="2763.2355"
+     inkscape:window-width="1512"
+     inkscape:window-height="920"
+     inkscape:window-x="251"
+     inkscape:window-y="1114"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg57" />
+  <style
+     id="v-3"
+     type="text/css">        .joint-element .scalable * {            vector-effect: non-scaling-stroke;        }    </style>
+  <defs
+     joint-selector="defs"
+     id="defs1">
+    <marker
+       id="v-21252848929"
+       orient="auto"
+       overflow="visible"
+       markerUnits="userSpaceOnUse">
+      <path
+         id="v-105"
+         stroke="#444444"
+         fill="#444444"
+         transform="rotate(180)"
+         d="M 20 -10 0 0 20 10 Z" />
+    </marker>
+    <marker
+       id="v-21252848929-9"
+       orient="auto"
+       overflow="visible"
+       markerUnits="userSpaceOnUse">
+      <path
+         id="v-105-3"
+         stroke="#444444"
+         fill="#444444"
+         transform="scale(-1)"
+         d="M 20,-10 0,0 20,10 Z" />
+    </marker>
+    <marker
+       id="marker1"
+       orient="auto"
+       overflow="visible"
+       markerUnits="userSpaceOnUse">
+      <path
+         id="path1"
+         stroke="#444444"
+         fill="#444444"
+         transform="scale(-1)"
+         d="M 20,-10 0,0 20,10 Z" />
+    </marker>
+    <marker
+       id="marker2"
+       orient="auto"
+       overflow="visible"
+       markerUnits="userSpaceOnUse">
+      <path
+         id="path2"
+         stroke="#444444"
+         fill="#444444"
+         transform="scale(-1)"
+         d="M 20,-10 0,0 20,10 Z" />
+    </marker>
+    <marker
+       id="marker3"
+       orient="auto"
+       overflow="visible"
+       markerUnits="userSpaceOnUse">
+      <path
+         id="path3"
+         stroke="#444444"
+         fill="#444444"
+         transform="scale(-1)"
+         d="M 20,-10 0,0 20,10 Z" />
+    </marker>
+    <marker
+       id="marker4"
+       orient="auto"
+       overflow="visible"
+       markerUnits="userSpaceOnUse">
+      <path
+         id="path4"
+         stroke="#444444"
+         fill="#444444"
+         transform="scale(-1)"
+         d="M 20,-10 0,0 20,10 Z" />
+    </marker>
+  </defs>
+  <g
+     joint-selector="layers"
+     transform="matrix(1,0,0,1,0,0)"
+     id="g57">
+    <g
+       style="pointer-events: none;"
+       id="g1" />
+    <g
+       id="g2" />
+    <g
+       style="user-select: none;"
+       id="g53">
+      <!--z-index:0-->
+      <!--z-index:1-->
+      <!--z-index:2-->
+      <!--z-index:3-->
+      <!--z-index:4-->
+      <!--z-index:5-->
+      <!--z-index:6-->
+      <!--z-index:7-->
+      <!--z-index:8-->
+      <!--z-index:9-->
+      <!--z-index:10-->
+      <!--z-index:11-->
+      <!--z-index:12-->
+      <!--z-index:13-->
+      <!--z-index:14-->
+      <!--z-index:15-->
+      <g
+         id="j_19"
+         transform="translate(20,1635)">
+        <g
+           id="v-155">
+          <text
+             id="v-156"
+             font-size="24px"
+             xml:space="preserve"
+             y="0.8em"
+             font-weight="normal"
+             text-anchor="start"
+             fill="#444444"
+             pointer-events="none"
+             display="block"
+             font-family="Tahoma, Verdana, Helvetica, Arial"><tspan
+               dy="0"
+               id="tspan2">Wednesday, May 13, 2026 at 9:27 AM Coordinated Universal Time</tspan></text>
+        </g>
+      </g>
+      <!--z-index:16-->
+      <g
+         id="j_18"
+         transform="translate(20,1601)">
+        <g
+           id="v-153">
+          <text
+             id="v-154"
+             font-size="24px"
+             xml:space="preserve"
+             y="0.8em"
+             font-weight="normal"
+             text-anchor="start"
+             fill="#444444"
+             pointer-events="none"
+             display="block"
+             font-family="Tahoma, Verdana, Helvetica, Arial"><tspan
+               dy="0"
+               id="tspan3">Structural module boundaries and class relationships.</tspan></text>
+        </g>
+      </g>
+      <!--z-index:17-->
+      <g
+         id="j_17"
+         transform="translate(20,1555)">
+        <g
+           id="v-151">
+          <text
+             id="v-152"
+             font-size="36px"
+             xml:space="preserve"
+             y="0.8em"
+             font-weight="normal"
+             text-anchor="start"
+             fill="#444444"
+             pointer-events="none"
+             display="block"
+             font-family="Tahoma, Verdana, Helvetica, Arial"><tspan
+               dy="0"
+               id="tspan4">Component View: Local Plans Digital System - Call For Sites Ingestion Worker</tspan></text>
+        </g>
+      </g>
+      <!--z-index:18-->
+      <g
+         id="j_22"
+         transform="translate(200,143)"
+         style="; opacity: 1;">
+        <g
+           id="v-175">
+          <rect
+             id="v-176"
+             width="2230"
+             height="1278"
+             rx="0"
+             ry="0"
+             stroke-width="2"
+             pointer-events="none"
+             stroke="#444444"
+             fill="#ffffff"
+             opacity="1"
+             stroke-dasharray="" />
+          <text
+             id="v-177"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="1239"
+             font-weight="bold"
+             text-anchor="start"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#444444"
+             transform="matrix(1,0,0,1,15,0)"><tspan
+               dy="0"
+               id="tspan5">Local Plans Digital System</tspan></text>
+          <text
+             id="v-178"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="1263"
+             font-weight="normal"
+             text-anchor="start"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#444444"
+             transform="matrix(1,0,0,1,15,0)"><tspan
+               dy="0"
+               id="tspan6">[Software System]</tspan></text>
+          <image
+             id="v-179"
+             pointer-events="visible" />
+        </g>
+      </g>
+      <!--z-index:19-->
+      <g
+         id="j_21"
+         transform="translate(250,193)"
+         style="; opacity: 1;">
+        <g
+           id="v-170">
+          <rect
+             id="v-171"
+             width="2130"
+             height="1099"
+             rx="0"
+             ry="0"
+             stroke-width="2"
+             pointer-events="none"
+             stroke="#444444"
+             fill="#ffffff"
+             opacity="1"
+             stroke-dasharray="" />
+          <text
+             id="v-172"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="1060"
+             font-weight="bold"
+             text-anchor="start"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#444444"
+             transform="matrix(1,0,0,1,15,0)"><tspan
+               dy="0"
+               id="tspan7">Call For Sites Ingestion Worker</tspan></text>
+          <text
+             id="v-173"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="1084"
+             font-weight="normal"
+             text-anchor="start"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#444444"
+             transform="matrix(1,0,0,1,15,0)"><tspan
+               dy="0"
+               id="tspan8">[Container]</tspan></text>
+          <image
+             id="v-174"
+             pointer-events="visible" />
+        </g>
+      </g>
+      <!--z-index:20-->
+      <g
+         id="j_20"
+         transform="translate(1090,418)"
+         style="">
+        <g
+           id="v-163"
+           style="opacity: 1;">
+          <rect
+             id="v-164"
+             rx="20"
+             ry="20"
+             stroke-width="2"
+             pointer-events="visiblePainted"
+             fill="#85bbf0"
+             stroke="#78a8d8"
+             stroke-dasharray=""
+             width="450"
+             height="300"
+             style="fill: rgb(133, 187, 240); stroke: rgb(120, 168, 216);" />
+          <text
+             id="v-165"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="91.22"
+             font-weight="bold"
+             text-anchor="middle"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan9">CallForSitesSubmission</tspan></text>
+          <text
+             id="v-166"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="132.82"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan10">[Component: The root aggregate for validated site</tspan><tspan
+               dy="1.2em"
+               x="0"
+               id="tspan11">submissions.]</tspan></text>
+          <text
+             id="v-167"
+             font-size="24px"
+             xml:space="preserve"
+             y="184.77999999999997"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan12">Pydantic BaseModel</tspan></text>
+          <g
+             id="v-168"
+             color="#000000"
+             transform="matrix(1,0,0,1,222.5,268)"
+             display="none"
+             style="fill: rgb(0, 0, 0);">
+            <g
+               id="g12" />
+            <g
+               id="g13" />
+            <g
+               id="g14" />
+            <g
+               id="g15" />
+          </g>
+          <image
+             id="v-169" />
+        </g>
+      </g>
+      <!--z-index:21-->
+      <g
+         id="j_23"
+         transform="translate(1880,243)"
+         style="">
+        <g
+           id="v-183"
+           style="opacity: 1;">
+          <rect
+             id="v-184"
+             rx="20"
+             ry="20"
+             stroke-width="2"
+             pointer-events="visiblePainted"
+             fill="#85bbf0"
+             stroke="#78a8d8"
+             stroke-dasharray=""
+             width="450"
+             height="300"
+             style="fill: rgb(133, 187, 240); stroke: rgb(120, 168, 216);" />
+          <text
+             id="v-185"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="101.30000000000001"
+             font-weight="bold"
+             text-anchor="middle"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan15">SubmitterInfo</tspan></text>
+          <text
+             id="v-186"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="142.9"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan16">[Component: Nested model for PII and role data.]</tspan></text>
+          <text
+             id="v-187"
+             font-size="24px"
+             xml:space="preserve"
+             y="174.7"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan17">Pydantic BaseModel</tspan></text>
+          <g
+             id="v-188"
+             color="#000000"
+             transform="matrix(1,0,0,1,222.5,268)"
+             display="none"
+             style="fill: rgb(0, 0, 0);">
+            <g
+               id="g17" />
+            <g
+               id="g18" />
+            <g
+               id="g19" />
+            <g
+               id="g20" />
+          </g>
+          <image
+             id="v-189" />
+        </g>
+      </g>
+      <!--z-index:22-->
+      <g
+         id="j_24"
+         transform="translate(1880,637)"
+         style="">
+        <g
+           id="v-193"
+           style="opacity: 1;">
+          <rect
+             id="v-194"
+             rx="20"
+             ry="20"
+             stroke-width="2"
+             pointer-events="visiblePainted"
+             fill="#85bbf0"
+             stroke="#78a8d8"
+             stroke-dasharray=""
+             width="450"
+             height="300"
+             style="fill: rgb(133, 187, 240); stroke: rgb(120, 168, 216);" />
+          <text
+             id="v-195"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="91.22"
+             font-weight="bold"
+             text-anchor="middle"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan20">SiteMetadata</tspan></text>
+          <text
+             id="v-196"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="132.82"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan21">[Component: Nested model for columnar site</tspan><tspan
+               dy="1.2em"
+               x="0"
+               id="tspan22">history.]</tspan></text>
+          <text
+             id="v-197"
+             font-size="24px"
+             xml:space="preserve"
+             y="184.77999999999997"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan23">Pydantic BaseModel</tspan></text>
+          <g
+             id="v-198"
+             color="#000000"
+             transform="matrix(1,0,0,1,222.5,268)"
+             display="none"
+             style="fill: rgb(0, 0, 0);">
+            <g
+               id="g23" />
+            <g
+               id="g24" />
+            <g
+               id="g25" />
+            <g
+               id="g26" />
+          </g>
+          <image
+             id="v-199" />
+        </g>
+      </g>
+      <!--z-index:23-->
+      <g
+         id="j_25"
+         transform="translate(300,469)"
+         style="">
+        <g
+           id="v-206"
+           style="opacity: 1;">
+          <rect
+             id="v-207"
+             rx="20"
+             ry="20"
+             stroke-width="2"
+             pointer-events="visiblePainted"
+             fill="#85bbf0"
+             stroke="#78a8d8"
+             stroke-dasharray=""
+             width="450"
+             height="300"
+             style="fill: rgb(133, 187, 240); stroke: rgb(120, 168, 216);" />
+          <text
+             id="v-208"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="91.22"
+             font-weight="bold"
+             text-anchor="middle"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan26">SplitterOrchestrator</tspan></text>
+          <text
+             id="v-209"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="132.82"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan27">[Component: Coordinates the decoupling of</tspan><tspan
+               dy="1.2em"
+               x="0"
+               id="tspan28">metadata and spatial streams.]</tspan></text>
+          <text
+             id="v-210"
+             font-size="24px"
+             xml:space="preserve"
+             y="184.77999999999997"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan29">Python Logic</tspan></text>
+          <g
+             id="v-211"
+             color="#000000"
+             transform="matrix(1,0,0,1,222.5,268)"
+             display="none"
+             style="fill: rgb(0, 0, 0);">
+            <g
+               id="g29" />
+            <g
+               id="g30" />
+            <g
+               id="g31" />
+            <g
+               id="g32" />
+          </g>
+          <image
+             id="v-212" />
+        </g>
+      </g>
+      <!--z-index:24-->
+      <g
+         id="j_26"
+         transform="translate(1090,819)"
+         style="">
+        <g
+           id="v-219"
+           style="opacity: 1;">
+          <rect
+             id="v-220"
+             rx="20"
+             ry="20"
+             stroke-width="2"
+             pointer-events="visiblePainted"
+             fill="#85bbf0"
+             stroke="#78a8d8"
+             stroke-dasharray=""
+             width="450"
+             height="300"
+             style="fill: rgb(133, 187, 240); stroke: rgb(120, 168, 216);" />
+          <text
+             id="v-221"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="91.22"
+             font-weight="bold"
+             text-anchor="middle"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan32">ISubmissionRepository</tspan></text>
+          <text
+             id="v-222"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="132.82"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan33">[Component: Abstract base class for persistent</tspan><tspan
+               dy="1.2em"
+               x="0"
+               id="tspan34">storage operations.]</tspan></text>
+          <text
+             id="v-223"
+             font-size="24px"
+             xml:space="preserve"
+             y="184.77999999999997"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan35">Python Interface</tspan></text>
+          <g
+             id="v-224"
+             color="#000000"
+             transform="matrix(1,0,0,1,222.5,268)"
+             display="none"
+             style="fill: rgb(0, 0, 0);">
+            <g
+               id="g35" />
+            <g
+               id="g36" />
+            <g
+               id="g37" />
+            <g
+               id="g38" />
+          </g>
+          <image
+             id="v-225" />
+        </g>
+      </g>
+      <!--z-index:25-->
+      <g
+         id="j_27"
+         transform="translate(300,863)"
+         style="">
+        <g
+           id="v-232"
+           style="opacity: 1;">
+          <rect
+             id="v-233"
+             rx="20"
+             ry="20"
+             stroke-width="2"
+             pointer-events="visiblePainted"
+             fill="#85bbf0"
+             stroke="#78a8d8"
+             stroke-dasharray=""
+             width="450"
+             height="300"
+             style="fill: rgb(133, 187, 240); stroke: rgb(120, 168, 216);" />
+          <text
+             id="v-234"
+             font-size="33.599999999999994px"
+             xml:space="preserve"
+             y="71.06"
+             font-weight="bold"
+             text-anchor="middle"
+             pointer-events="visible"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan38">SqlAlchemySubmissionR</tspan><tspan
+               dy="1.2em"
+               x="0"
+               id="tspan39">epository</tspan></text>
+          <text
+             id="v-235"
+             font-size="16.799999999999997px"
+             xml:space="preserve"
+             y="152.98"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan40">[Component: Concrete implementation handling</tspan><tspan
+               dy="1.2em"
+               x="0"
+               id="tspan41">WKBElement mapping.]</tspan></text>
+          <text
+             id="v-236"
+             font-size="24px"
+             xml:space="preserve"
+             y="204.94"
+             text-anchor="middle"
+             font-family="Tahoma, Verdana, Helvetica, Arial"
+             fill="#000000"
+             dominant-baseline="hanging"
+             transform="matrix(1,0,0,1,225,0)"
+             style="display: block; fill: rgb(0, 0, 0);"><tspan
+               dy="0"
+               id="tspan42">SQLAlchemy / PostGIS</tspan></text>
+          <g
+             id="v-237"
+             color="#000000"
+             transform="matrix(1,0,0,1,222.5,268)"
+             display="none"
+             style="fill: rgb(0, 0, 0);">
+            <g
+               id="g42" />
+            <g
+               id="g43" />
+            <g
+               id="g44" />
+            <g
+               id="g45" />
+          </g>
+          <image
+             id="v-238" />
+        </g>
+      </g>
+      <!--z-index:26-->
+      <g
+         id="j_28"
+         style="opacity: 1;">
+        <path
+           fill="none"
+           cursor="pointer"
+           stroke="transparent"
+           stroke-linecap="round"
+           joint-selector="wrapper"
+           id="v-250"
+           stroke-width="10"
+           stroke-linejoin="round"
+           d="M 1540 692.86 L 1701 782 C 1707 785.4666666666666 1713.3333333333333 787.1333333333332 1720 787 L 1880 787.11" />
+        <path
+           fill="none"
+           pointer-events="none"
+           joint-selector="line"
+           id="v-249"
+           stroke="#444444"
+           stroke-width="2"
+           stroke-linejoin="round"
+           stroke-dasharray="8 8"
+           d="M 1540 692.86 L 1701 782 C 1707 785.4666666666666 1713.3333333333333 787.1333333333332 1720 787 L 1880 787.11"
+           marker-end="url(#v-21252848929)" />
+        <g
+           id="v-242">
+          <g
+             id="v-243"
+             label-idx="0"
+             cursor="move"
+             transform="matrix(1,0,0,1,1710.32421875,785.8694458007812)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-246"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-74.62222290039062"
+               y="-28.1875"
+               width="149.24444580078125"
+               height="54.45138931274414"
+               pointer-events="none"
+               style="display: block;" />
+            <text
+               joint-selector="text"
+               id="v-245"
+               font-size="24px"
+               xml:space="preserve"
+               fill="#444444"
+               text-anchor="middle"
+               pointer-events="none"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               font-weight="normal"
+               style="display: block;"><tspan
+                 dy="-0.3em"
+                 id="tspan45">Contains</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan46">(Composition)</tspan></text>
+          </g>
+          <g
+             id="v-244"
+             label-idx="1"
+             cursor="move"
+             transform="matrix(1,0,0,1,1700.32421875,812.2694702148438)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-248"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="0"
+               y="-1.1368683772161603e-13"
+               width="0"
+               height="0"
+               display="none" />
+            <text
+               joint-selector="text"
+               id="v-247"
+               fill="#000000"
+               font-size="14"
+               text-anchor="middle"
+               text-vertical-anchor="middle"
+               pointer-events="none" />
+          </g>
+        </g>
+      </g>
+      <!--z-index:27-->
+      <g
+         id="j_29"
+         style="opacity: 1;">
+        <path
+           fill="none"
+           cursor="pointer"
+           stroke="transparent"
+           stroke-linecap="round"
+           joint-selector="wrapper"
+           id="v-262"
+           stroke-width="10"
+           stroke-linejoin="round"
+           d="M 750 589.95 L 910 569 C 916.6666666666665 568.3333333333333 923.3333333333333 568 930 568 L 1090 568" />
+        <path
+           fill="none"
+           pointer-events="none"
+           joint-selector="line"
+           id="v-261"
+           stroke="#444444"
+           stroke-width="2"
+           stroke-linejoin="round"
+           stroke-dasharray="8 8"
+           d="M 750 589.95 L 910 569 C 916.6666666666665 568.3333333333333 923.3333333333333 568 930 568 L 1090 568"
+           marker-end="url(#v-21252848929)" />
+        <g
+           id="v-254">
+          <g
+             id="v-255"
+             label-idx="0"
+             cursor="move"
+             transform="matrix(1,0,0,1,920.0390625,568.248046875)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-258"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-78.6302490234375"
+               y="-28.1875"
+               width="158.5998077392578"
+               height="54.45138931274414"
+               pointer-events="none"
+               style="display: block;" />
+            <text
+               joint-selector="text"
+               id="v-257"
+               font-size="24px"
+               xml:space="preserve"
+               fill="#444444"
+               text-anchor="middle"
+               pointer-events="none"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               font-weight="normal"
+               style="display: block;"><tspan
+                 dy="-0.3em"
+                 id="tspan47">Instantiates for</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan48">Validation</tspan></text>
+          </g>
+          <g
+             id="v-256"
+             label-idx="1"
+             cursor="move"
+             transform="matrix(1,0,0,1,910.0390625,594.6480712890625)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-260"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="0"
+               y="0"
+               width="0"
+               height="0"
+               display="none" />
+            <text
+               joint-selector="text"
+               id="v-259"
+               fill="#000000"
+               font-size="14"
+               text-anchor="middle"
+               text-vertical-anchor="middle"
+               pointer-events="none" />
+          </g>
+        </g>
+      </g>
+      <!--z-index:28-->
+      <g
+         id="j_30"
+         style="opacity: 1;">
+        <path
+           fill="none"
+           cursor="pointer"
+           stroke="transparent"
+           stroke-linecap="round"
+           joint-selector="wrapper"
+           id="v-274"
+           stroke-width="10"
+           stroke-linejoin="round"
+           d="M 750 718.68 L 1090 869.32" />
+        <path
+           fill="none"
+           pointer-events="none"
+           joint-selector="line"
+           id="v-273"
+           stroke="#444444"
+           stroke-width="2"
+           stroke-linejoin="round"
+           stroke-dasharray="8 8"
+           d="M 750 718.68 L 1090 869.32"
+           marker-end="url(#v-21252848929)" />
+        <g
+           id="v-266">
+          <g
+             id="v-267"
+             label-idx="0"
+             cursor="move"
+             transform="matrix(1,0,0,1,920,794)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-270"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-62.63457107543945"
+               y="-28.1875"
+               width="125.91934204101562"
+               height="54.45138931274414"
+               pointer-events="none"
+               style="display: block;" />
+            <text
+               joint-selector="text"
+               id="v-269"
+               font-size="24px"
+               xml:space="preserve"
+               fill="#444444"
+               text-anchor="middle"
+               pointer-events="none"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               font-weight="normal"
+               style="display: block;"><tspan
+                 dy="-0.3em"
+                 id="tspan49">Delegates</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan50">Persistence</tspan></text>
+          </g>
+          <g
+             id="v-268"
+             label-idx="1"
+             cursor="move"
+             transform="matrix(1,0,0,1,910,820.4000244140625)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-272"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="0"
+               y="0"
+               width="0"
+               height="0"
+               display="none" />
+            <text
+               joint-selector="text"
+               id="v-271"
+               fill="#000000"
+               font-size="14"
+               text-anchor="middle"
+               text-vertical-anchor="middle"
+               pointer-events="none" />
+          </g>
+        </g>
+      </g>
+      <!--z-index:29-->
+      <g
+         id="j_31"
+         style="opacity: 1;">
+        <path
+           fill="none"
+           cursor="pointer"
+           stroke="transparent"
+           stroke-linecap="round"
+           joint-selector="wrapper"
+           id="v-283"
+           stroke-width="10"
+           stroke-linejoin="round"
+           d="M 750 1013.34 L 910 1014 C 916.6666666666665 1013.7333333333332 923.3333333333333 1013.0666666666666 930 1012 L 1090 994.41" />
+        <path
+           fill="none"
+           pointer-events="none"
+           joint-selector="line"
+           id="v-282"
+           stroke="#444444"
+           stroke-width="2"
+           stroke-linejoin="round"
+           stroke-dasharray="8 8"
+           d="M 750 1013.34 L 910 1014 C 916.6666666666665 1013.7333333333332 923.3333333333333 1013.0666666666666 930 1012 L 1090 994.41"
+           marker-end="url(#v-21252848929)" />
+        <g
+           id="v-275">
+          <g
+             id="v-276"
+             label-idx="0"
+             cursor="move"
+             transform="matrix(1,0,0,1,920,1013.2999877929688)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-279"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-61.96049499511719"
+               y="-13.787500381469727"
+               width="123.92098999023438"
+               height="25.651390075683594"
+               pointer-events="none"
+               style="display: block;" />
+            <text
+               joint-selector="text"
+               id="v-278"
+               font-size="24px"
+               xml:space="preserve"
+               fill="#444444"
+               text-anchor="middle"
+               pointer-events="none"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               font-weight="normal"
+               style="display: block;"><tspan
+                 dy="0.3em"
+                 id="tspan51">Implements</tspan></text>
+          </g>
+          <g
+             id="v-277"
+             label-idx="1"
+             cursor="move"
+             transform="matrix(1,0,0,1,910,1025.300048828125)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-281"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-1.1368683772161603e-13"
+               y="0"
+               width="0"
+               height="0"
+               display="none" />
+            <text
+               joint-selector="text"
+               id="v-280"
+               fill="#000000"
+               font-size="14"
+               text-anchor="middle"
+               text-vertical-anchor="middle"
+               pointer-events="none" />
+          </g>
+        </g>
+      </g>
+      <!--z-index:30-->
+      <g
+         id="j_32"
+         style="opacity: 1;">
+        <path
+           fill="none"
+           cursor="pointer"
+           stroke="transparent"
+           stroke-linecap="round"
+           joint-selector="wrapper"
+           id="v-295"
+           stroke-width="10"
+           stroke-linejoin="round"
+           d="M 1540 468.32 L 1701 397 C 1707 394.3333333333333 1713.3333333333333 393 1720 393 L 1880 393" />
+        <path
+           fill="none"
+           pointer-events="none"
+           joint-selector="line"
+           id="v-294"
+           stroke="#444444"
+           stroke-width="2"
+           stroke-linejoin="round"
+           stroke-dasharray="8 8"
+           d="M 1540 468.32 L 1701 397 C 1707 394.3333333333333 1713.3333333333333 393 1720 393 L 1880 393"
+           marker-end="url(#v-21252848929)" />
+        <g
+           id="v-287">
+          <g
+             id="v-288"
+             label-idx="0"
+             cursor="move"
+             transform="matrix(1,0,0,1,1710.212890625,394.0078125)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-291"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-74.62222290039062"
+               y="-28.1875"
+               width="149.24444580078125"
+               height="54.45138931274414"
+               pointer-events="none"
+               style="display: block;" />
+            <text
+               joint-selector="text"
+               id="v-290"
+               font-size="24px"
+               xml:space="preserve"
+               fill="#444444"
+               text-anchor="middle"
+               pointer-events="none"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               font-weight="normal"
+               style="display: block;"><tspan
+                 dy="-0.3em"
+                 id="tspan52">Contains</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan53">(Composition)</tspan></text>
+          </g>
+          <g
+             id="v-289"
+             label-idx="1"
+             cursor="move"
+             transform="matrix(1,0,0,1,1700.212890625,420.4078369140625)"
+             style="cursor: default;">
+            <rect
+               joint-selector="rect"
+               id="v-293"
+               fill="#ffffff"
+               rx="3"
+               ry="3"
+               x="-2.2737367544323206e-13"
+               y="-5.684341886080802e-14"
+               width="0"
+               height="0"
+               display="none" />
+            <text
+               joint-selector="text"
+               id="v-292"
+               fill="#000000"
+               font-size="14"
+               text-anchor="middle"
+               text-vertical-anchor="middle"
+               pointer-events="none" />
+          </g>
+        </g>
+      </g>
+      <!--z-index:31-->
+    </g>
+    <g
+       style="user-select: none;"
+       id="g54" />
+    <g
+       id="g55" />
+    <g
+       display="none"
+       id="g56" />
+  </g>
+  <g
+     id="g58"
+     inkscape:export-filename="C4_level4_sequential_logic_view.png"
+     inkscape:export-xdpi="96"
+     inkscape:export-ydpi="96">
+    <rect
+       style="fill:#ffffff;stroke-width:1.15135"
+       id="rect57"
+       width="2635.4863"
+       height="1665.9913"
+       x="3.4999824"
+       y="1756.9908"
+       rx="3.240828"
+       ry="6.7806811" />
+    <g
+       joint-selector="layers"
+       id="g57-0"
+       transform="translate(-7.8042268,1759.4974)">
+      <g
+         id="g1-2" />
+      <g
+         id="g2-4" />
+      <g
+         id="g53-8">
+        <!--z-index:0-->
+        <!--z-index:1-->
+        <!--z-index:2-->
+        <!--z-index:3-->
+        <!--z-index:4-->
+        <!--z-index:5-->
+        <!--z-index:6-->
+        <!--z-index:7-->
+        <!--z-index:8-->
+        <!--z-index:9-->
+        <!--z-index:10-->
+        <!--z-index:11-->
+        <!--z-index:12-->
+        <!--z-index:13-->
+        <!--z-index:14-->
+        <!--z-index:15-->
+        <g
+           id="j_19-3"
+           transform="translate(20,1635)">
+          <g
+             id="v-155-9">
+            <text
+               id="v-156-0"
+               font-size="24px"
+               xml:space="preserve"
+               y="0.80000001em"
+               font-weight="normal"
+               text-anchor="start"
+               fill="#444444"
+               pointer-events="none"
+               display="block"
+               font-family="Tahoma, Verdana, Helvetica, Arial"><tspan
+                 dy="0"
+                 id="tspan2-5">Wednesday, May 13, 2026 at 9:27 AM Coordinated Universal Time</tspan></text>
+          </g>
+        </g>
+        <!--z-index:16-->
+        <g
+           id="j_18-2"
+           transform="translate(20,1601)">
+          <g
+             id="v-153-2">
+            <text
+               id="v-154-7"
+               font-size="24px"
+               xml:space="preserve"
+               y="0.80000001em"
+               font-weight="normal"
+               text-anchor="start"
+               fill="#444444"
+               pointer-events="none"
+               display="block"
+               font-family="Tahoma, Verdana, Helvetica, Arial"><tspan
+                 dy="0"
+                 id="tspan3-3">Structural module boundaries and class relationships.</tspan></text>
+          </g>
+        </g>
+        <!--z-index:17-->
+        <g
+           id="j_17-7"
+           transform="translate(20,1555)">
+          <g
+             id="v-151-9">
+            <text
+               id="v-152-0"
+               font-size="36px"
+               xml:space="preserve"
+               y="0.80000001em"
+               font-weight="normal"
+               text-anchor="start"
+               fill="#444444"
+               pointer-events="none"
+               display="block"
+               font-family="Tahoma, Verdana, Helvetica, Arial"><tspan
+                 dy="0"
+                 id="tspan4-2">Component View: Local Plans Digital System - Call For Sites Ingestion Worker</tspan></text>
+          </g>
+        </g>
+        <!--z-index:18-->
+        <g
+           id="j_22-3"
+           transform="translate(200,143)"
+           style="opacity:1">
+          <g
+             id="v-175-9">
+            <rect
+               id="v-176-9"
+               width="2230"
+               height="1278"
+               rx="0"
+               ry="0"
+               stroke-width="2"
+               pointer-events="none"
+               stroke="#444444"
+               fill="#ffffff"
+               opacity="1"
+               stroke-dasharray="none"
+               x="0"
+               y="0" />
+            <text
+               id="v-177-7"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="1239"
+               font-weight="bold"
+               text-anchor="start"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#444444"
+               transform="translate(15)"><tspan
+                 dy="0"
+                 id="tspan5-0">Local Plans Digital System</tspan></text>
+            <text
+               id="v-178-3"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="1263"
+               font-weight="normal"
+               text-anchor="start"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#444444"
+               transform="translate(15)"><tspan
+                 dy="0"
+                 id="tspan6-9">[Software System]</tspan></text>
+            <image
+               id="v-179-8"
+               pointer-events="visible" />
+          </g>
+        </g>
+        <!--z-index:19-->
+        <g
+           id="j_21-6"
+           transform="translate(250,193)"
+           style="opacity:1">
+          <g
+             id="v-170-5">
+            <rect
+               id="v-171-7"
+               width="2130"
+               height="1099"
+               rx="0"
+               ry="0"
+               stroke-width="2"
+               pointer-events="none"
+               stroke="#444444"
+               fill="#ffffff"
+               opacity="1"
+               stroke-dasharray="none"
+               x="0"
+               y="0" />
+            <text
+               id="v-172-6"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="1060"
+               font-weight="bold"
+               text-anchor="start"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#444444"
+               transform="translate(15)"><tspan
+                 dy="0"
+                 id="tspan7-2">Call For Sites Ingestion Worker</tspan></text>
+            <text
+               id="v-173-7"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="1084"
+               font-weight="normal"
+               text-anchor="start"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#444444"
+               transform="translate(15)"><tspan
+                 dy="0"
+                 id="tspan8-0">[Container]</tspan></text>
+            <image
+               id="v-174-3"
+               pointer-events="visible" />
+          </g>
+        </g>
+        <!--z-index:20-->
+        <g
+           id="j_20-9"
+           transform="translate(1090,418)">
+          <g
+             id="v-163-9"
+             style="opacity:1">
+            <rect
+               id="v-164-9"
+               rx="20"
+               ry="20"
+               stroke-width="2"
+               pointer-events="visiblePainted"
+               fill="#85bbf0"
+               stroke="#78a8d8"
+               stroke-dasharray="none"
+               width="450"
+               height="300"
+               style="fill:#85bbf0;stroke:#78a8d8"
+               x="0"
+               y="0" />
+            <text
+               id="v-165-1"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="91.220001"
+               font-weight="bold"
+               text-anchor="middle"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="fill:#000000"><tspan
+                 dy="0"
+                 id="tspan9-7">CallForSitesSubmission</tspan></text>
+            <text
+               id="v-166-2"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="132.82001"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan10-3">[Component: The root aggregate for validated site</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan11-6">submissions.]</tspan></text>
+            <text
+               id="v-167-5"
+               font-size="24px"
+               xml:space="preserve"
+               y="184.78"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan12-5">Pydantic BaseModel</tspan></text>
+            <g
+               id="v-168-8"
+               color="#000000"
+               transform="translate(222.5,268)"
+               display="none"
+               style="fill:#000000">
+              <g
+                 id="g12-1" />
+              <g
+                 id="g13-4" />
+              <g
+                 id="g14-7" />
+              <g
+                 id="g15-1" />
+            </g>
+            <image
+               id="v-169-3" />
+          </g>
+        </g>
+        <!--z-index:21-->
+        <g
+           id="j_23-8"
+           transform="translate(1880,243)">
+          <g
+             id="v-183-4"
+             style="opacity:1">
+            <rect
+               id="v-184-8"
+               rx="20"
+               ry="20"
+               stroke-width="2"
+               pointer-events="visiblePainted"
+               fill="#85bbf0"
+               stroke="#78a8d8"
+               stroke-dasharray="none"
+               width="450"
+               height="300"
+               style="fill:#85bbf0;stroke:#78a8d8"
+               x="0"
+               y="0" />
+            <text
+               id="v-185-0"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="101.3"
+               font-weight="bold"
+               text-anchor="middle"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="fill:#000000"><tspan
+                 dy="0"
+                 id="tspan15-4">SubmitterInfo</tspan></text>
+            <text
+               id="v-186-6"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="142.89999"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan16-0">[Component: Nested model for PII and role data.]</tspan></text>
+            <text
+               id="v-187-3"
+               font-size="24px"
+               xml:space="preserve"
+               y="174.7"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan17-2">Pydantic BaseModel</tspan></text>
+            <g
+               id="v-188-6"
+               color="#000000"
+               transform="translate(222.5,268)"
+               display="none"
+               style="fill:#000000">
+              <g
+                 id="g17-9" />
+              <g
+                 id="g18-4" />
+              <g
+                 id="g19-1" />
+              <g
+                 id="g20-3" />
+            </g>
+            <image
+               id="v-189-7" />
+          </g>
+        </g>
+        <!--z-index:22-->
+        <g
+           id="j_24-8"
+           transform="translate(1880,637)">
+          <g
+             id="v-193-8"
+             style="opacity:1">
+            <rect
+               id="v-194-3"
+               rx="20"
+               ry="20"
+               stroke-width="2"
+               pointer-events="visiblePainted"
+               fill="#85bbf0"
+               stroke="#78a8d8"
+               stroke-dasharray="none"
+               width="450"
+               height="300"
+               style="fill:#85bbf0;stroke:#78a8d8"
+               x="0"
+               y="0" />
+            <text
+               id="v-195-8"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="91.220001"
+               font-weight="bold"
+               text-anchor="middle"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="fill:#000000"><tspan
+                 dy="0"
+                 id="tspan20-1">SiteMetadata</tspan></text>
+            <text
+               id="v-196-5"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="132.82001"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan21-3">[Component: Nested model for columnar site</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan22-5">history.]</tspan></text>
+            <text
+               id="v-197-4"
+               font-size="24px"
+               xml:space="preserve"
+               y="184.78"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan23-3">Pydantic BaseModel</tspan></text>
+            <g
+               id="v-198-6"
+               color="#000000"
+               transform="translate(222.5,268)"
+               display="none"
+               style="fill:#000000">
+              <g
+                 id="g23-5" />
+              <g
+                 id="g24-9" />
+              <g
+                 id="g25-5" />
+              <g
+                 id="g26-4" />
+            </g>
+            <image
+               id="v-199-9" />
+          </g>
+        </g>
+        <!--z-index:23-->
+        <g
+           id="j_25-1"
+           transform="translate(300,469)">
+          <g
+             id="v-206-7"
+             style="opacity:1">
+            <rect
+               id="v-207-5"
+               rx="20"
+               ry="20"
+               stroke-width="2"
+               pointer-events="visiblePainted"
+               fill="#85bbf0"
+               stroke="#78a8d8"
+               stroke-dasharray="none"
+               width="450"
+               height="300"
+               style="fill:#85bbf0;stroke:#78a8d8"
+               x="0"
+               y="0" />
+            <text
+               id="v-208-5"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="91.220001"
+               font-weight="bold"
+               text-anchor="middle"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="fill:#000000"><tspan
+                 dy="0"
+                 id="tspan26-4">SplitterOrchestrator</tspan></text>
+            <text
+               id="v-209-1"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="132.82001"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan27-8">[Component: Coordinates the decoupling of</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan28-8">metadata and spatial streams.]</tspan></text>
+            <text
+               id="v-210-3"
+               font-size="24px"
+               xml:space="preserve"
+               y="184.78"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan29-5">Python Logic</tspan></text>
+            <g
+               id="v-211-2"
+               color="#000000"
+               transform="translate(222.5,268)"
+               display="none"
+               style="fill:#000000">
+              <g
+                 id="g29-2" />
+              <g
+                 id="g30-6" />
+              <g
+                 id="g31-6" />
+              <g
+                 id="g32-7" />
+            </g>
+            <image
+               id="v-212-8" />
+          </g>
+        </g>
+        <!--z-index:24-->
+        <g
+           id="j_26-4"
+           transform="translate(1090,819)">
+          <g
+             id="v-219-1"
+             style="opacity:1">
+            <rect
+               id="v-220-7"
+               rx="20"
+               ry="20"
+               stroke-width="2"
+               pointer-events="visiblePainted"
+               fill="#85bbf0"
+               stroke="#78a8d8"
+               stroke-dasharray="none"
+               width="450"
+               height="300"
+               style="fill:#85bbf0;stroke:#78a8d8"
+               x="0"
+               y="0" />
+            <text
+               id="v-221-1"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="91.220001"
+               font-weight="bold"
+               text-anchor="middle"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="fill:#000000"><tspan
+                 dy="0"
+                 id="tspan32-8">ISubmissionRepository</tspan></text>
+            <text
+               id="v-222-7"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="132.82001"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan33-8">[Component: Abstract base class for persistent</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan34-7">storage operations.]</tspan></text>
+            <text
+               id="v-223-7"
+               font-size="24px"
+               xml:space="preserve"
+               y="184.78"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan35-4">Python Interface</tspan></text>
+            <g
+               id="v-224-4"
+               color="#000000"
+               transform="translate(222.5,268)"
+               display="none"
+               style="fill:#000000">
+              <g
+                 id="g35-9" />
+              <g
+                 id="g36-1" />
+              <g
+                 id="g37-5" />
+              <g
+                 id="g38-5" />
+            </g>
+            <image
+               id="v-225-5" />
+          </g>
+        </g>
+        <!--z-index:25-->
+        <g
+           id="j_27-8"
+           transform="translate(300,863)">
+          <g
+             id="v-232-2"
+             style="opacity:1">
+            <rect
+               id="v-233-9"
+               rx="20"
+               ry="20"
+               stroke-width="2"
+               pointer-events="visiblePainted"
+               fill="#85bbf0"
+               stroke="#78a8d8"
+               stroke-dasharray="none"
+               width="450"
+               height="300"
+               style="fill:#85bbf0;stroke:#78a8d8"
+               x="0"
+               y="0" />
+            <text
+               id="v-234-8"
+               font-size="33.6px"
+               xml:space="preserve"
+               y="71.059998"
+               font-weight="bold"
+               text-anchor="middle"
+               pointer-events="visible"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="fill:#000000"><tspan
+                 dy="0"
+                 id="tspan38-2">SqlAlchemySubmissionR</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan39-0">epository</tspan></text>
+            <text
+               id="v-235-7"
+               font-size="16.8px"
+               xml:space="preserve"
+               y="152.98"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan40-4">[Component: Concrete implementation handling</tspan><tspan
+                 dy="1.2em"
+                 x="0"
+                 id="tspan41-8">WKBElement mapping.]</tspan></text>
+            <text
+               id="v-236-5"
+               font-size="24px"
+               xml:space="preserve"
+               y="204.94"
+               text-anchor="middle"
+               font-family="Tahoma, Verdana, Helvetica, Arial"
+               fill="#000000"
+               dominant-baseline="hanging"
+               transform="translate(225)"
+               style="display:block;fill:#000000"><tspan
+                 dy="0"
+                 id="tspan42-8">SQLAlchemy / PostGIS</tspan></text>
+            <g
+               id="v-237-3"
+               color="#000000"
+               transform="translate(222.5,268)"
+               display="none"
+               style="fill:#000000">
+              <g
+                 id="g42-0" />
+              <g
+                 id="g43-6" />
+              <g
+                 id="g44-2" />
+              <g
+                 id="g45-2" />
+            </g>
+            <image
+               id="v-238-5" />
+          </g>
+        </g>
+        <!--z-index:26-->
+        <g
+           id="j_28-2"
+           style="opacity:1">
+          <path
+             fill="none"
+             cursor="pointer"
+             stroke="transparent"
+             stroke-linecap="round"
+             joint-selector="wrapper"
+             id="v-250-2"
+             stroke-width="10"
+             stroke-linejoin="round"
+             d="M 1540,692.86 1701,782 c 6,3.46667 12.3333,5.13333 19,5 l 160,0.11" />
+          <path
+             fill="none"
+             pointer-events="none"
+             joint-selector="line"
+             id="v-249-7"
+             stroke="#444444"
+             stroke-width="2"
+             stroke-linejoin="round"
+             stroke-dasharray="8, 8"
+             d="M 1540,692.86 1701,782 c 6,3.46667 12.3333,5.13333 19,5 l 160,0.11"
+             marker-end="url(#v-21252848929-9)"
+             style="marker-end:url(#v-21252848929-9)" />
+          <g
+             id="v-242-1">
+            <g
+               id="v-243-5"
+               label-idx="0"
+               cursor="move"
+               transform="translate(1710.3242,785.86945)">
+              <rect
+                 joint-selector="rect"
+                 id="v-246-2"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-74.622223"
+                 y="-28.1875"
+                 width="149.24445"
+                 height="54.451389"
+                 pointer-events="none"
+                 style="display:block" />
+              <text
+                 joint-selector="text"
+                 id="v-245-1"
+                 font-size="24px"
+                 xml:space="preserve"
+                 fill="#444444"
+                 text-anchor="middle"
+                 pointer-events="none"
+                 font-family="Tahoma, Verdana, Helvetica, Arial"
+                 font-weight="normal"
+                 style="display:block"><tspan
+                   dy="-0.30000001em"
+                   id="tspan45-1">Contains</tspan><tspan
+                   dy="1.2em"
+                   x="0"
+                   id="tspan46-0">(Composition)</tspan></text>
+            </g>
+            <g
+               id="v-244-1"
+               label-idx="1"
+               cursor="move"
+               transform="translate(1700.3242,812.26947)">
+              <rect
+                 joint-selector="rect"
+                 id="v-248-8"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="0"
+                 y="-1.1368684e-13"
+                 width="0"
+                 height="0"
+                 display="none" />
+              <text
+                 joint-selector="text"
+                 id="v-247-7"
+                 fill="#000000"
+                 font-size="14px"
+                 text-anchor="middle"
+                 text-vertical-anchor="middle"
+                 pointer-events="none" />
+            </g>
+          </g>
+        </g>
+        <!--z-index:27-->
+        <g
+           id="j_29-6"
+           style="opacity:1">
+          <path
+             fill="none"
+             cursor="pointer"
+             stroke="transparent"
+             stroke-linecap="round"
+             joint-selector="wrapper"
+             id="v-262-0"
+             stroke-width="10"
+             stroke-linejoin="round"
+             d="M 750,589.95 910,569 c 6.66667,-0.66667 13.33333,-1 20,-1 h 160" />
+          <path
+             fill="none"
+             pointer-events="none"
+             joint-selector="line"
+             id="v-261-0"
+             stroke="#444444"
+             stroke-width="2"
+             stroke-linejoin="round"
+             stroke-dasharray="8, 8"
+             d="M 750,589.95 910,569 c 6.66667,-0.66667 13.33333,-1 20,-1 h 160"
+             marker-end="url(#v-21252848929-9)"
+             style="marker-end:url(#v-21252848929-9)" />
+          <g
+             id="v-254-9">
+            <g
+               id="v-255-5"
+               label-idx="0"
+               cursor="move"
+               transform="translate(920.03906,568.24805)">
+              <rect
+                 joint-selector="rect"
+                 id="v-258-6"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-78.630249"
+                 y="-28.1875"
+                 width="158.59981"
+                 height="54.451389"
+                 pointer-events="none"
+                 style="display:block" />
+              <text
+                 joint-selector="text"
+                 id="v-257-2"
+                 font-size="24px"
+                 xml:space="preserve"
+                 fill="#444444"
+                 text-anchor="middle"
+                 pointer-events="none"
+                 font-family="Tahoma, Verdana, Helvetica, Arial"
+                 font-weight="normal"
+                 style="display:block"><tspan
+                   dy="-0.30000001em"
+                   id="tspan47-8">Instantiates for</tspan><tspan
+                   dy="1.2em"
+                   x="0"
+                   id="tspan48-5">Validation</tspan></text>
+            </g>
+            <g
+               id="v-256-9"
+               label-idx="1"
+               cursor="move"
+               transform="translate(910.03906,594.64807)">
+              <rect
+                 joint-selector="rect"
+                 id="v-260-4"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="0"
+                 y="0"
+                 width="0"
+                 height="0"
+                 display="none" />
+              <text
+                 joint-selector="text"
+                 id="v-259-3"
+                 fill="#000000"
+                 font-size="14px"
+                 text-anchor="middle"
+                 text-vertical-anchor="middle"
+                 pointer-events="none" />
+            </g>
+          </g>
+        </g>
+        <!--z-index:28-->
+        <g
+           id="j_30-9"
+           style="opacity:1">
+          <path
+             fill="none"
+             cursor="pointer"
+             stroke="transparent"
+             stroke-linecap="round"
+             joint-selector="wrapper"
+             id="v-274-0"
+             stroke-width="10"
+             stroke-linejoin="round"
+             d="m 750,718.68 340,150.64" />
+          <path
+             fill="none"
+             pointer-events="none"
+             joint-selector="line"
+             id="v-273-5"
+             stroke="#444444"
+             stroke-width="2"
+             stroke-linejoin="round"
+             stroke-dasharray="8, 8"
+             d="m 750,718.68 340,150.64"
+             marker-end="url(#v-21252848929-9)"
+             style="marker-end:url(#v-21252848929-9)" />
+          <g
+             id="v-266-6">
+            <g
+               id="v-267-3"
+               label-idx="0"
+               cursor="move"
+               transform="translate(920,794)">
+              <rect
+                 joint-selector="rect"
+                 id="v-270-6"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-62.634571"
+                 y="-28.1875"
+                 width="125.91934"
+                 height="54.451389"
+                 pointer-events="none"
+                 style="display:block" />
+              <text
+                 joint-selector="text"
+                 id="v-269-3"
+                 font-size="24px"
+                 xml:space="preserve"
+                 fill="#444444"
+                 text-anchor="middle"
+                 pointer-events="none"
+                 font-family="Tahoma, Verdana, Helvetica, Arial"
+                 font-weight="normal"
+                 style="display:block"><tspan
+                   dy="-0.30000001em"
+                   id="tspan49-0">Delegates</tspan><tspan
+                   dy="1.2em"
+                   x="0"
+                   id="tspan50-8">Persistence</tspan></text>
+            </g>
+            <g
+               id="v-268-4"
+               label-idx="1"
+               cursor="move"
+               transform="translate(910,820.40002)">
+              <rect
+                 joint-selector="rect"
+                 id="v-272-0"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="0"
+                 y="0"
+                 width="0"
+                 height="0"
+                 display="none" />
+              <text
+                 joint-selector="text"
+                 id="v-271-4"
+                 fill="#000000"
+                 font-size="14px"
+                 text-anchor="middle"
+                 text-vertical-anchor="middle"
+                 pointer-events="none" />
+            </g>
+          </g>
+        </g>
+        <!--z-index:29-->
+        <g
+           id="j_31-6"
+           style="opacity:1">
+          <path
+             fill="none"
+             cursor="pointer"
+             stroke="transparent"
+             stroke-linecap="round"
+             joint-selector="wrapper"
+             id="v-283-4"
+             stroke-width="10"
+             stroke-linejoin="round"
+             d="m 750,1013.34 160,0.66 c 6.66667,-0.2667 13.33333,-0.9333 20,-2 l 160,-17.59" />
+          <path
+             fill="none"
+             pointer-events="none"
+             joint-selector="line"
+             id="v-282-6"
+             stroke="#444444"
+             stroke-width="2"
+             stroke-linejoin="round"
+             stroke-dasharray="8, 8"
+             d="m 750,1013.34 160,0.66 c 6.66667,-0.2667 13.33333,-0.9333 20,-2 l 160,-17.59"
+             marker-end="url(#v-21252848929-9)"
+             style="marker-end:url(#v-21252848929-9)" />
+          <g
+             id="v-275-4">
+            <g
+               id="v-276-3"
+               label-idx="0"
+               cursor="move"
+               transform="translate(920,1013.3)">
+              <rect
+                 joint-selector="rect"
+                 id="v-279-8"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-61.960495"
+                 y="-13.7875"
+                 width="123.92099"
+                 height="25.65139"
+                 pointer-events="none"
+                 style="display:block" />
+              <text
+                 joint-selector="text"
+                 id="v-278-4"
+                 font-size="24px"
+                 xml:space="preserve"
+                 fill="#444444"
+                 text-anchor="middle"
+                 pointer-events="none"
+                 font-family="Tahoma, Verdana, Helvetica, Arial"
+                 font-weight="normal"
+                 style="display:block"><tspan
+                   dy="0.30000001em"
+                   id="tspan51-0">Implements</tspan></text>
+            </g>
+            <g
+               id="v-277-0"
+               label-idx="1"
+               cursor="move"
+               transform="translate(910,1025.3)">
+              <rect
+                 joint-selector="rect"
+                 id="v-281-9"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-1.1368684e-13"
+                 y="0"
+                 width="0"
+                 height="0"
+                 display="none" />
+              <text
+                 joint-selector="text"
+                 id="v-280-3"
+                 fill="#000000"
+                 font-size="14px"
+                 text-anchor="middle"
+                 text-vertical-anchor="middle"
+                 pointer-events="none" />
+            </g>
+          </g>
+        </g>
+        <!--z-index:30-->
+        <g
+           id="j_32-7"
+           style="opacity:1">
+          <path
+             fill="none"
+             cursor="pointer"
+             stroke="transparent"
+             stroke-linecap="round"
+             joint-selector="wrapper"
+             id="v-295-5"
+             stroke-width="10"
+             stroke-linejoin="round"
+             d="M 1540,468.32 1701,397 c 6,-2.66667 12.3333,-4 19,-4 h 160" />
+          <path
+             fill="none"
+             pointer-events="none"
+             joint-selector="line"
+             id="v-294-7"
+             stroke="#444444"
+             stroke-width="2"
+             stroke-linejoin="round"
+             stroke-dasharray="8, 8"
+             d="M 1540,468.32 1701,397 c 6,-2.66667 12.3333,-4 19,-4 h 160"
+             marker-end="url(#v-21252848929-9)"
+             style="marker-end:url(#v-21252848929-9)" />
+          <g
+             id="v-287-2">
+            <g
+               id="v-288-9"
+               label-idx="0"
+               cursor="move"
+               transform="translate(1710.2129,394.00781)">
+              <rect
+                 joint-selector="rect"
+                 id="v-291-7"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-74.622223"
+                 y="-28.1875"
+                 width="149.24445"
+                 height="54.451389"
+                 pointer-events="none"
+                 style="display:block" />
+              <text
+                 joint-selector="text"
+                 id="v-290-5"
+                 font-size="24px"
+                 xml:space="preserve"
+                 fill="#444444"
+                 text-anchor="middle"
+                 pointer-events="none"
+                 font-family="Tahoma, Verdana, Helvetica, Arial"
+                 font-weight="normal"
+                 style="display:block"><tspan
+                   dy="-0.30000001em"
+                   id="tspan52-6">Contains</tspan><tspan
+                   dy="1.2em"
+                   x="0"
+                   id="tspan53-5">(Composition)</tspan></text>
+            </g>
+            <g
+               id="v-289-3"
+               label-idx="1"
+               cursor="move"
+               transform="translate(1700.2129,420.40784)">
+              <rect
+                 joint-selector="rect"
+                 id="v-293-0"
+                 fill="#ffffff"
+                 rx="3"
+                 ry="3"
+                 x="-2.2737368e-13"
+                 y="-5.6843419e-14"
+                 width="0"
+                 height="0"
+                 display="none" />
+              <text
+                 joint-selector="text"
+                 id="v-292-4"
+                 fill="#000000"
+                 font-size="14px"
+                 text-anchor="middle"
+                 text-vertical-anchor="middle"
+                 pointer-events="none" />
+            </g>
+          </g>
+        </g>
+        <!--z-index:31-->
+      </g>
+      <g
+         id="g54-8" />
+      <g
+         id="g55-5" />
+      <g
+         display="none"
+         id="g56-5" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "name": "local-sites",
+  "version": "1.0.0",
+  "description": "Local Sites Hapi service with Defra forms",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx index.ts",
+    "build": "npm run build:ts && npm run build:css",
+    "build:ts": "tsc",
+    "build:css": "sass --pkg-importer=node assets/scss/main.scss public/css/main.css",
+    "serve": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@defra/forms-engine-plugin": "^4.5.2",
+    "@defra/forms-model": "^3.0.641",
+    "@hapi/crumb": "^9.0.1",
+    "@hapi/hapi": "^21.4.7",
+    "@hapi/inert": "^7.1.0",
+    "@hapi/vision": "^7.0.3",
+    "@hapi/yar": "^11.0.3",
+    "dotenv": "^17.3.1",
+    "ejs": "^3.1.10",
+    "govuk-frontend": "^5.14.0",
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/hapi__crumb": "^7.3.7",
+    "@types/hapi__hapi": "^20.0.13",
+    "@types/hapi__inert": "^5.2.10",
+    "@types/hapi__vision": "^5.5.8",
+    "@types/hapi__yar": "^10.1.6",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.13.1",
+    "hapi-pino": "^13.0.0",
+    "sass": "^1.98.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=22.11.0"
+  }
+}

@@ -1,0 +1,102 @@
+---
+name: Call for sites
+declaration: "<p class=\"govuk-body\">All the answers you have provided are true to the best of your knowledge.</p>"
+pages:
+  - path: '/your-name'
+    title: What is your name?
+    components:
+      - type: TextField
+        name: fullName
+        title: Full name
+        options:
+          required: true
+        schema: {}
+    next:
+      - path: '/email-address'
+    section: contact-details
+  - path: '/email-address'
+    title: What is your email address?
+    components:
+      - type: EmailAddressField
+        name: emailAddress
+        title: Email address
+        options:
+          required: true
+        schema: {}
+    next:
+      - path: '/user-type'
+    section: contact-details
+  - path: '/user-type'
+    title: What is your interest in the site?
+    components:
+      - type: RadiosField
+        name: userInterest
+        title: |
+          Are you a:
+        list: interestList
+        options:
+          required: true
+        schema: {}
+    next:
+      - path: '/site-location'
+    section: site-details
+  - path: '/site-location'
+    title: Location of suggested site
+    components:
+      - type: MultilineTextField
+        name: siteLocation
+        title: Site location
+        hint: Please provide the address or a description of the location
+        options:
+          required: true
+        schema: {}
+      - type: OsGridRefField
+        name: gridReference
+        title: Ordnance Survey grid reference (optional)
+        options:
+          required: false
+        schema: {}
+    next:
+      - path: '/declaration'
+    section: site-details
+  - title: Declaration
+    path: '/declaration'
+    section: submission
+    components:
+      - name: declaration
+        title: Declaration
+        type: DeclarationField
+        content: 'I confirm that the information provided is accurate'
+        options:
+          required: true
+    next:
+      - path: '/summary'
+  - title: Summary
+    path: '/summary'
+    controller: './pages/summary.js'
+    components: []
+    next: []
+conditions: []
+sections:
+  - name: contact-details
+    title: Contact details
+  - name: site-details
+    title: Site details
+  - name: submission
+    title: Submission
+lists:
+  - title: Interest in the site
+    name: interestList
+    type: string
+    items:
+      - text: Property owner
+        value: owner
+      - text: Land developer
+        value: developer
+      - text: Planning agent
+        value: agent
+      - text: Local resident
+        value: resident
+      - text: Other
+        value: other
+startPage: '/your-name'

@@ -1,0 +1,2501 @@
+{
+  "_root": {
+    "edges": [
+      "WNSyfeDPP2",
+      "9RY4u18KGX",
+      "kBqyhsDHZS",
+      "KRPa2fncrI",
+      "IznNjuQvQt",
+      "4umwo1OzAu",
+      "JI7RY0GWXa",
+      "EdnHIKadUE",
+      "D1mMXjvhAd",
+      "O3JM5m0Sba",
+      "p2ARcxiUfR",
+      "9g5yhM3dDj",
+      "yljJ78ZxfC",
+      "NuNp3LjHkF",
+      "ulDUwhmcCe"
+    ]
+  },
+  "03edq3Yjsx": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "fSCBrbHCza"
+    ]
+  },
+  "0bibMTuTCQ": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "18bfWUOS2u": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "1FsCC6tYUS": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "1bFyu9BRQN": {
+    "data": {
+      "val": "brownfieldSite",
+      "text": "Brownfield site"
+    },
+    "type": 200,
+    "edges": [
+      "rR3rCWBJ57"
+    ]
+  },
+  "1jdWxqGanm": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "nkAa7xjQ4D"
+    ]
+  },
+  "1nzbv9UhE9": {
+    "data": {
+      "val": "listed.gradeTwo",
+      "text": "Grade II"
+    },
+    "type": 200,
+    "edges": [
+      "gyr4h0d5u8"
+    ]
+  },
+  "1rhCE007SX": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "hIh56Qe9BJ"
+    ]
+  },
+  "2chcpjgdHN": {
+    "data": {
+      "val": "site.usage.current.c3",
+      "text": "Class C3: Dwelling-houses"
+    },
+    "type": 200
+  },
+  "2e33nLAjTu": {
+    "data": {
+      "val": "site.usage.current.f2",
+      "text": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation"
+    },
+    "type": 200
+  },
+  "3PxUm5NMjs": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside an area of outstanding natural beauty?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "03edq3Yjsx",
+      "P25u024mah",
+      "8bg3ETemMk"
+    ]
+  },
+  "3cOSDPjSHV": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200
+  },
+  "3moOXftCQL": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a conservation area?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "kmxYYl215Q",
+      "6g3O0W6npL",
+      "1FsCC6tYUS"
+    ]
+  },
+  "3oPtpi8KyO": {
+    "data": {
+      "fn": "property.constraints.planning",
+      "tags": [],
+      "text": "Which constraints apply?",
+      "categories": [
+        {
+          "count": 3,
+          "title": "Listed building"
+        },
+        {
+          "count": 2,
+          "title": "Flood zone"
+        },
+        {
+          "count": 4,
+          "title": "Designated land"
+        },
+        {
+          "count": 4,
+          "title": "Ecology"
+        },
+        {
+          "count": 7,
+          "title": "Other constraints"
+        }
+      ],
+      "allRequired": false,
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 105,
+    "edges": [
+      "8bjtGSxWjh",
+      "1nzbv9UhE9",
+      "xfhZwxmkH1",
+      "dAGqr74MhI",
+      "iqPB3UtfRj",
+      "mv7MieiBQ8",
+      "yTT86nTbpK",
+      "GwTtDR02NS",
+      "pv5h3UO3PZ",
+      "U5OkHaiLfg",
+      "rs3A95S7e7",
+      "AgXJo4W8ft",
+      "vx5QeURzRz",
+      "G0nk7MD6Z3",
+      "K9Md3esEMZ",
+      "mcMEA5uLN0",
+      "7OT76RzRk2",
+      "hRFlLBBDq1",
+      "1bFyu9BRQN",
+      "YLLeCcADqT"
+    ]
+  },
+  "4Df8OQLWYZ": {
+    "data": {
+      "fn": "site.usage.potential",
+      "tags": [],
+      "text": "What could the site be used for?",
+      "allRequired": false,
+      "description": "<p>Read the <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.planningportal.co.uk/permission/common-projects/change-of-use/use-classes\">Planning Portal</a> for a full explanation of the planning use classes.</p>",
+      "neverAutoAnswer": true,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 105,
+    "edges": [
+      "RreS6iL5Wv",
+      "WbzKgGmqze",
+      "exUITeHJBW",
+      "STlttmPe2F",
+      "OOA9APNtrC",
+      "ankazkxBFV",
+      "dJ00nYYlNp",
+      "OM1cjKkksE",
+      "UNEJzcb6HI",
+      "pyrW3V5EHA",
+      "TQHQ3mDCvl",
+      "qtWgzCodFY",
+      "uYWNiq5xCL",
+      "DKZG8QYtY2"
+    ]
+  },
+  "4umwo1OzAu": {
+    "data": {
+      "tags": [],
+      "title": "Find the site",
+      "description": "<p>If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.</p>",
+      "newAddressTitle": "Click or tap at where the site is on the map and name it below",
+      "allowNewAddresses": true,
+      "newAddressDescription": "You will need to select a location and provide a name to continue",
+      "newAddressDescriptionLabel": "Name the site"
+    },
+    "type": 9
+  },
+  "4wvL6QirvI": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside green belt?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "6nJqknkISu",
+      "vBRkeMAUAo",
+      "7QWfetDu3h"
+    ]
+  },
+  "5FRIKbsRTi": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "5oZlOsai2i": {
+    "data": {
+      "val": "propertyOwner",
+      "text": "Property owner"
+    },
+    "type": 200
+  },
+  "5pR5oKNuEQ": {
+    "data": {
+      "val": "landOwner",
+      "text": "Land owner"
+    },
+    "type": 200
+  },
+  "69KEl8XHO5": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "6g3O0W6npL": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "6mKSk63BUA": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "6nJqknkISu": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "wPHFIyppoQ"
+    ]
+  },
+  "75ZyKB0Qpb": {
+    "data": {
+      "tags": [],
+      "title": "When do you expect the first units to be ready on site?",
+      "description": "<p>If you do not know the day of completion, enter 01.</p>"
+    },
+    "type": 120
+  },
+  "7IvdlI7QiS": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "7OT76RzRk2": {
+    "data": {
+      "val": "monument",
+      "text": "Scheduled monument"
+    },
+    "type": 200,
+    "edges": [
+      "npl4tVEMcE"
+    ]
+  },
+  "7QWfetDu3h": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "7kggX9tm90": {
+    "data": {
+      "text": "None of the above",
+      "exclusive": true
+    },
+    "type": 200
+  },
+  "7qvG1lwT2y": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "7sJQbpAQKO": {
+    "data": {
+      "text": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?"
+    },
+    "type": 200
+  },
+  "84zzP0FfKr": {
+    "data": {
+      "fn": "site.constraints.other",
+      "tags": [],
+      "text": "Are you aware of any other constraints?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "YwStQQIToa",
+      "TzOBSb8y0P"
+    ]
+  },
+  "8HhKzNioyV": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "8bg3ETemMk": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "8bjtGSxWjh": {
+    "data": {
+      "val": "listed.gradeOne",
+      "text": "Grade 1"
+    },
+    "type": 200,
+    "edges": [
+      "cXePOCgTc3"
+    ]
+  },
+  "8ihqARdLDP": {
+    "data": {
+      "val": "public",
+      "text": "Public sector organisation"
+    },
+    "type": 200
+  },
+  "9HrhUS1C7f": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "9RY4u18KGX": {
+    "data": {
+      "tags": [
+        "sensitiveData"
+      ],
+      "title": "Contact details",
+      "length": "short",
+      "description": "<p>If you are submitting on behalf of someone else you will need their name, phone number and address</p>"
+    },
+    "type": 360
+  },
+  "9a64FFEPa4": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "9f6e8hIayo": {
+    "data": {
+      "fn": "submitter",
+      "tags": [
+        "sensitiveData"
+      ],
+      "title": "Your contact details",
+      "description": "<p>Your contact details will not be shared with anyone else or published. We will use this information as our main contact for this site.</p>"
+    },
+    "type": 135
+  },
+  "9g5yhM3dDj": {
+    "data": {
+      "text": "Viability"
+    },
+    "type": 300,
+    "edges": [
+      "aOdOjtJv4i",
+      "Ks5L6dGtYx",
+      "4Df8OQLWYZ",
+      "STEfYgVDym",
+      "SxPclP6hZX",
+      "zS4JCGhOgC",
+      "eXadUVrzjR",
+      "jXTQ4mcNlD",
+      "mOv1zM7gXq",
+      "CIgkykDx64",
+      "fzLY15DtIh",
+      "CJvIsCa6VS",
+      "vWRVzdiefk",
+      "iF9bP3TYKK",
+      "75ZyKB0Qpb",
+      "U07JpGbNuu",
+      "d38GxtJYZJ"
+    ]
+  },
+  "9rCzREFVhc": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.designated.WHS",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a world heritage site?"
+    },
+    "type": 110
+  },
+  "AAuUnpMN92": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "lDscHfeSd0"
+    ]
+  },
+  "AFrdCG2tom": {
+    "data": {
+      "val": "company",
+      "text": "Company"
+    },
+    "type": 200
+  },
+  "AgXJo4W8ft": {
+    "data": {
+      "val": "nature.SPA",
+      "text": "Special Protection Area (SPA)"
+    },
+    "type": 200,
+    "edges": [
+      "CLWArQ6YgG"
+    ]
+  },
+  "C282RqcvvX": {
+    "data": {
+      "val": "site.usage.current.c2a",
+      "text": "Class C2a: Secure residential institutions, for example prisons, young offenders' institutions, detention centres or secure training centres"
+    },
+    "type": 200
+  },
+  "C9jKQNzHkK": {
+    "data": {
+      "val": "commercial",
+      "text": "Commercial or business operator"
+    },
+    "type": 200
+  },
+  "CHAKMErZ0J": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.articleFour.caz",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a central activities zone?"
+    },
+    "type": 110
+  },
+  "CIgkykDx64": {
+    "data": {
+      "text": "Does the site have any contamination or pollution constraints?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "WCWrfMJGKF",
+      "bob6dYQNaT"
+    ]
+  },
+  "CJvIsCa6VS": {
+    "data": {
+      "type": "long",
+      "title": "Provide details of the constraints"
+    },
+    "type": 110
+  },
+  "CKOwRIej1U": {
+    "data": {
+      "val": "developer",
+      "text": "Developer"
+    },
+    "type": 200
+  },
+  "CLWArQ6YgG": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a special protection area?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "TUwdsqRojX",
+      "0bibMTuTCQ",
+      "jpVqTnR8Qu"
+    ]
+  },
+  "CuobKr6bzN": {
+    "data": {
+      "val": "site.usage.current.f1",
+      "text": "Class F1: Learning and non-residential institutions, for example schools, museums, libraries or art galleries"
+    },
+    "type": 200
+  },
+  "D1mMXjvhAd": {
+    "data": {
+      "fn": "property.constraints.planning",
+      "tags": [],
+      "title": "Planning constraints",
+      "dataValues": [
+        "archaeologicalPriorityArea",
+        "articleFour",
+        "articleFour.caz",
+        "battlefield",
+        "brownfieldSite",
+        "designated.AONB",
+        "designated.conservationArea",
+        "greenBelt",
+        "designated.nationalPark",
+        "designated.nationalPark.broads",
+        "designated.WHS",
+        "flood",
+        "listed",
+        "monument",
+        "nature.ASNW",
+        "nature.ramsarSite",
+        "nature.SAC",
+        "nature.SPA",
+        "nature.SSSI",
+        "registeredPark",
+        "road.classified",
+        "tpo"
+      ],
+      "disclaimer": "<p><strong>This page does not include information about historic planning conditions that may apply to this property.</strong></p>",
+      "description": "<p>Planning constraints might limit how you can develop or use the site</p>"
+    },
+    "type": 11
+  },
+  "D70cMzTT91": {
+    "data": {
+      "val": "commercial",
+      "text": "Commercial or business operator"
+    },
+    "type": 200
+  },
+  "DC5eiF2kOS": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "qkp6N6srTs"
+    ]
+  },
+  "DG7j0TWV2s": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site containing protected tree(s)?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "O5GYSlftmg",
+      "FiSJUpGSpT",
+      "9a64FFEPa4"
+    ]
+  },
+  "DKZG8QYtY2": {
+    "data": {
+      "val": "site.usage.potential.other",
+      "text": "Other, known as 'sui generis': uses which do not fall within the specified use classes in this list"
+    },
+    "type": 200,
+    "edges": [
+      "M9D7PDC85H"
+    ]
+  },
+  "DMhUqFXB6A": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "Dufi2EEt8W": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "E4mCermW7P": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "EdnHIKadUE": {
+    "data": {
+      "tags": [],
+      "title": "Constraints",
+      "length": "medium",
+      "description": "<p>Explain anything that will hold up this site's development</p>"
+    },
+    "type": 360
+  },
+  "Ef4Sx0Uirr": {
+    "data": {
+      "tags": [],
+      "type": "long",
+      "title": "Provide details of how the site has been marketed"
+    },
+    "type": 110
+  },
+  "EhCaB8gjWj": {
+    "data": {
+      "fn": "submitter.type",
+      "tags": [
+        "sensitiveData"
+      ],
+      "text": "Which of the following best describes you (or your organisation)?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "WPPNiMKBzC",
+      "AFrdCG2tom",
+      "d7NlYsyFAp",
+      "TbuFIyi5gQ",
+      "kFohIAxtRU"
+    ]
+  },
+  "EnvDGbFbwd": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "EwO3X1pK2G": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "EysFdKYIfI": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.designated.conservationArea",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a conservation area?"
+    },
+    "type": 110
+  },
+  "F02AAyOlnT": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "F5FxLMAMOA": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "FiSJUpGSpT": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "G0nk7MD6Z3": {
+    "data": {
+      "val": "articleFour.caz",
+      "text": "Central Activities Zone (CAZ)"
+    },
+    "type": 200,
+    "edges": [
+      "HeePh0nefo"
+    ]
+  },
+  "GKe7B9M4HK": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside an ancient woodland?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "u0Gamf2lEV",
+      "F02AAyOlnT",
+      "tIZEKOGbNq"
+    ]
+  },
+  "GVQgrZPT3B": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.nature.SPA",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a special protection area?"
+    },
+    "type": 110
+  },
+  "GsfpUP9spJ": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "qTfceCFsUP"
+    ]
+  },
+  "GwTtDR02NS": {
+    "data": {
+      "val": "designated.AONB",
+      "text": "Area of Outstanding Natural Beauty"
+    },
+    "type": 200,
+    "edges": [
+      "3PxUm5NMjs"
+    ]
+  },
+  "HeePh0nefo": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a central activities zone?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "vhEBGIMVOS",
+      "VLfFxroZoG",
+      "zMwedtrrxC"
+    ]
+  },
+  "ITYXVXYbAc": {
+    "data": {
+      "fn": "submitter.siteConnectionOther",
+      "type": "short",
+      "title": "Please explain your connection to the site"
+    },
+    "type": 110
+  },
+  "IYcQu1p6JS": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "IrSgCaooLj": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "IuvSkVDPw7": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.designated.nationalPark",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a national park?"
+    },
+    "type": 110
+  },
+  "IznNjuQvQt": {
+    "data": {
+      "tags": [],
+      "title": "Select site",
+      "length": "medium",
+      "description": "<p>You will need to locate your site on a map and draw or upload its boundary</p>"
+    },
+    "type": 360
+  },
+  "JI7RY0GWXa": {
+    "data": {
+      "fn": "proposal.site",
+      "info": "<p>This outline identifies the location of the proposed changes on a map. This information is required for all planning applications. It is sometimes called a 'red line drawing' or 'location plan'.</p>",
+      "title": "Confirm your site boundary",
+      "policyRef": "<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.legislation.gov.uk/uksi/2015/595/article/7\">The Town and Country Planning (Development Management Procedure) (England) Order 2015</a>,</p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.gov.uk/government/collections/planning-practice-guidance\">Planning Practice Guidance (PPG)</a></p>",
+      "description": "<p>The red line shown below should include:</p><ul><li><p>the outline of your site boundary</p></li><li><p>any works outside the site boundary</p></li><li><p>areas that will be closed off or you'll need access to during the works</p></li></ul><p>If the red line already includes all these, select continue. If not, select More information for guidance on how to amend or redraw the outline.</p>",
+      "howMeasured": "<p>We have pre-populated the map with a red outline that includes the entire property using information from Land Registry.</p><p>In some cases, this outline might not include all the works or the areas that will be closed off. This might be because you're proposing works to a public highway (such as a dropped kerb), doing works that involve multiple properties, or works to a building that is part of a larger estate.</p><p>In these cases, you should amend the red outline by dragging the edges, or erase it by clicking the 🗑️-icon on the map and draw a new outline.</p><p></p><h1>How to draw and amend the outline</h1><ol><li><p>Move the cursor to the corner you want to start with and click or tap once.<br><br></p><img src=\"https://api.editor.planx.uk/file/public/9axlxbxo/Draw%20boundary_step%201.png\" alt=\"Move the cursor to the corner you want to start with and click or tap once.\"><p><br></p></li><li><p>Move the cursor to the next corner and click or tap.<br><br></p><img src=\"https://api.editor.planx.uk/file/public/5npyu7aq/Draw%20boundary_step%202.png\" alt=\"Move the cursor to the next corner and click or tap.\"><p><br></p></li><li><p>Repeat until you have the shape you need.<br><br></p><img src=\"https://api.editor.planx.uk/file/public/3ddotc4q/Draw%20boundary_step%203.png\" alt=\"Repeat until you have the shape you need.\"><p><br></p></li><li><p>Click or tap the last corner again to stop drawing.<br><br></p><img src=\"https://api.editor.planx.uk/file/public/pen82j73/Draw%20boundary_step%204.png\" alt=\"Click or tap the last corner again to stop drawing.\"><p><br></p></li><li><p>To amend the outline, click or tap on a line and drag it into a new position.<br><br></p><img src=\"https://api.editor.planx.uk/file/public/ko11wuez/Draw%20boundary_step%205.png\" alt=\"To amend the outline, click or tap on a line and drag it into a new position\"><p></p></li></ol><p></p>",
+      "hideFileUpload": false,
+      "titleForUploading": "Upload a site boundary",
+      "descriptionForUploading": "<p>Your site boundary must:</p><ul><li><p>be based on an accurate, recognisable map</p></li><li><p>be drawn to a scale, labelled, and/or marked with a scale bar</p></li><li><p>show the site outline in red</p></li><li><p>include a<strong> </strong>north point</p></li></ul><p></p>"
+    },
+    "type": 10
+  },
+  "JSKSp66qHu": {
+    "data": {
+      "val": "developer",
+      "text": "Developer"
+    },
+    "type": 200
+  },
+  "JhgW1X8jDY": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "K9Md3esEMZ": {
+    "data": {
+      "val": "articleFour",
+      "text": "Article 4"
+    },
+    "type": 200,
+    "edges": [
+      "aPMrMUBGvi"
+    ]
+  },
+  "KHJFqZC85t": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "IuvSkVDPw7"
+    ]
+  },
+  "KRPa2fncrI": {
+    "data": {
+      "tags": [
+        "sensitiveData"
+      ],
+      "text": "Add contact to submitter"
+    },
+    "type": 300,
+    "edges": [
+      "EhCaB8gjWj",
+      "dN5B0iSPoF",
+      "9f6e8hIayo"
+    ]
+  },
+  "Ke8SAI9UAq": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site containing a Grade II* listed building?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "DC5eiF2kOS",
+      "LIibpaHS9E",
+      "QXddMdn92H"
+    ]
+  },
+  "Ks5L6dGtYx": {
+    "data": {
+      "tags": [],
+      "text": "Are there existing uses on this site with a lease?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "LvpXt5iAlg",
+      "8HhKzNioyV",
+      "R4DuwLiayS"
+    ]
+  },
+  "LDFJ6M7PFg": {
+    "data": {
+      "val": "site.usage.current.c4",
+      "text": "Class C4: Houses in multiple occupation"
+    },
+    "type": 200
+  },
+  "LIibpaHS9E": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "LPCYwbrdG3": {
+    "data": {
+      "val": "propertyOwner",
+      "text": "Property owner"
+    },
+    "type": 200
+  },
+  "LrtvX7eohz": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "LvpXt5iAlg": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200
+  },
+  "M2Rdd6kkek": {
+    "data": {
+      "val": "site.usage.current.other",
+      "text": "Other, known as 'sui generis': uses which do not fall within the specified use classes in this list"
+    },
+    "type": 200,
+    "edges": [
+      "Z9RLGSCnfv"
+    ]
+  },
+  "M9D7PDC85H": {
+    "data": {
+      "type": "short",
+      "title": "Provide a description of the proposed site usage "
+    },
+    "type": 110
+  },
+  "NGrd0RYNLy": {
+    "data": {
+      "fn": "submitter.client.type",
+      "tags": [],
+      "text": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "oIo57ZRdso",
+      "YJDonkhSwy",
+      "rEdCph3MFH",
+      "8ihqARdLDP",
+      "YALwMWBDsa"
+    ]
+  },
+  "NuNp3LjHkF": {
+    "data": {
+      "tags": [],
+      "title": "Send",
+      "destinations": [
+        "email"
+      ]
+    },
+    "type": 650
+  },
+  "NwePEVBedM": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "hRI5vwGrzz"
+    ]
+  },
+  "O3JM5m0Sba": {
+    "data": {
+      "text": "Constraints"
+    },
+    "type": 300,
+    "edges": [
+      "3oPtpi8KyO",
+      "84zzP0FfKr"
+    ]
+  },
+  "O5GYSlftmg": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "bNB0qfkPEd"
+    ]
+  },
+  "OM1cjKkksE": {
+    "data": {
+      "val": "site.usage.potential.e",
+      "text": "Class E: Commercial, Business and Service"
+    },
+    "type": 200,
+    "edges": [
+      "hCcn75LWF4"
+    ]
+  },
+  "OOA9APNtrC": {
+    "data": {
+      "val": "site.usage.potential.c2a",
+      "text": "Class C2a: Secure residential institutions, for example prisons, young offenders' institutions, detention centres or secure training centres"
+    },
+    "type": 200,
+    "edges": [
+      "XY19LyQ4Jv"
+    ]
+  },
+  "P25u024mah": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "PSugv2oWQj": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "Q5yphKvZxp": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "hEhi5TmVFU"
+    ]
+  },
+  "QXddMdn92H": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "R4DuwLiayS": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "R80gXATXvn": {
+    "data": {
+      "val": "localResident",
+      "text": "Local resident"
+    },
+    "type": 200
+  },
+  "RotvW1VCFh": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "RreS6iL5Wv": {
+    "data": {
+      "val": "site.usage.potential.b2",
+      "text": "Class B2: General industry"
+    },
+    "type": 200,
+    "edges": [
+      "6mKSk63BUA"
+    ]
+  },
+  "SCzOAMsjoM": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "STEfYgVDym": {
+    "data": {
+      "fn": "site.usage.potential.housing",
+      "tags": [],
+      "text": "Housing?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": true
+    },
+    "type": 100,
+    "edges": [
+      "yXuaGhSPix",
+      "mvyoLTdFVn"
+    ]
+  },
+  "STlttmPe2F": {
+    "data": {
+      "val": "site.usage.potential.c2",
+      "text": "Class C2: Residential institutions, for example care homes, boarding schools and colleges, hospitals or nursing homes"
+    },
+    "type": 200,
+    "edges": [
+      "EnvDGbFbwd"
+    ]
+  },
+  "Skvovskjt5": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside world heritage site?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "cSCtNYVyiK",
+      "9HrhUS1C7f",
+      "5FRIKbsRTi"
+    ]
+  },
+  "SuoKVSpCcg": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "SxPclP6hZX": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "tags": [],
+      "text": "Employment?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": true
+    },
+    "type": 100,
+    "edges": [
+      "mSEwdzayoA",
+      "7IvdlI7QiS"
+    ]
+  },
+  "T6QFvRTZ02": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "TQHQ3mDCvl": {
+    "data": {
+      "val": "site.usage.potential.keepSame",
+      "text": "Same as current use"
+    },
+    "type": 200
+  },
+  "TUwdsqRojX": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "GVQgrZPT3B"
+    ]
+  },
+  "TbuFIyi5gQ": {
+    "data": {
+      "val": "public",
+      "text": "Public sector organisation"
+    },
+    "type": 200
+  },
+  "Tof3M53A6q": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "TwZzlqSpMy": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "TzOBSb8y0P": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "U07JpGbNuu": {
+    "data": {
+      "title": "When do you expect the development to be finished?",
+      "description": "<p>If you do not know the day of completion, enter 01.</p>"
+    },
+    "type": 120
+  },
+  "U5OkHaiLfg": {
+    "data": {
+      "val": "nature.ramsar",
+      "text": "Ramsar site"
+    },
+    "type": 200,
+    "edges": [
+      "sqIWfOzwhr"
+    ]
+  },
+  "UNEJzcb6HI": {
+    "data": {
+      "val": "site.usage.potential.f1",
+      "text": "Class F1: Learning and non-residential institutions, for example schools, museums, libraries or art galleries"
+    },
+    "type": 200,
+    "edges": [
+      "7qvG1lwT2y"
+    ]
+  },
+  "VLfFxroZoG": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "WCWrfMJGKF": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "YbUY8SKnoh"
+    ]
+  },
+  "WNSyfeDPP2": {
+    "data": {
+      "tags": [],
+      "content": "<h1>Suggest a site for the local plan</h1><p>We must identify additional land for development as part of our Local Plan 2040. This will meet the needs of our residents and businesses up to 2040.&nbsp;</p><p>We want to look at a number of options, so we can choose the most suitable sites for new developments.</p><h2>Call for sites</h2><p>If you have any suggestions for sites when we are developing the Local Plan, we want to hear from you. This is known as a 'call for sites'.</p><p>This call for sites does not determine how many new developments we need, or which sites will be allocated for development. It's an opportunity for local residents, community groups, business operators, landowners and developers to suggest sites that they would like to be considered as part of the Local Plan 2040.</p><h2>Before you start</h2><p>You will need to provide the following information in this service:</p><ul><li><p>details of the person or organisation you're representing</p></li><li><p>the site boundary</p></li><li><p>a pre-application reference if you have had any pre-application discussions with the council about this site</p></li><li><p>potential site constraints and how you plan to mitigate them</p></li><li><p>the development's scale and the number of homes or jobs you think the site could accommodate</p></li><li><p>when you expect the site to be ready for development</p></li><li><p>when you expect first completions on site</p></li></ul><p></p>",
+      "resetButton": false
+    },
+    "type": 250
+  },
+  "WPPNiMKBzC": {
+    "data": {
+      "val": "individual",
+      "text": "Private individual"
+    },
+    "type": 200
+  },
+  "WV9uHGUwMC": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.flood.zoneThree",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside Flood Zone 3"
+    },
+    "type": 110
+  },
+  "WbzKgGmqze": {
+    "data": {
+      "val": "site.usage.potential.b8",
+      "text": "Class B8: Storage and distribution"
+    },
+    "type": 200,
+    "edges": [
+      "DMhUqFXB6A"
+    ]
+  },
+  "WpUHEilIpt": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "X71IdxUlon": {
+    "data": {
+      "val": "communityGroup",
+      "text": "Community group"
+    },
+    "type": 200
+  },
+  "XL4eKCLBeu": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.flood.zoneTwo",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside Flood Zone 2"
+    },
+    "type": 110
+  },
+  "XY19LyQ4Jv": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "Xy7xbsD9BZ": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "YALwMWBDsa": {
+    "data": {
+      "val": "parishCouncil",
+      "text": "Parish or community council"
+    },
+    "type": 200
+  },
+  "YJDonkhSwy": {
+    "data": {
+      "val": "company",
+      "text": "Company"
+    },
+    "type": 200
+  },
+  "YLLeCcADqT": {
+    "data": {
+      "val": "battlefield",
+      "text": "Historic battlefield"
+    },
+    "type": 200,
+    "edges": [
+      "wOEttkZhoF"
+    ]
+  },
+  "YTsh5gvD5R": {
+    "data": {
+      "val": "landOwner",
+      "text": "Land owner"
+    },
+    "type": 200
+  },
+  "Yb2zjL2CHv": {
+    "data": {
+      "fn": "submitter.client",
+      "tags": [
+        "sensitiveData"
+      ],
+      "title": "Their contact details",
+      "description": "<p>Their contact details will not be shared with anyone else or published</p>"
+    },
+    "type": 135
+  },
+  "YbUY8SKnoh": {
+    "data": {
+      "type": "extraLong",
+      "title": "Explain what dangerous substances are present at the site.",
+      "description": "<p>Find out if your site is covered by the <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://notifications.hse.gov.uk/COMAH2015/Search.aspx\">Control of Major Accident Hazards (COMAH) regulations</a>.</p>"
+    },
+    "type": 110
+  },
+  "YgeVWZz64f": {
+    "data": {
+      "type": "extraLong",
+      "title": "Explain how you will provide vehicle access to and from the public highway "
+    },
+    "type": 110
+  },
+  "YwStQQIToa": {
+    "data": {
+      "val": "true",
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "qMdC61ge0Y"
+    ]
+  },
+  "Z9RLGSCnfv": {
+    "data": {
+      "type": "short",
+      "title": "Provide a description of the proposed site usage "
+    },
+    "type": 110
+  },
+  "ZDngd057F5": {
+    "data": {
+      "text": "The site can't be connected to existing utilities, for example sewers, electricity, gas and broadband"
+    },
+    "type": 200
+  },
+  "ZDsqPrY4af": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a national park?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "KHJFqZC85t",
+      "IrSgCaooLj",
+      "RotvW1VCFh"
+    ]
+  },
+  "ZYwTVfDTBV": {
+    "data": {
+      "val": "site.usage.current.b8",
+      "text": "Class B8: Storage and distribution"
+    },
+    "type": 200
+  },
+  "Zx58WyWmxm": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200
+  },
+  "aOdOjtJv4i": {
+    "data": {
+      "fn": "site.usage.current",
+      "text": "What is the site currently used for?",
+      "allRequired": false,
+      "description": "<p>Select the planning use class relevant to the site.</p><p>Read the <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.planningportal.co.uk/permission/common-projects/change-of-use/use-classes\">Planning Portal</a> for a full explanation of the planning use classes.</p>",
+      "neverAutoAnswer": true,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 105,
+    "edges": [
+      "tFr8ZFevW2",
+      "ZYwTVfDTBV",
+      "rUsSkE2iYa",
+      "fmbAZ5O49J",
+      "C282RqcvvX",
+      "2chcpjgdHN",
+      "LDFJ6M7PFg",
+      "sdWmeKUL74",
+      "CuobKr6bzN",
+      "2e33nLAjTu",
+      "M2Rdd6kkek",
+      "g07TFbAeJ0"
+    ]
+  },
+  "aPMrMUBGvi": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being subject to an Article 4 direction?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "oyYBm3QpEu",
+      "PSugv2oWQj",
+      "SuoKVSpCcg"
+    ]
+  },
+  "ankazkxBFV": {
+    "data": {
+      "val": "site.usage.potential.c3",
+      "text": "Class C3: Dwelling-houses"
+    },
+    "type": 200,
+    "edges": [
+      "pIESasAPmT"
+    ]
+  },
+  "bNB0qfkPEd": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.tpo",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing protected tree(s)?"
+    },
+    "type": 110
+  },
+  "bob6dYQNaT": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "byhPBpalET": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "WV9uHGUwMC"
+    ]
+  },
+  "cSCtNYVyiK": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "9rCzREFVhc"
+    ]
+  },
+  "cXePOCgTc3": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site containing a Grade I listed building?",
+      "description": "<p>If you do not provide an explanation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "1rhCE007SX",
+      "LrtvX7eohz",
+      "vCVIny4VUW"
+    ]
+  },
+  "d1h6OjnaUk": {
+    "data": {
+      "fn": "submitter.client.siteConnection",
+      "tags": [],
+      "text": "What is their main connection to the site?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "YTsh5gvD5R",
+      "5oZlOsai2i",
+      "JSKSp66qHu",
+      "C9jKQNzHkK",
+      "dDpvalhGyq",
+      "thlXhye8Lf",
+      "g2ECNCaqcQ"
+    ]
+  },
+  "d38GxtJYZJ": {
+    "data": {
+      "type": "extraLong",
+      "title": " Provide any additional comments you want to make about the site",
+      "description": "<p>Tell us if there's anything else you'd like us to know about this site, and the use or uses you have suggested for it.</p>"
+    },
+    "type": 110
+  },
+  "d7NlYsyFAp": {
+    "data": {
+      "val": "charity",
+      "text": "Charity"
+    },
+    "type": 200
+  },
+  "dAGqr74MhI": {
+    "data": {
+      "val": "flood.zoneThree",
+      "text": "Risk level 3"
+    },
+    "type": 200,
+    "edges": [
+      "ujlTcRij3a"
+    ]
+  },
+  "dDpvalhGyq": {
+    "data": {
+      "val": "localResident",
+      "text": "Local resident"
+    },
+    "type": 200
+  },
+  "dJ00nYYlNp": {
+    "data": {
+      "val": "site.usage.potential.c4",
+      "text": "Class C4: Houses in multiple occupation"
+    },
+    "type": 200,
+    "edges": [
+      "jqwG3Wiw0O"
+    ]
+  },
+  "dN5B0iSPoF": {
+    "data": {
+      "fn": "submitter.siteConnection",
+      "text": "What is your connection to the site?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "5pR5oKNuEQ",
+      "LPCYwbrdG3",
+      "CKOwRIej1U",
+      "D70cMzTT91",
+      "R80gXATXvn",
+      "X71IdxUlon",
+      "dxMnpU3HXt"
+    ]
+  },
+  "dxMnpU3HXt": {
+    "data": {
+      "val": "other",
+      "text": "Other",
+      "description": "On the next page you will be given the opportunity to explain your connection"
+    },
+    "type": 200,
+    "edges": [
+      "ITYXVXYbAc"
+    ]
+  },
+  "eBvfHgDLAS": {
+    "data": {
+      "fn": "submitter.siteConnectionOther",
+      "type": "short",
+      "title": "Please explain your connection to the site"
+    },
+    "type": 110
+  },
+  "eMCjoFYPJ4": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "eWI87GmQ4v": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "XL4eKCLBeu"
+    ]
+  },
+  "eWU6ndapym": {
+    "data": {
+      "fn": "site.usage.potential.housing.count",
+      "tags": [],
+      "type": "short",
+      "title": "How many homes will this site provide?",
+      "description": "<p>How many residential units will the development provide?</p>"
+    },
+    "type": 110
+  },
+  "eXadUVrzjR": {
+    "data": {
+      "tags": [],
+      "text": "Does this site have multiple owners?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "GsfpUP9spJ",
+      "TwZzlqSpMy",
+      "qNV1EamsbU"
+    ]
+  },
+  "exUITeHJBW": {
+    "data": {
+      "val": "site.usage.potential.c1",
+      "text": "Class C1: Hotels"
+    },
+    "type": 200,
+    "edges": [
+      "hW7GTmCR1N"
+    ]
+  },
+  "fOevdrBAG0": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "k8QACHPntS"
+    ]
+  },
+  "fSCBrbHCza": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.designated.ANOB",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside an area of outstanding national beauty (ANOB)?",
+      "description": "<p>Explain what analysis you have already done or what you plan to do in the future. </p>"
+    },
+    "type": 110
+  },
+  "fmbAZ5O49J": {
+    "data": {
+      "val": "site.usage.current.c2",
+      "text": "Class C2: Residential institutions, for example care homes, boarding schools and colleges, hospitals or nursing homes"
+    },
+    "type": 200
+  },
+  "fzLY15DtIh": {
+    "data": {
+      "tags": [],
+      "text": "Does the site have any of these constraints?",
+      "allRequired": false,
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 105,
+    "edges": [
+      "gIKY0JFFJR",
+      "7sJQbpAQKO",
+      "ZDngd057F5",
+      "SCzOAMsjoM",
+      "7kggX9tm90"
+    ]
+  },
+  "g07TFbAeJ0": {
+    "data": {
+      "val": "site.usage.current.undeveloped",
+      "text": "Undeveloped land"
+    },
+    "type": 200
+  },
+  "g2ECNCaqcQ": {
+    "data": {
+      "val": "other",
+      "text": "Other",
+      "description": "On the next page you will be given the opportunity to explain your connection"
+    },
+    "type": 200,
+    "edges": [
+      "eBvfHgDLAS"
+    ]
+  },
+  "gIKY0JFFJR": {
+    "data": {
+      "text": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?"
+    },
+    "type": 200
+  },
+  "gyr4h0d5u8": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site containing a Grade II listed building?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "hrvWlhk08P",
+      "pZwWpB05RQ",
+      "T6QFvRTZ02"
+    ]
+  },
+  "hCcn75LWF4": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "hEhi5TmVFU": {
+    "data": {
+      "tags": [
+        "sensitiveData"
+      ],
+      "text": "Add client contact to submitter"
+    },
+    "type": 300,
+    "edges": [
+      "NGrd0RYNLy",
+      "d1h6OjnaUk",
+      "Yb2zjL2CHv"
+    ]
+  },
+  "hIh56Qe9BJ": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.listed.gradeOne",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing a Grade I listed building"
+    },
+    "type": 110
+  },
+  "hRFlLBBDq1": {
+    "data": {
+      "val": "greenBelt",
+      "text": "Green belt"
+    },
+    "type": 200,
+    "edges": [
+      "4wvL6QirvI"
+    ]
+  },
+  "hRI5vwGrzz": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.brownfieldSite",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing brownfield land?"
+    },
+    "type": 110
+  },
+  "hW7GTmCR1N": {
+    "data": {
+      "fn": "site.usage.potential.employment",
+      "val": "true",
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "hrvWlhk08P": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "oklWLTVlLN"
+    ]
+  },
+  "iF9bP3TYKK": {
+    "data": {
+      "tags": [],
+      "title": "When do you expect the site to be ready for development?",
+      "description": "<p>If you do not know the day of completion, enter 01.</p>"
+    },
+    "type": 120
+  },
+  "iqPB3UtfRj": {
+    "data": {
+      "val": "flood.zoneTwo",
+      "text": "Risk level 2"
+    },
+    "type": 200,
+    "edges": [
+      "jNoAYgSmlx"
+    ]
+  },
+  "jNoAYgSmlx": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside Flood Zone 2?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "eWI87GmQ4v",
+      "69KEl8XHO5",
+      "eMCjoFYPJ4"
+    ]
+  },
+  "jXTQ4mcNlD": {
+    "data": {
+      "text": "Are there any access issues to the site, such as a reliance on land owned by another party?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "ysD9muPUJ2",
+      "WpUHEilIpt"
+    ]
+  },
+  "jfiUiUGw9U": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "jpVqTnR8Qu": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "jqwG3Wiw0O": {
+    "data": {
+      "fn": "site.usage.potential.housing",
+      "val": "true",
+      "tags": [],
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "k8QACHPntS": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.nature.SSSI",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a site of specific scientific interest?"
+    },
+    "type": 110
+  },
+  "kBqyhsDHZS": {
+    "data": {
+      "info": "<p>We'll use this information to make sure we ask you for the correct information.</p>",
+      "text": "Are you submitting this site on behalf of someone else?",
+      "description": "<p>Answer 'No' if you are submitting this site on behalf of your employer.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "Q5yphKvZxp",
+      "JhgW1X8jDY"
+    ]
+  },
+  "kFohIAxtRU": {
+    "data": {
+      "val": "parishCouncil",
+      "text": "Parish or community council"
+    },
+    "type": 200
+  },
+  "kmxYYl215Q": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "EysFdKYIfI"
+    ]
+  },
+  "lDscHfeSd0": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.nature.ramsar",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside a Ramsar site?"
+    },
+    "type": 110
+  },
+  "lf9M0PoYlU": {
+    "data": {
+      "fn": "site.usage.potential.employment.count",
+      "tags": [],
+      "type": "short",
+      "title": "How many jobs will this site create?",
+      "description": "<p>State how many permanent jobs the site will create when completed.</p>"
+    },
+    "type": 110
+  },
+  "mJF8Y3uQWC": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200,
+    "edges": [
+      "YgeVWZz64f"
+    ]
+  },
+  "mOv1zM7gXq": {
+    "data": {
+      "tags": [],
+      "text": "Is there existing vehicle access to and from the public highway?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "Zx58WyWmxm",
+      "mJF8Y3uQWC",
+      "uIZ4uFXKOF"
+    ]
+  },
+  "mSEwdzayoA": {
+    "data": {
+      "val": "true",
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "lf9M0PoYlU"
+    ]
+  },
+  "mcMEA5uLN0": {
+    "data": {
+      "val": "tpo",
+      "text": "Protected tree"
+    },
+    "type": 200,
+    "edges": [
+      "DG7j0TWV2s"
+    ]
+  },
+  "mv7MieiBQ8": {
+    "data": {
+      "val": "designated.conservationArea",
+      "text": "Conservation area"
+    },
+    "type": 200,
+    "edges": [
+      "3moOXftCQL"
+    ]
+  },
+  "mvyoLTdFVn": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "nCwmRCDZRD": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.nature.ASNW",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside an ancient woodland?"
+    },
+    "type": 110
+  },
+  "nkAa7xjQ4D": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.monument",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing scheduled monuments?"
+    },
+    "type": 110
+  },
+  "npl4tVEMcE": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site containing scheduled monuments?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "1jdWxqGanm",
+      "18bfWUOS2u",
+      "E4mCermW7P"
+    ]
+  },
+  "oIo57ZRdso": {
+    "data": {
+      "val": "individual",
+      "text": "Private individual"
+    },
+    "type": 200
+  },
+  "oklWLTVlLN": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.listed.gradeTwo",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing a Grade II listed building(s)"
+    },
+    "type": 110
+  },
+  "oyYBm3QpEu": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "rKfP11DWMA"
+    ]
+  },
+  "ozbNqwTvuC": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "p2ARcxiUfR": {
+    "data": {
+      "tags": [],
+      "title": "Viability",
+      "length": "medium",
+      "description": "<p>Assessing your site's development potential</p>"
+    },
+    "type": 360
+  },
+  "p7KX9FbjLT": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a site of specific scientific interest?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "fOevdrBAG0",
+      "yrIR0IdXnM",
+      "ozbNqwTvuC"
+    ]
+  },
+  "pIESasAPmT": {
+    "data": {
+      "fn": "site.usage.potential.housing",
+      "val": "true",
+      "tags": [],
+      "operation": "replace"
+    },
+    "type": 380
+  },
+  "pZwWpB05RQ": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "pv5h3UO3PZ": {
+    "data": {
+      "val": "designated.WHS",
+      "text": "World Heritage Site"
+    },
+    "type": 200,
+    "edges": [
+      "Skvovskjt5"
+    ]
+  },
+  "pyrW3V5EHA": {
+    "data": {
+      "val": "site.usage.potential.f2",
+      "text": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation"
+    },
+    "type": 200
+  },
+  "qMdC61ge0Y": {
+    "data": {
+      "fn": "site.constraints.other.mitigations",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain what these constraints are and how you plan to deal with them"
+    },
+    "type": 110
+  },
+  "qNV1EamsbU": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "qTfceCFsUP": {
+    "data": {
+      "tags": [],
+      "type": "long",
+      "title": "Name and address of the site owners",
+      "description": "<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.gov.uk/search-property-information-land-registry\">Search for a property's owners</a></p>"
+    },
+    "type": 110
+  },
+  "qkp6N6srTs": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.listed.gradeTwoStar",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing a Grade II* listed building(s)"
+    },
+    "type": 110
+  },
+  "qtWgzCodFY": {
+    "data": {
+      "val": "site.usage.potential.rewilding",
+      "text": "Rewilding"
+    },
+    "type": 200
+  },
+  "rEdCph3MFH": {
+    "data": {
+      "val": "charity",
+      "text": "Charity"
+    },
+    "type": 200
+  },
+  "rKfP11DWMA": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.articleFour",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being subject to an Article 4 direction?"
+    },
+    "type": 110
+  },
+  "rR3rCWBJ57": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a brownfield site?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "NwePEVBedM",
+      "Dufi2EEt8W",
+      "Tof3M53A6q"
+    ]
+  },
+  "rUsSkE2iYa": {
+    "data": {
+      "val": "site.usage.current.c1",
+      "text": "Class C1: Hotels"
+    },
+    "type": 200
+  },
+  "rs3A95S7e7": {
+    "data": {
+      "val": "nature.SSSI",
+      "text": "Site of Special Scientific Interest"
+    },
+    "type": 200,
+    "edges": [
+      "p7KX9FbjLT"
+    ]
+  },
+  "sWUvTRf2ho": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "sdWmeKUL74": {
+    "data": {
+      "val": "site.usage.current.e",
+      "text": "Class E: Commercial, Business and Service"
+    },
+    "type": 200
+  },
+  "sqIWfOzwhr": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside a Ramsar site?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "AAuUnpMN92",
+      "IYcQu1p6JS",
+      "EwO3X1pK2G"
+    ]
+  },
+  "tFr8ZFevW2": {
+    "data": {
+      "val": "site.usage.current.b2",
+      "text": "Class B2: General industry"
+    },
+    "type": 200
+  },
+  "tIZEKOGbNq": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "thlXhye8Lf": {
+    "data": {
+      "val": "communityGroup",
+      "text": "Community group"
+    },
+    "type": 200
+  },
+  "u0Gamf2lEV": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "nCwmRCDZRD"
+    ]
+  },
+  "uIZ4uFXKOF": {
+    "data": {
+      "text": "New access will be provided"
+    },
+    "type": 200,
+    "edges": [
+      "YgeVWZz64f"
+    ]
+  },
+  "uYWNiq5xCL": {
+    "data": {
+      "val": "site.usage.potential.greenSpace",
+      "text": "Green space"
+    },
+    "type": 200
+  },
+  "ujlTcRij3a": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site being inside Flood Zone 3?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "byhPBpalET",
+      "voHMPrm9cm",
+      "F5FxLMAMOA"
+    ]
+  },
+  "ulDUwhmcCe": {
+    "data": {
+      "tags": [],
+      "heading": "Application sent",
+      "moreInfo": "<h2>Your local council will contact you if:</h2><ul><li><p>there is anything missing from the information you have provided so far</p></li><li><p>any additional information is required</p></li><li><p>they need to arrange a site visit</p></li></ul><p></p>",
+      "nextSteps": [],
+      "contactInfo": "<p>You can contact us at <em>localplans@borechester.gov.uk</em></p>",
+      "description": "<p>Your local planning authority will email you to confirm&nbsp;they have received your application.</p>"
+    },
+    "type": 725
+  },
+  "vBRkeMAUAo": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "vCVIny4VUW": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "vWRVzdiefk": {
+    "data": {
+      "tags": [],
+      "text": "Has the site been marketed?",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "xBhor3NIb7",
+      "zNZ45cfTCM"
+    ]
+  },
+  "vhEBGIMVOS": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "CHAKMErZ0J"
+    ]
+  },
+  "voHMPrm9cm": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "vx5QeURzRz": {
+    "data": {
+      "val": "nature.ASNW",
+      "text": "Ancient Semi-Natural Woodland (ASNW)"
+    },
+    "type": 200,
+    "edges": [
+      "GKe7B9M4HK"
+    ]
+  },
+  "wOEttkZhoF": {
+    "data": {
+      "tags": [],
+      "text": "Can you explain how you will deal with this site containing a historic battlefield?",
+      "description": "<p>If you do not provide mitigation, a planning officer will contact you to ask for more information.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "ygYGuQPVD3",
+      "Xy7xbsD9BZ",
+      "sWUvTRf2ho"
+    ]
+  },
+  "wPHFIyppoQ": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.greenBelt",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site being inside green belt?"
+    },
+    "type": 110
+  },
+  "xBhor3NIb7": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "Ef4Sx0Uirr"
+    ]
+  },
+  "xfhZwxmkH1": {
+    "data": {
+      "val": "listed.gradeTwoStar",
+      "text": "Grade II*"
+    },
+    "type": 200,
+    "edges": [
+      "Ke8SAI9UAq"
+    ]
+  },
+  "yBZM26DO3c": {
+    "data": {
+      "fn": "property.constraints.planning.mitigations.battleField",
+      "tags": [],
+      "type": "extraLong",
+      "title": "Explain how you will deal with this site containing a historic battlefield?"
+    },
+    "type": 110
+  },
+  "yTT86nTbpK": {
+    "data": {
+      "val": "designated.nationalPark",
+      "text": "National park"
+    },
+    "type": 200,
+    "edges": [
+      "ZDsqPrY4af"
+    ]
+  },
+  "yXuaGhSPix": {
+    "data": {
+      "val": "true",
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "eWU6ndapym"
+    ]
+  },
+  "ycOPqjgZcN": {
+    "data": {
+      "text": "Maybe"
+    },
+    "type": 200
+  },
+  "ygYGuQPVD3": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200,
+    "edges": [
+      "yBZM26DO3c"
+    ]
+  },
+  "yljJ78ZxfC": {
+    "data": {
+      "title": "Check your answers before sending your application",
+      "disclaimer": "<p>Changing this answer means you will need to confirm any other answers after it. This is because:</p><ul><li><p>a different answer might mean the service asks new questions</p></li><li><p>your planning officer needs the right information to assess your application</p></li></ul><p></p>",
+      "description": "<p>You can change any of your answers before submitting your site</p>"
+    },
+    "type": 600
+  },
+  "yrIR0IdXnM": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "ysD9muPUJ2": {
+    "data": {
+      "text": "Yes"
+    },
+    "type": 200
+  },
+  "zMwedtrrxC": {
+    "data": {
+      "text": "Don't know"
+    },
+    "type": 200
+  },
+  "zNZ45cfTCM": {
+    "data": {
+      "text": "No"
+    },
+    "type": 200
+  },
+  "zS4JCGhOgC": {
+    "data": {
+      "tags": [],
+      "text": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
+      "description": "<p>Sometimes it might be better to join sites together or split up ones to make improved development sites.</p>",
+      "neverAutoAnswer": false,
+      "alwaysAutoAnswerBlank": false
+    },
+    "type": 100,
+    "edges": [
+      "3cOSDPjSHV",
+      "jfiUiUGw9U",
+      "ycOPqjgZcN"
+    ]
+  }
+}

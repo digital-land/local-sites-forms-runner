@@ -1,0 +1,143 @@
+Project "Local Plans Digital System" {
+  database_type: 'PostgreSQL'
+  Note: 'Authoritative data store for the 30-month accelerated planning lifecycle.'
+}
+
+Table lpa {
+  lpa_id varchar [pk, note: 'PDP: local-planning-authority']
+  entity bigint [null, note: 'PDP: entity — PDP entity number']
+  reference varchar [null, note: 'PDP: reference — persistent identifier']
+  name varchar [note: 'PDP: name']
+  type varchar [note: 'PDP: local-authority-type']
+  statistical_geography varchar [note: 'PDP: statistical-geography']
+  organisation_entity bigint [null, note: 'PDP: organisation-entity']
+  document_url varchar [null, note: 'PDP: document-url']
+  documentation_url varchar [null, note: 'PDP: documentation-url']
+  notes text [null, note: 'PDP: notes']
+  start_date date [null, note: 'PDP: start-date']
+  end_date date [null, note: 'PDP: end-date']
+  entry_date date [null, note: 'PDP: entry-date']
+  contact_name varchar [note: 'onboarding field, not from PDP']
+  contact_email varchar [note: 'onboarding field, not from PDP']
+  submission_url_slug varchar [unique]
+  is_active boolean [default: true]
+}
+
+Table submission {
+  id uuid [pk]
+  site_id uuid [ref: > site.id]
+  lpa_id varchar [ref: > lpa.lpa_id]
+  status varchar [note: 'draft, submitted, archived']
+  created_at timestamptz [default: `now()`]
+  submitted_at timestamptz
+  draft_expiry timestamptz [note: '29-day limit']
+  retention_expiry timestamptz [note: '6-month statutory limit']
+  notes text [null]
+  start_date date [null, note: 'PDP: start-date']
+  end_date date [null, note: 'PDP: end-date']
+  entry_date date [null, note: 'PDP: entry-date — when this record was last updated']
+}
+
+Table site {
+  id uuid [pk]
+  entity_id bigint [null, unique, note: 'PDP entity ID if promoted to dataset; PDP: entity']
+  reference varchar [null, note: 'PDP: reference — persistent identifier']
+  name varchar [note: 'PDP: name']
+  address_json jsonb [note: 'INTERNAL USE ONLY — structured address, not for public exposure per OS/OGL']
+  address_text text [null, note: 'PDP: address-text — flat text, paired with uprn']
+  boundary "geometry(Polygon, 4326)"
+  gross_area_ha float
+  uprn bigint [null, note: 'PDP: uprn']
+  grid_reference varchar [null]
+  document_url varchar [null, note: 'PDP: document-url']
+  documentation_url varchar [null, note: 'PDP: documentation-url']
+  notes text [null, note: 'PDP: notes']
+  organisation_entity bigint [null, note: 'PDP: organisation-entity — LPA entity code']
+  start_date date [null, note: 'PDP: start-date']
+  end_date date [null, note: 'PDP: end-date']
+  entry_date date [null, note: 'PDP: entry-date']
+  current_use jsonb [note: 'array of PlanX vals: site.usage.current.*']
+  proposed_use jsonb [note: 'array of PlanX vals: site.usage.potential.*']
+  estimated_jobs text [null, note: 'text to allow range e.g. "50-200"; PlanX: site.usage.potential.employment.count']
+  estimated_homes text [null, note: 'text to allow range e.g. "20-50"; PlanX: site.usage.potential.housing.count']
+  is_brownfield varchar [null, note: 'Yes, No, Don\'t know; PlanX: brownfieldSite']
+  is_existing_lease varchar [null, note: 'Yes, No, Don\'t know; existing uses with lease']
+  multiple_developments varchar [null, note: 'Yes, No, Maybe; willing to join adjacent sites']
+  is_marketed varchar [null, note: 'Yes, No; has the site been marketed']
+  has_access_issues boolean [null, note: 'access issues e.g. reliance on land owned by another party']
+  vehicle_access varchar [null, note: 'Yes, No, New access will be provided']
+  has_contamination boolean [null, note: 'contamination or pollution constraints']
+  other_constraints_description text [null, note: 'PlanX: site.constraints.other.mitigations']
+}
+
+Table submitter {
+  id uuid [pk]
+  submission_id uuid [ref: > submission.id]
+  name varchar
+  email varchar
+  phone varchar [null]
+  submitter_type varchar [null, note: 'individual, company, charity, public, parishCouncil; PlanX: submitter.type']
+  role varchar [note: 'landOwner, propertyOwner, developer, commercial, localResident, communityGroup, other; PlanX: submitter.siteConnection']
+  role_other text [null, note: 'free text if role is "other"; PlanX: submitter.siteConnectionOther']
+  acting_on_behalf_of varchar [null, note: 'Yes, No; submitting on behalf of someone else']
+  client_submitter_type varchar [null, note: 'individual, company, charity, public, parishCouncil; PlanX: submitter.client.type']
+  client_connection_to_site varchar [null, note: 'PlanX: submitter.client.siteConnection']
+  notes text [null]
+  entry_date date [null, note: 'PDP: entry-date']
+}
+
+Table owner {
+  id uuid [pk]
+  submission_id uuid [ref: > submission.id]
+  name varchar
+  email varchar [null]
+  address_json jsonb [note: 'INTERNAL USE ONLY — structured address, not for public exposure per OS/OGL']
+  address_text text [null, note: 'PDP: address-text — flat text for public/open data']
+  notes text [null]
+  entry_date date [null, note: 'PDP: entry-date']
+}
+
+Table constraint {
+  id uuid [pk]
+  site_id uuid [ref: > site.id]
+  constraint_type varchar [note: 'e.g. designated.conservationArea, flood.zoneThree, greenBelt, tpo; matches PlanX val']
+  constraint_name varchar [null, note: 'human-readable name e.g. "Conservation Area"']
+  reference varchar [null, note: 'PDP: reference — persistent identifier']
+  document_url varchar [null, note: 'PDP: document-url — link to the designation order']
+  documentation_url varchar [null, note: 'PDP: documentation-url — landing page']
+  notes text [null, note: 'PDP: notes']
+  start_date date [null, note: 'PDP: start-date']
+  end_date date [null, note: 'PDP: end-date']
+  entry_date date [null, note: 'PDP: entry-date']
+  pdp_entity_id bigint [null, note: 'PDP: entity; e.g. 7010002010']
+  pdp_entity_url varchar [null, note: 'PDP: full URL to entity page']
+  source varchar [default: 'user_reported', note: 'user_reported or pdp_verified']
+  status varchar [null, note: 'Yes, No, Don\'t know — does this constraint apply?']
+  mitigation_text text [null, note: 'PlanX: property.constraints.planning.mitigations.* — explanation of how submitter will deal with this constraint']
+}
+
+Table assessment {
+  id uuid [pk]
+  site_id uuid [ref: > site.id]
+  suitability_rag varchar
+  assessed_by varchar
+  assessment_notes text
+  processed_at timestamptz
+  entry_date date [null, note: 'PDP: entry-date']
+}
+
+Table save_and_exit {
+  id uuid [pk]
+  submission_id uuid [ref: > submission.id, note: 'FK to the draft submission being saved']
+  magic_link_id varchar [unique, not null, note: 'JWT jti — unique token identifier']
+  magic_link_group_id varchar [not null, note: 'UUID grouping multiple resume tokens for same session']
+  email varchar [not null, note: 'Email address magic link was sent to']
+  security_question varchar [not null, note: 'memorable-place, character-name, audio-recommendation']
+  security_answer_hash varchar [not null, note: 'argon2id hash of the security answer']
+  form_state jsonb [not null, note: 'Snapshot of form submission state at time of save']
+  expires_at timestamptz [not null, note: 'Magic link expiry timestamp']
+  invalid_attempts int [default: 0, note: 'Count of failed security answer attempts']
+  locked_at timestamptz [null, note: 'Locked after MAX_INVALID_ATTEMPTS failures']
+  created_at timestamptz [default: `now()`]
+  resumed_at timestamptz [null, note: 'Timestamp when user successfully resumed']
+}
