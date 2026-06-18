@@ -105,15 +105,6 @@
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363"
-        },
-        {
-          "type": "Html",
-          "name": "moreInfo",
-          "title": "More information",
-          "content": "<details class=\"govuk-details\"><summary class=\"govuk-details__summary\"><span class=\"govuk-details__summary-text\">More information</span></summary><div class=\"govuk-details__text\">We'll use this information to make sure we ask you for the correct information.</div></details>",
-          "options": {},
-          "schema": {},
-          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761364"
         }
       ],
       "id": "a4e63a6f-f107-4bb0-8bb1-a64331822422"
