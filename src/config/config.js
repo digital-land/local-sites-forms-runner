@@ -254,6 +254,21 @@ export const config = convict({
       default: 'sites',
       env: 'MONGO_COLLECTION'
     }
+  },
+  devAuth: {
+    enabled: {
+      doc: 'Enable password protection for the dev environment',
+      format: Boolean,
+      default: false,
+      env: 'DEV_AUTH_ENABLED'
+    },
+    password: {
+      doc: 'Password to access the dev environment',
+      format: String,
+      default: '',
+      env: 'DEV_AUTH_PASSWORD',
+      sensitive: true
+    }
   }
 })
 
