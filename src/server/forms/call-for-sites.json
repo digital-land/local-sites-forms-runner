@@ -795,14 +795,14 @@
       "type": "string",
       "items": [
         {
-          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
-          "text": "Land owner",
-          "value": "Land owner"
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
+          "text": "Commercial or business operator",
+          "value": "Commercial or business operator"
         },
         {
-          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
-          "text": "Property owner",
-          "value": "Property owner"
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
+          "text": "Community group",
+          "value": "Community group"
         },
         {
           "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
@@ -810,9 +810,9 @@
           "value": "Developer"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
-          "text": "Commericial or business operator",
-          "value": "Commericial or business operator"
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Land owner",
+          "value": "Land owner"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175297",
@@ -820,9 +820,9 @@
           "value": "Local resident"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
-          "text": "Community group",
-          "value": "Community group"
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Property owner",
+          "value": "Property owner"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
