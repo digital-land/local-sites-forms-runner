@@ -796,7 +796,7 @@ class SaveAndExitRecord(BaseModel):
 
 ## **Data Modelling for Site Submissions (DBML)**
 
-![Data Model](./diagrams/call_for_sites_data_model.png)
+![Data Model](./diagrams/png_files/call_for_sites_data_model.png)
 
 Code snippet \- DBML (canonical schema from [`diagrams/call_for_sites_data_model.dbml`](./diagrams/call_for_sites_data_model.dbml)):
 
