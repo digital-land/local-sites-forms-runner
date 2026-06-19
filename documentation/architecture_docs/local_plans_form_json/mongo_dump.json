@@ -1,0 +1,77 @@
+{
+  "_id": "3BE-AMD-KYN",
+  "created_at": "2026-06-08T20:23:11.667Z",
+  "usersAnswers": {
+    "$$__referenceNumber": "3BE-AMD-KYN",
+    "DxfjAF": null,
+    "DxfjAG": "Aman",
+    "DxfjAA": "Mohammed",
+    "DxeaAA": null,
+    "DxfaAI": "+447777777777",
+    "DxfjAH": "aman@tpximpact.com",
+    "behalfOfSomeoneElse": false,
+    "DyfjCS": "Developer",
+    "DzfjCS__addressLine1": "4",
+    "DzfjCS__addressLine2": "Canford Court",
+    "DzfjCS__town": "Reading",
+    "DzfjCS__county": null,
+    "DzfjCS__postcode": "RG30 2SQ",
+    "DzfjCS__uprn": "310041463",
+    "DzYjCS": [
+      {
+        "id": "31af8667-afce-472b-bbc2-9e049217d1ac",
+        "type": "Feature",
+        "properties": {
+          "description": "first place",
+          "coordinateGridReference": "SJ 18429 32169",
+          "centroidGridReference": "SJ 18016 07739"
+        },
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                -3.213572,
+                52.8807808
+              ],
+              [
+                -3.6969757,
+                52.5212759
+              ],
+              [
+                -2.7301682,
+                52.5813991
+              ],
+              [
+                -3.213572,
+                52.8807808
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        }
+      }
+    ],
+    "noConstraints": false,
+    "fieldName": null,
+    "anyOtherConstraints": false,
+    "isSiteInsideConservationArea": "No",
+    "currentSiteUsage": [
+      "Class B8: Storage and distribution"
+    ],
+    "existingUseOfSiteWithLease": "No",
+    "jobsCreated": 1,
+    "siteUsedForMultipleDevelopments": "No",
+    "siteMultipleOwners": "No",
+    "anySiteAccessIssues": false,
+    "existingVehicleAccess": "No",
+    "contaminationOrPollutionConstraints": false,
+    "anyOfTheseConstraintsApply": [],
+    "hasTheSiteBeenMarketed": false,
+    "siteReadyForDevelopment__day": null,
+    "siteReadyForDevelopment__month": null,
+    "siteReadyForDevelopment__year": null,
+    "siteDevelopmentComplete__day": null,
+    "siteDevelopmentComplete__month": null,
+    "siteDevelopmentComplete__year": null
+  }
+}
