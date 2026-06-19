@@ -7,15 +7,12 @@ $borchester-green: #044918;
 $borchester-yellow: #ECA93E;
 $borchester-off-white: #FAF1E6;
 
-.borchester-template__body {
+.govuk-template {
   background-color: $borchester-off-white;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
 }
 
-.govuk-main-wrapper {
-  flex: 1;
+.borchester-template__body {
+  background-color: $borchester-off-white;
 }
 
 .borchester-header {
