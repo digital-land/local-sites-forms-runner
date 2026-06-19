@@ -5,10 +5,17 @@
 // Colour palette
 $borchester-green: #044918;
 $borchester-yellow: #ECA93E;
-$borchester-off-white: #FAFFFF;
+$borchester-off-white: #FAF1E6;
 
 .borchester-template__body {
   background-color: $borchester-off-white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.govuk-main-wrapper {
+  flex: 1;
 }
 
 .borchester-header {
@@ -26,4 +33,29 @@ $borchester-off-white: #FAFFFF;
 
 .govuk-header {
     background: #044918;
+}
+
+.govuk-footer,
+.govuk-template--rebranded .govuk-footer {
+  background: $borchester-off-white;
+  border-top-color: $borchester-green;
+  color: #000000;
+}
+
+.govuk-footer__link,
+.govuk-footer__link:link,
+.govuk-footer__link:visited {
+  color: #000000;
+}
+
+.govuk-footer__link:hover {
+  color: $borchester-green;
+}
+
+.govuk-footer__section-break {
+  border-bottom-color: $borchester-green;
+}
+
+.govuk-footer__copyright-logo::before {
+  display: none;
 }

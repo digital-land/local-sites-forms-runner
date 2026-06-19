@@ -30,6 +30,8 @@ export function context() {
     assetPath: `${assetPath}/assets`,
     serviceName: config.get('serviceName'),
     serviceUrl: '/',
+    phase: config.get('phase'),
+    feedbackEmail: config.get('feedbackEmail'),
     breadcrumbs: [],
     navigation: [],
 
