@@ -231,7 +231,14 @@ export const config = convict({
   phase: {
     doc: 'The current phase of the application.',
     format: String,
-    default: 'alpha'
+    default: 'alpha',
+    env: 'PHASE'
+  },
+  feedbackEmail: {
+    doc: 'Email address used for the phase banner feedback link.',
+    format: String,
+    default: 'feedback@example.gov.uk',
+    env: 'FEEDBACK_EMAIL'
   },
   saveAndExit: {
     expiryDays: {
@@ -288,6 +295,21 @@ export const config = convict({
       format: String,
       default: 'save_and_exit',
       env: 'MONGO_SAVE_AND_EXIT_COLLECTION'
+    }
+  },
+  devAuth: {
+    enabled: {
+      doc: 'Enable password protection for the dev environment',
+      format: Boolean,
+      default: false,
+      env: 'DEV_AUTH_ENABLED'
+    },
+    password: {
+      doc: 'Password to access the dev environment',
+      format: String,
+      default: '',
+      env: 'DEV_AUTH_PASSWORD',
+      sensitive: true
     }
   }
 })
