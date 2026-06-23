@@ -3,6 +3,7 @@
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 
 {% block beforeContent %}
+  {{ super() }}
   {% if backLink %}
     {{ govukBackLink(backLink) }}
   {% endif %}
