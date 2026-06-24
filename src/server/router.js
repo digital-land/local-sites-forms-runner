@@ -2,6 +2,7 @@ import inert from '@hapi/inert'
 
 import { health } from '~/src/server/health/index.js'
 import { home } from '~/src/server/home/index.js'
+import { devAuth } from '~/src/server/dev-auth/index.js'
 import { serveStaticFiles } from '~/src/server/common/helpers/serve-static-files.js'
 
 /**
@@ -15,6 +16,9 @@ export const router = {
 
       // Health-check route. Used by platform to check if service is running, do not remove!
       await server.register([health])
+
+      // Dev environment password protection (toggle with DEV_AUTH_ENABLED env var)
+      await server.register([devAuth])
 
       // Application specific routes, add your own routes here
       await server.register([home])
