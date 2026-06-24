@@ -114,6 +114,12 @@ export const config = convict({
     default: isProduction,
     env: 'ENABLE_METRICS'
   },
+  ordnanceSurveyApiUrl: {
+    doc: 'Ordnance Survey Places API base URL',
+    format: String,
+    default: 'https://api.os.uk/search/places/v1',
+    env: 'ORDNANCE_SURVEY_API_URL'
+  },
   ordnanceSurveyApiKey: {
     doc: 'ordnanceSurveyApiKey',
     format: String,

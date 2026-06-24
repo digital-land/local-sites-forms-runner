@@ -44,7 +44,7 @@ export class AddressLookupController extends QuestionPageController {
       detailsHref,
       manualHref,
       saveAndExit: SAVE_AND_EXIT,
-      allowSaveAndExit: true
+      allowSaveAndExit: [STEPS.details, STEPS.manual].includes(step)
     }
 
     switch (step) {
@@ -55,7 +55,8 @@ export class AddressLookupController extends QuestionPageController {
           backLink: { href: detailsHref },
           postcode: journey.postcode,
           addressCount: addresses.length,
-          addresses
+          addresses,
+          selectedUprn: journey.selectedUprn
         }
       case STEPS.confirm:
         return {
@@ -95,8 +96,27 @@ export class AddressLookupController extends QuestionPageController {
     return (request, context, h) => {
       const step = request.query.step ?? STEPS.details
       const journey = request.yar.get(YAR_KEY) ?? {}
-      return h.view(VIEW, this.viewModel(step, journey))
+      const options = {}
+      if (step === STEPS.manual) {
+        options.payload = journey.manual ?? {
+          addressLine1: context.state[`${COMPONENT}__addressLine1`],
+          addressLine2: context.state[`${COMPONENT}__addressLine2`],
+          town: context.state[`${COMPONENT}__town`],
+          county: context.state[`${COMPONENT}__county`],
+          postcode: context.state[`${COMPONENT}__postcode`]
+        }
+      }
+      return h.view(VIEW, this.viewModel(step, journey, options))
     }
+  }
+
+  /**
+   * Remember which sub-step the user finished on (and any data needed to
+   * re-render it), so the map page's Back link can return there with data.
+   */
+  rememberStep(request, fields) {
+    const journey = request.yar.get(YAR_KEY) ?? {}
+    request.yar.set(YAR_KEY, { ...journey, ...fields })
   }
 
   makePostRouteHandler() {
@@ -180,6 +200,7 @@ export class AddressLookupController extends QuestionPageController {
     }
 
     await this.writeAddress(request, context, address)
+    this.rememberStep(request, { lastStep: STEPS.select, selectedUprn: uprn })
     return this.proceed(request, h, NEXT_PATH)
   }
 
@@ -189,6 +210,7 @@ export class AddressLookupController extends QuestionPageController {
       return h.redirect(this.stepHref(STEPS.details))
     }
     await this.writeAddress(request, context, address)
+    this.rememberStep(request, { lastStep: STEPS.confirm })
     return this.proceed(request, h, NEXT_PATH)
   }
 
@@ -230,6 +252,7 @@ export class AddressLookupController extends QuestionPageController {
       uprn: '',
       formatted: ''
     })
+    this.rememberStep(request, { lastStep: STEPS.manual, manual: values })
     return this.proceed(request, h, NEXT_PATH)
   }
 
