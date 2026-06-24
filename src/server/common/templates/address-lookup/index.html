@@ -38,7 +38,6 @@
             label: { text: "Postcode" },
             hint: { text: "For example, AA3 1AB" },
             value: payload.postcode,
-            classes: "govuk-input--width-10",
             errorMessage: fieldErrors.postcode
           }) }}
           {{ govukInput({
@@ -46,15 +45,14 @@
             name: "building",
             label: { text: "Building number or name (optional)" },
             hint: { text: "For example, 15 or Prospect Cottage" },
-            value: payload.building,
-            classes: "govuk-input--width-10"
+            value: payload.building
           }) }}
           <p class="govuk-body">
             <a class="govuk-link" href="{{ manualHref }}">Enter address manually</a>
           </p>
           <div class="govuk-button-group">
             {{ govukButton({ text: "Find address", preventDoubleClick: true }) }}
-            {{ saveAndExitButton(saveAndExit) }}
+            {% if allowSaveAndExit %}{{ saveAndExitButton(saveAndExit) }}{% endif %}
           </div>
         </form>
 
@@ -68,7 +66,7 @@
           <input type="hidden" name="step" value="select">
           {% set addressItems = [{ text: "Select an address", value: "" }] %}
           {% for address in addresses %}
-            {% set addressItems = (addressItems.push({ text: address.formatted, value: address.uprn }), addressItems) %}
+            {% set addressItems = (addressItems.push({ text: address.formatted, value: address.uprn, selected: address.uprn == selectedUprn }), addressItems) %}
           {% endfor %}
           {{ govukSelect({
             id: "uprn",
@@ -81,9 +79,11 @@
             {{ govukButton({ text: "Use this address", preventDoubleClick: true }) }}
             <span class="govuk-body">or <a class="govuk-link" href="{{ manualHref }}">enter address manually</a></span>
           </div>
-          <div class="govuk-button-group">
-            {{ saveAndExitButton(saveAndExit) }}
-          </div>
+          {% if allowSaveAndExit %}
+            <div class="govuk-button-group">
+              {{ saveAndExitButton(saveAndExit) }}
+            </div>
+          {% endif %}
         </form>
 
       {% elif step == "confirm" %}
@@ -97,7 +97,7 @@
           <input type="hidden" name="step" value="confirm">
           <div class="govuk-button-group">
             {{ govukButton({ text: "Use this address", preventDoubleClick: true }) }}
-            {{ saveAndExitButton(saveAndExit) }}
+            {% if allowSaveAndExit %}{{ saveAndExitButton(saveAndExit) }}{% endif %}
           </div>
         </form>
         <p class="govuk-body"><a class="govuk-link" href="{{ manualHref }}">Enter address manually</a></p>
@@ -114,9 +114,11 @@
             {{ govukButton({ text: "Search again", preventDoubleClick: true }) }}
             <span class="govuk-body">or <a class="govuk-link" href="{{ manualHref }}">enter address manually</a></span>
           </div>
-          <div class="govuk-button-group">
-            {{ saveAndExitButton(saveAndExit) }}
-          </div>
+          {% if allowSaveAndExit %}
+            <div class="govuk-button-group">
+              {{ saveAndExitButton(saveAndExit) }}
+            </div>
+          {% endif %}
         </form>
 
       {% elif step == "manual" %}
@@ -163,7 +165,7 @@
           </p>
           <div class="govuk-button-group">
             {{ govukButton({ text: "Add address", preventDoubleClick: true }) }}
-            {{ saveAndExitButton(saveAndExit) }}
+            {% if allowSaveAndExit %}{{ saveAndExitButton(saveAndExit) }}{% endif %}
           </div>
         </form>
       {% endif %}

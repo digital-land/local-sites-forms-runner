@@ -1,10 +1,11 @@
 import Wreck from '@hapi/wreck'
 
+import { config } from '~/src/config/config.js'
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 
 const logger = createLogger()
 
-const OS_PLACES_BASE_URL = 'https://api.os.uk/search/places/v1'
+const OS_PLACES_BASE_URL = config.get('ordnanceSurveyApiUrl')
 
 /**
  * Title case a string (per word).

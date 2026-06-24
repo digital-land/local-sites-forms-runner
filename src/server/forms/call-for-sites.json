@@ -260,6 +260,7 @@
     {
       "path": "/how-do-you-want-to-select-your-site-boundary",
       "title": "How do you want to select your site boundary?",
+      "controller": "BoundarySelectController",
       "components": [
         {
           "type": "RadiosField",
@@ -301,6 +302,7 @@
     {
       "path": "/find-the-new-site",
       "title": "Find the new site",
+      "controller": "FindTheNewSiteController",
       "components": [
         {
           "type": "GeospatialField",
