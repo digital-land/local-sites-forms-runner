@@ -1,0 +1,173 @@
+{% extends 'layouts/page.njk' %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% macro saveAndExitButton(saveAndExit) %}
+  {{ govukButton({
+    text: "Save and exit",
+    classes: "govuk-button--secondary",
+    name: "action",
+    value: saveAndExit,
+    preventDoubleClick: true
+  }) }}
+{% endmacro %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors | length %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">{{ pageTitle }}</h1>
+
+      {% if step == "details" %}
+        <form method="post" novalidate>
+          <input type="hidden" name="crumb" value="{{ crumb }}">
+          <input type="hidden" name="step" value="details">
+          {{ govukInput({
+            id: "postcode",
+            name: "postcode",
+            label: { text: "Postcode" },
+            hint: { text: "For example, AA3 1AB" },
+            value: payload.postcode,
+            classes: "govuk-input--width-10",
+            errorMessage: fieldErrors.postcode
+          }) }}
+          {{ govukInput({
+            id: "building",
+            name: "building",
+            label: { text: "Building number or name (optional)" },
+            hint: { text: "For example, 15 or Prospect Cottage" },
+            value: payload.building,
+            classes: "govuk-input--width-10"
+          }) }}
+          <p class="govuk-body">
+            <a class="govuk-link" href="{{ manualHref }}">Enter address manually</a>
+          </p>
+          <div class="govuk-button-group">
+            {{ govukButton({ text: "Find address", preventDoubleClick: true }) }}
+            {{ saveAndExitButton(saveAndExit) }}
+          </div>
+        </form>
+
+      {% elif step == "select" %}
+        <p class="govuk-body">
+          {{ addressCount }} addresses found for <strong>{{ postcode }}</strong>.
+          <a class="govuk-link" href="{{ detailsHref }}">Search again</a>
+        </p>
+        <form method="post" action="?step=select" novalidate>
+          <input type="hidden" name="crumb" value="{{ crumb }}">
+          <input type="hidden" name="step" value="select">
+          {% set addressItems = [{ text: "Select an address", value: "" }] %}
+          {% for address in addresses %}
+            {% set addressItems = (addressItems.push({ text: address.formatted, value: address.uprn }), addressItems) %}
+          {% endfor %}
+          {{ govukSelect({
+            id: "uprn",
+            name: "uprn",
+            label: { text: "Select an address" },
+            items: addressItems,
+            errorMessage: fieldErrors.uprn
+          }) }}
+          <div class="govuk-button-group">
+            {{ govukButton({ text: "Use this address", preventDoubleClick: true }) }}
+            <span class="govuk-body">or <a class="govuk-link" href="{{ manualHref }}">enter address manually</a></span>
+          </div>
+          <div class="govuk-button-group">
+            {{ saveAndExitButton(saveAndExit) }}
+          </div>
+        </form>
+
+      {% elif step == "confirm" %}
+        <p class="govuk-body">
+          {{ addressCount }} addresses found for <strong>{{ postcode }}</strong>{% if building %} and <strong>{{ building }}</strong>{% endif %}.
+          <a class="govuk-link" href="{{ detailsHref }}">Search again</a>
+        </p>
+        {{ govukInsetText({ html: address.addressLine1 + "<br>" + (address.addressLine2 + "<br>" if address.addressLine2) + address.town + "<br>" + address.postcode }) }}
+        <form method="post" action="?step=confirm" novalidate>
+          <input type="hidden" name="crumb" value="{{ crumb }}">
+          <input type="hidden" name="step" value="confirm">
+          <div class="govuk-button-group">
+            {{ govukButton({ text: "Use this address", preventDoubleClick: true }) }}
+            {{ saveAndExitButton(saveAndExit) }}
+          </div>
+        </form>
+        <p class="govuk-body"><a class="govuk-link" href="{{ manualHref }}">Enter address manually</a></p>
+
+      {% elif step == "none" %}
+        <p class="govuk-body">
+          We could not find an address that matches <strong>{{ postcode }}</strong>{% if building %} and <strong>{{ building }}</strong>{% endif %}.
+          You can search again or enter the address manually.
+        </p>
+        <form method="post" action="?step=none" novalidate>
+          <input type="hidden" name="crumb" value="{{ crumb }}">
+          <input type="hidden" name="step" value="none">
+          <div class="govuk-button-group">
+            {{ govukButton({ text: "Search again", preventDoubleClick: true }) }}
+            <span class="govuk-body">or <a class="govuk-link" href="{{ manualHref }}">enter address manually</a></span>
+          </div>
+          <div class="govuk-button-group">
+            {{ saveAndExitButton(saveAndExit) }}
+          </div>
+        </form>
+
+      {% elif step == "manual" %}
+        <form method="post" action="?step=manual" novalidate>
+          <input type="hidden" name="crumb" value="{{ crumb }}">
+          <input type="hidden" name="step" value="manual">
+          {{ govukInput({
+            id: "addressLine1",
+            name: "addressLine1",
+            label: { text: "Address line 1" },
+            value: payload.addressLine1,
+            errorMessage: fieldErrors.addressLine1
+          }) }}
+          {{ govukInput({
+            id: "addressLine2",
+            name: "addressLine2",
+            label: { text: "Address line 2 (optional)" },
+            value: payload.addressLine2
+          }) }}
+          {{ govukInput({
+            id: "town",
+            name: "town",
+            label: { text: "Town or city" },
+            value: payload.town,
+            classes: "govuk-!-width-two-thirds",
+            errorMessage: fieldErrors.town
+          }) }}
+          {{ govukInput({
+            id: "county",
+            name: "county",
+            label: { text: "County (optional)" },
+            value: payload.county
+          }) }}
+          {{ govukInput({
+            id: "postcode",
+            name: "postcode",
+            label: { text: "Postcode" },
+            value: payload.postcode,
+            classes: "govuk-input--width-10",
+            errorMessage: fieldErrors.postcode
+          }) }}
+          <p class="govuk-body">
+            <a class="govuk-link" href="{{ detailsHref }}">Find an address with postcode</a>
+          </p>
+          <div class="govuk-button-group">
+            {{ govukButton({ text: "Add address", preventDoubleClick: true }) }}
+            {{ saveAndExitButton(saveAndExit) }}
+          </div>
+        </form>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

@@ -266,17 +266,38 @@
       "condition": "a3c62596-b6cd-4773-a791-baff64e248b2"
     },
     {
-      "path": "/find-the-site",
-      "title": "Find the site",
+      "path": "/how-do-you-want-to-select-your-site-boundary",
+      "title": "How do you want to select your site boundary?",
+      "components": [
+        {
+          "type": "RadiosField",
+          "title": "How do you want to select your site boundary?",
+          "name": "boundarySelect",
+          "shortDescription": "Site boundary selection method",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "list": "b1e63a6f-f107-4bb0-8bb1-a64331820000",
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820010"
+        }
+      ],
+      "id": "b1e63a6f-f107-4bb0-8bb1-a64331820020"
+    },
+    {
+      "path": "/find-an-address",
+      "title": "Find an address",
+      "controller": "AddressLookupController",
+      "condition": "b1e63a6f-f107-4bb0-8bb1-a64331820030",
       "components": [
         {
           "type": "UkAddressField",
-          "title": "Find the site",
+          "title": "Find an address",
           "name": "DzfjCS",
           "shortDescription": "Site location",
-          "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
+          "hint": "",
           "options": {
-            "usePostcodeLookup": true,
             "required": true
           },
           "schema": {},
@@ -993,10 +1014,44 @@
         }
       ],
       "id": "f3cd1116-3d94-463c-92b0-3f6cac3011b0"
+    },
+    {
+      "title": "List for question boundarySelect",
+      "name": "boundarySelect",
+      "type": "string",
+      "items": [
+        {
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820001",
+          "text": "Draw on a map",
+          "value": "Draw on a map"
+        },
+        {
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820002",
+          "text": "Find an address",
+          "value": "Find an address"
+        }
+      ],
+      "id": "b1e63a6f-f107-4bb0-8bb1-a64331820000"
     }
   ],
   "sections": [],
   "conditions": [
+    {
+      "items": [
+        {
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820031",
+          "componentId": "b1e63a6f-f107-4bb0-8bb1-a64331820010",
+          "operator": "is",
+          "value": {
+            "itemId": "b1e63a6f-f107-4bb0-8bb1-a64331820002",
+            "listId": "b1e63a6f-f107-4bb0-8bb1-a64331820000"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "displayName": "Find an address selected",
+      "id": "b1e63a6f-f107-4bb0-8bb1-a64331820030"
+    },
     {
       "items": [
         {
