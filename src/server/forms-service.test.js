@@ -60,4 +60,52 @@ describe('formsService', () => {
       ).rejects.toThrow(Boom.notFound().message)
     })
   })
+
+  describe('site boundary / address-lookup flow', () => {
+    /** @type {Awaited<ReturnType<typeof formsService.getFormDefinition>>} */
+    let definition
+    /** @param {string} path */
+    const pageByPath = (path) => definition.pages.find((p) => p.path === path)
+
+    beforeAll(async () => {
+      definition = await formsService.getFormDefinition(VALID_ID)
+    })
+
+    test('choice page uses BoundarySelectController', () => {
+      const page = pageByPath('/how-do-you-want-to-select-your-site-boundary')
+      expect(page).toBeDefined()
+      expect(page.controller).toBe('BoundarySelectController')
+    })
+
+    test('find-an-address page uses AddressLookupController and is conditional', () => {
+      const page = pageByPath('/find-an-address')
+      expect(page).toBeDefined()
+      expect(page.controller).toBe('AddressLookupController')
+      expect(page.condition).toBeTruthy()
+    })
+
+    test('find-the-new-site page uses FindTheNewSiteController', () => {
+      const page = pageByPath('/find-the-new-site')
+      expect(page).toBeDefined()
+      expect(page.controller).toBe('FindTheNewSiteController')
+    })
+
+    test('boundarySelect list has the two options', () => {
+      const list = definition.lists.find((l) => l.name === 'boundarySelect')
+      expect(list).toBeDefined()
+      expect(list.items.map((i) => i.value)).toEqual([
+        'Draw on a map',
+        'Find an address'
+      ])
+    })
+
+    test('the find-an-address condition is a ListItemRef', () => {
+      const page = pageByPath('/find-an-address')
+      const condition = definition.conditions.find(
+        (c) => c.id === page.condition
+      )
+      expect(condition).toBeDefined()
+      expect(condition.items[0].type).toBe('ListItemRef')
+    })
+  })
 })
