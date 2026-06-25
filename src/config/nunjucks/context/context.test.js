@@ -35,22 +35,11 @@ describe('#context', () => {
         assetPath: '/public/assets',
         breadcrumbs: [],
         getAssetPath: expect.any(Function),
-        navigation: [
-          {
-            active: false,
-            text: 'Simple form',
-            href: '/simple-form/start'
-          },
-          {
-            active: false,
-            text: 'Register a unicorn form',
-            href: '/register-a-unicorn/where-do-you-live'
-          }
-        ],
+        navigation: [],
         serviceName: 'Local Sites',
         serviceUrl: '/',
         phase: 'alpha',
-        feedbackEmail: 'feedback@test.gov.uk'
+        feedbackEmail: 'feedback@example.gov.uk'
       })
     })
 
@@ -126,22 +115,11 @@ describe('#context cache', () => {
         assetPath: '/public/assets',
         breadcrumbs: [],
         getAssetPath: expect.any(Function),
-        navigation: [
-          {
-            active: false,
-            text: 'Simple form',
-            href: '/simple-form/start'
-          },
-          {
-            active: false,
-            text: 'Register a unicorn form',
-            href: '/register-a-unicorn/where-do-you-live'
-          }
-        ],
+        navigation: [],
         serviceName: 'Local Sites',
         serviceUrl: '/',
         phase: 'alpha',
-        feedbackEmail: 'lpa-admin@manchester.gov.uk'
+        feedbackEmail: 'feedback@example.gov.uk'
       })
     })
   })
