@@ -2,7 +2,7 @@ import { hash } from 'argon2'
 import { v4 as uuidv4 } from 'uuid'
 
 import { createSaveAndExitRecord } from '~/src/server/common/helpers/mongo-client.js'
-import { sendSaveAndExitEmail } from '~/src/server/common/helpers/notify-client.js'
+import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
 import { config } from '~/src/config/config.js'
 
 const expiryDays = config.get('saveAndExit.expiryDays')
@@ -138,13 +138,24 @@ export const saveAndExitSubmitController = {
     request.logger.info(`[DEV] Magic link for ${email}: ${magicLinkUrl}`)
 
     try {
-      await sendSaveAndExitEmail(email, {
-        "ref number": saveProgress.refNumber ?? '',
-        magic_link_url: magicLinkUrl,
-        expiry_days: String(expiryDays)
-      })
+      await sendNotifyEmail(
+        email,
+        {
+          ref_number: saveProgress.refNumber ?? '',
+          lpa_name: config.get('lpa.name'),
+          magic_link_url: magicLinkUrl,
+          expiry_days: String(expiryDays),
+          lpa_phone_number: config.get('lpa.phone'),
+          lpa_opening_hours: config.get('lpa.openingHours'),
+          lpa_call_charges: config.get('lpa.callCharges')
+        },
+        config.get('notify.localSites.saveAndExitTemplateId')
+      )
     } catch (error) {
-      request.logger.error(error, 'Failed to send save-and-exit email via Notify')
+      request.logger.error(
+        error,
+        'Failed to send save-and-exit email via Notify'
+      )
     }
 
     request.yar.clear('saveProgress')

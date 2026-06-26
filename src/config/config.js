@@ -126,6 +126,32 @@ export const config = convict({
     default: 'ORDNANCE_SURVEY_API_SECRET',
     env: 'ORDNANCE_SURVEY_API_SECRET'
   },
+  lpa: {
+    name: {
+      doc: 'Local Planning Authority name',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_NAME'
+    },
+    phone: {
+      doc: 'Local Planning Authority contact number',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_PHONE_NUMBER'
+    },
+    openingHours: {
+      doc: 'Local Planning Authority opening hours',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_OPENING_HOURS'
+    },
+    callCharges: {
+      doc: 'Local Planning Authority calling charges',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_CALL_CHARGES'
+    }
+  },
   session: {
     cache: {
       engine: {
@@ -255,18 +281,31 @@ export const config = convict({
     }
   },
   notify: {
-    apiKey: {
-      doc: 'GOV.UK Notify API key',
-      format: String,
-      default: '',
-      sensitive: true,
-      env: 'NOTIFY_API_KEY'
-    },
-    saveAndExitTemplateId: {
-      doc: 'GOV.UK Notify template ID for save-and-exit magic link email',
-      format: String,
-      default: '',
-      env: 'NOTIFY_SAVE_AND_EXIT_TEMPLATE_ID'
+    localSites: {
+      apiKey: {
+        doc: 'API key for sending emails to site submitters',
+        format: String,
+        default: '',
+        env: 'NOTIFY_API_KEY'
+      },
+      applicationReceivedTemplateId: {
+        doc: 'Notify template id for sending emails to site submitters',
+        format: String,
+        default: '',
+        env: 'NOTIFY_SITE_SUBMISSION_TEMPLATE_ID'
+      },
+      applicationReceivedLpaTemplateId: {
+        doc: 'Notify template id for sending emails to LPA',
+        format: String,
+        default: '',
+        env: 'NOTIFY_SITE_SUBMISSION_LPA_TEMPLATE_ID'
+      },
+      saveAndExitTemplateId: {
+        doc: 'GOV.UK Notify template ID for save-and-exit magic link email',
+        format: String,
+        default: '',
+        env: 'NOTIFY_SAVE_AND_EXIT_TEMPLATE_ID'
+      }
     }
   },
   mongo: {
