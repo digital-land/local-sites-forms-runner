@@ -15,7 +15,6 @@ import { getCacheEngine } from '~/src/server/common/helpers/session-cache/cache-
 import { pulse } from '~/src/server/common/helpers/pulse.js'
 import { requestTracing } from '~/src/server/common/helpers/request-tracing.js'
 import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
-import { saveUserAnswers } from './common/helpers/mongo-client.js'
 import services from '~/src/server/forms-service.js'
 import { context as viewContext } from '~/src/config/nunjucks/context/context.js'
 import { ConstraintsPageController } from '~/src/server/constraints/controller.ts'
@@ -92,28 +91,50 @@ export async function createServer() {
       viewContext,
       services,
       saveAndExit: async (request, h, context) => {
-        const usersAnswers = context.state
-        const referenceNumberKey = '$$__referenceNumber'
-        const referenceNumber = usersAnswers?.[referenceNumberKey]
+        // Persist the current form answers and remember the page the user came
+        // from so the standalone save-progress flow can save them and offer a
+        // Cancel link.
+        //
+        // The forms engine skips validation for the "save-and-exit" action and,
+        // as a side effect, never merges the current page's submitted answers
+        // into `context.state`. Without the merge below, anything the user typed
+        // on the page they were on when they clicked "Save and exit" would be
+        // lost. So we map the raw payload to form state and merge it in before
+        // saving, mirroring what the engine does for a normal page submission.
+        const model = request.app.model
+        const page = model?.pages.find(
+          ({ path }) => path === `/${request.params.path ?? ''}`
+        )
 
-        console.log('Saving usersAnswers', usersAnswers)
+        let state = context.state
 
-        if (!referenceNumber) {
-          const missingReferenceNumberMessage =
-            'Unable to save usersAnswers: $$__referenceNumber not found in context.state'
-          console.error(missingReferenceNumberMessage)
-        } else {
-          try {
-            await saveUserAnswers(referenceNumber, usersAnswers)
-            console.info(
-              `Saved usersAnswers to MongoDB document _id=${referenceNumber}`
-            )
-          } catch (error) {
-            console.error('Failed to save usersAnswers to MongoDB', error)
+        if (
+          page?.collection &&
+          request.payload &&
+          typeof request.payload === 'object'
+        ) {
+          const { value } = page.collection.validate(request.payload) 
+          const update = page.collection.getStateFromValidForm(value)
+          state = { ...context.state, ...update }
+
+          const cacheService =
+            request.server.plugins['forms-engine-plugin']?.cacheService
+
+          if (cacheService) {
+            await cacheService.setState(request, state)
           }
         }
 
-        return h.view('save-exit/index')
+        // The save-and-exit action is posted to the form page the user is
+        // currently on, so request.path is that page. Use it as the Cancel
+        // return URL rather than the referer, which is unreliable.
+        request.yar.set('saveProgress', {
+          state,
+          returnUrl: request.path || '/',
+          refNumber: context.state?.$$__referenceNumber ?? null
+        })
+
+        return h.redirect('/call-for-sites/save-and-exit')
       },
       ordnanceSurveyApiKey: config.get('ordnanceSurveyApiKey'),
       ordnanceSurveyApiSecret: config.get('ordnanceSurveyApiSecret')
@@ -121,6 +142,27 @@ export async function createServer() {
   })
 
   server.ext('onPreResponse', catchAll)
+
+  server.ext('onPreHandler', async (request, h) => {
+    const pendingFormState = request.yar.get('pendingFormState')
+    if (pendingFormState && request.params.slug) {
+      request.yar.clear('pendingFormState')
+      request.yar.clear('pendingReturnUrl')
+      try {
+        const cacheService =
+          request.server.plugins['forms-engine-plugin']?.cacheService
+        if (!cacheService) {
+          request.logger.error('cacheService not found on forms-engine-plugin')
+        } else {
+          await cacheService.setState(request, pendingFormState)
+          request.logger.info('Form state restored from save-and-exit record')
+        }
+      } catch (error) {
+        request.logger.error(error, 'Failed to restore form state on resume')
+      }
+    }
+    return h.continue
+  })
 
   return server
 }

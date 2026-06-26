@@ -126,6 +126,32 @@ export const config = convict({
     default: 'ORDNANCE_SURVEY_API_SECRET',
     env: 'ORDNANCE_SURVEY_API_SECRET'
   },
+  lpa: {
+    name: {
+      doc: 'Local Planning Authority name',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_NAME'
+    },
+    phone: {
+      doc: 'Local Planning Authority contact number',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_PHONE_NUMBER'
+    },
+    openingHours: {
+      doc: 'Local Planning Authority opening hours',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_OPENING_HOURS'
+    },
+    callCharges: {
+      doc: 'Local Planning Authority calling charges',
+      format: String,
+      default: '',
+      env: 'NOTIFY_SITE_SUBMISSION_LPA_CALL_CHARGES'
+    }
+  },
   session: {
     cache: {
       engine: {
@@ -240,6 +266,48 @@ export const config = convict({
     default: 'feedback@example.gov.uk',
     env: 'FEEDBACK_EMAIL'
   },
+  saveAndExit: {
+    expiryDays: {
+      doc: 'Number of days a save-and-exit link remains valid',
+      format: Number,
+      default: 28,
+      env: 'SAVE_AND_EXIT_EXPIRY_DAYS'
+    },
+    maxInvalidAttempts: {
+      doc: 'Max failed security answer attempts before lockout',
+      format: Number,
+      default: 5,
+      env: 'SAVE_AND_EXIT_MAX_INVALID_ATTEMPTS'
+    }
+  },
+  notify: {
+    localSites: {
+      apiKey: {
+        doc: 'API key for sending emails to site submitters',
+        format: String,
+        default: '',
+        env: 'NOTIFY_API_KEY'
+      },
+      applicationReceivedTemplateId: {
+        doc: 'Notify template id for sending emails to site submitters',
+        format: String,
+        default: '',
+        env: 'NOTIFY_SITE_SUBMISSION_TEMPLATE_ID'
+      },
+      applicationReceivedLpaTemplateId: {
+        doc: 'Notify template id for sending emails to LPA',
+        format: String,
+        default: '',
+        env: 'NOTIFY_SITE_SUBMISSION_LPA_TEMPLATE_ID'
+      },
+      saveAndExitTemplateId: {
+        doc: 'GOV.UK Notify template ID for save-and-exit magic link email',
+        format: String,
+        default: '',
+        env: 'NOTIFY_SAVE_AND_EXIT_TEMPLATE_ID'
+      }
+    }
+  },
   mongo: {
     uri: {
       doc: 'MongoDB connection URI',
@@ -256,10 +324,16 @@ export const config = convict({
       env: 'MONGO_DB'
     },
     collection: {
-      doc: 'MongoDB collection used for saving answers',
+      doc: 'MongoDB collection used for final submissions',
       format: String,
       default: 'sites',
       env: 'MONGO_COLLECTION'
+    },
+    saveAndExitCollection: {
+      doc: 'MongoDB collection used for save-and-exit drafts',
+      format: String,
+      default: 'save_and_exit',
+      env: 'MONGO_SAVE_AND_EXIT_COLLECTION'
     }
   },
   devAuth: {
