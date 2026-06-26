@@ -9,7 +9,7 @@
       "path": "/your-contact-details",
       "title": "Your contact details",
       "components": [
-           {
+        {
           "type": "Html",
           "name": "moreInfo",
           "title": "More information",
@@ -17,6 +17,15 @@
           "options": {},
           "schema": {},
           "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
+        },
+        {
+          "type": "TextField",
+          "title": "Title",
+          "name": "DxfjAF",
+          "shortDescription": "Title",
+          "hint": "",
+          "options": {
+            "required": false
           },
           {
             "type": "TextField",
@@ -100,7 +109,8 @@
           "title": "Are you submitting this site on behalf of someone else?",
           "hint": "Answer 'No' if you are submitting this site on behalf of your employer.",
           "options": {
-            "required": true
+            "required": true,
+            "classes": ""
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363"
@@ -133,7 +143,7 @@
       "path": "/their-contact-details",
       "title": "Their contact details",
       "components": [
-           {
+        {
           "type": "Html",
           "name": "moreInfo",
           "title": "More information",
@@ -141,76 +151,76 @@
           "options": {},
           "schema": {},
           "id": "5325fa9b-1eb9-4cdd-8ae2-737f8e711364"
+        },
+        {
+          "type": "TextField",
+          "title": "Title",
+          "name": "theirTitle",
+          "shortDescription": "Title",
+          "hint": "",
+          "options": {
+            "required": false
           },
-          {
-            "type": "TextField",
-            "title": "Title",
-            "name": "theirTitle",
-            "shortDescription": "Title",
-            "hint": "",
-            "options": {
-              "required": false
-            },
-            "schema": {},
-            "id": "3dd02499-c881-44e4-b111-f7865f5fc69b"
+          "schema": {},
+          "id": "3dd02499-c881-44e4-b111-f7865f5fc69b"
+        },
+        {
+          "type": "TextField",
+          "title": "First name",
+          "name": "theirFirstName",
+          "shortDescription": "First name",
+          "options": {
+            "required": true
           },
-          {
-            "type": "TextField",
-            "title": "First name",
-            "name": "theirFirstName",
-            "shortDescription": "First name",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd73199-c881-44e4-b211-f7815f5fc69c"
+          "schema": {},
+          "id": "3dd73199-c881-44e4-b211-f7815f5fc69c"
+        },
+        {
+          "type": "TextField",
+          "title": "Last name",
+          "name": "theirLastName",
+          "shortDescription": "Last name",
+          "options": {
+            "required": true
           },
-          {
-            "type": "TextField",
-            "title": "Last name",
-            "name": "theirLastName",
-            "shortDescription": "Last name",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd71499-c881-44e4-b211-f7865f5fc69d"
+          "schema": {},
+          "id": "3dd71499-c881-44e4-b211-f7865f5fc69d"
+        },
+        {
+          "type": "TextField",
+          "title": "Organisation",
+          "name": "theirOrganisation",
+          "shortDescription": "Organisation",
+          "options": {
+            "required": false
           },
-          {
-            "type": "TextField",
-            "title": "Organisation",
-            "name": "theirOrganisation",
-            "shortDescription": "Organisation",
-            "options": {
-              "required": false
-            },
-            "schema": {},
-            "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
+          "schema": {},
+          "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
+        },
+        {
+          "type": "TelephoneNumberField",
+          "name": "theirPhone",
+          "title": "Phone number",
+          "hint": "",
+          "shortDescription": "Telephone number",
+          "options": {
+            "required": true
           },
-          {
-            "type": "TelephoneNumberField",
-            "name": "theirPhone",
-            "title": "Phone number",
-            "hint": "",
-            "shortDescription": "Telephone number",
-            "options": {
-               "required": true
-            },
-            "schema": {},
-            "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
+          "schema": {},
+          "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
+        },
+        {
+          "type": "EmailAddressField",
+          "title": "Email address",
+          "name": "theirEmail",
+          "shortDescription": "Email address",
+          "hint": "",
+          "options": {
+            "required": true
           },
-          {
-            "type": "EmailAddressField",
-            "title": "Email address",
-            "name": "theirEmail",
-            "shortDescription": "Email address",
-            "hint": "",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
-          }
+          "schema": {},
+          "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
+        }
       ],
       "condition": "6696addd-8827-4a71-9241-69679c7bf888",
       "id": "a4f63a6f-f107-4bb0-8bb1-a61331822422"
@@ -240,7 +250,7 @@
       "path": "/other-site-connection",
       "title": "",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "otherSiteConnection",
           "title": "Explain what is your connection to the site?",
@@ -288,10 +298,12 @@
           "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
           "options": {
             "required": true,
-            "geometryTypes": ["shape"]
+            "geometryTypes": [
+              "shape"
+            ]
           },
           "schema": {
-             "max": 1
+            "max": 1
           },
           "id": "3dd72419-c181-44e4-b212-f7865f5fc69b"
         }
@@ -319,13 +331,14 @@
       "path": "/no-constraints",
       "title": "Our records show there are no constraints on your site",
       "components": [
-       {
+        {
           "type": "YesNoField",
           "name": "noConstraints",
           "title": "Do you know of any constraints on your site?",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "classes": ""
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313"
@@ -346,13 +359,14 @@
       "path": "/aware-of-any-other-constraints",
       "title": "",
       "components": [
-       {
+        {
           "type": "YesNoField",
           "name": "anyOtherConstraints",
           "title": "Are you aware of any other constraints?",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "classes": ""
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761113"
@@ -364,7 +378,7 @@
       "path": "/explain-constraints",
       "title": "Explain what these constraints are and how you plan to deal with them",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "explainConstraints",
           "title": "Explain what these constraints are and how you plan to deal with them",
@@ -384,7 +398,7 @@
       "path": "/site-inside-conservation-area",
       "title": "",
       "components": [
-       {
+        {
           "type": "RadiosField",
           "name": "isSiteInsideConservationArea",
           "title": "Can you explain how you will deal with this site being inside a conservation area?",
@@ -403,7 +417,7 @@
       "path": "/explain-site-inside-conservation-area",
       "title": "",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "explainSiteInsideConservationArea",
           "title": "Can you explain how you will deal with this site being inside a conservation area?",
@@ -423,7 +437,7 @@
       "path": "/what-is-site-currently-used-for",
       "title": "What is the site currently used for?",
       "components": [
-       {
+        {
           "type": "CheckboxesField",
           "name": "currentSiteUsage",
           "title": "What is the site currently used for?",
@@ -443,7 +457,7 @@
       "path": "/existing-uses-of-site-with-lease",
       "title": "Are there existing uses on this site with a lease?",
       "components": [
-       {
+        {
           "type": "RadiosField",
           "name": "existingUseOfSiteWithLease",
           "title": "Are there existing uses on this site with a lease?",
@@ -462,7 +476,7 @@
       "path": "/how-many-jobs-will-this-create",
       "title": "How many jobs will this site create?",
       "components": [
-       {
+        {
           "type": "NumberField",
           "name": "jobsCreated",
           "title": "How many jobs will this site create?",
@@ -480,7 +494,7 @@
       "path": "/site-used-for-multiple-developments",
       "title": "",
       "components": [
-       {
+        {
           "type": "RadiosField",
           "name": "siteUsedForMultipleDevelopments",
           "title": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
@@ -499,7 +513,7 @@
       "path": "/site-multiple-owners",
       "title": "Does the site have multiple land owners?",
       "components": [
-       {
+        {
           "type": "RadiosField",
           "name": "siteMultipleOwners",
           "title": "Does the site have multiple land owners?",
@@ -518,7 +532,7 @@
       "path": "/site-multiple-owners-name-and-address",
       "title": "Name and address of the site owners",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "siteMultipleOwnersAddress",
           "title": "Name and address of the site owners",
@@ -538,13 +552,14 @@
       "path": "/any-site-access-issues",
       "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
       "components": [
-       {
+        {
           "type": "YesNoField",
           "name": "anySiteAccessIssues",
           "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "classes": ""
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cad-8ae2-737f8e761313"
@@ -556,7 +571,7 @@
       "path": "/existing-vehicle-access-to-site",
       "title": "Is there existing vehicle access to and from the public highway?",
       "components": [
-       {
+        {
           "type": "RadiosField",
           "name": "existingVehicleAccess",
           "title": "Is there existing vehicle access to and from the public highway?",
@@ -575,13 +590,14 @@
       "path": "/contamination-or-pollution-constraints",
       "title": "",
       "components": [
-       {
+        {
           "type": "YesNoField",
           "name": "contaminationOrPollutionConstraints",
           "title": "Does the site have any contamination or pollution constraints?",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "classes": ""
           },
           "schema": {},
           "id": "5315fd9b-1eb1-4cad-8ae2-737f4a761313"
@@ -593,7 +609,7 @@
       "path": "/dangerous-substances-on-site",
       "title": "",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "dangerousSubstancesOnSite",
           "title": "Explain what dangerous substances are present at this site?",
@@ -613,7 +629,7 @@
       "path": "/any-of-these-constraints-apply",
       "title": "",
       "components": [
-       {
+        {
           "type": "CheckboxesField",
           "name": "anyOfTheseConstraintsApply",
           "title": "Does the site have any of these constraints?",
@@ -632,7 +648,7 @@
       "path": "/provide-details-of-constraints",
       "title": "",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "provideDetailsOfConstraints",
           "title": "Provide details of the constraints?",
@@ -648,17 +664,18 @@
       "id": "a4e73a1f-f207-4bb0-9bb1-a23431811322",
       "condition": "6696addd-8827-4a71-9241-69679c7bf112"
     },
-     {
+    {
       "path": "/has-the-site-been-marketed",
       "title": "",
       "components": [
-       {
+        {
           "type": "YesNoField",
           "name": "hasTheSiteBeenMarketed",
           "title": "Has the site been marketed?",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "classes": ""
           },
           "schema": {},
           "id": "5683fd9b-1eb1-4cad-4ae2-747f4a761313"
@@ -670,7 +687,7 @@
       "path": "/how-has-the-site-been-marketed",
       "title": "",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "howHasTheSiteBeenMarketed",
           "title": "Provide details of how the site has been marketed?",
@@ -690,7 +707,7 @@
       "path": "/site-ready-for-development",
       "title": "",
       "components": [
-       {
+        {
           "type": "DatePartsField",
           "name": "siteReadyForDevelopment",
           "title": "When do you expect the site to be ready for development?",
@@ -708,7 +725,7 @@
       "path": "/site-development-complete",
       "title": "",
       "components": [
-       {
+        {
           "type": "DatePartsField",
           "name": "siteDevelopmentComplete",
           "title": "When do you expect the development to be complete?",
@@ -726,7 +743,7 @@
       "path": "/additional-comments",
       "title": "",
       "components": [
-       {
+        {
           "type": "MultilineTextField",
           "name": "additionalComments",
           "title": "Provide any additional comments you want to make about the site",
@@ -748,7 +765,7 @@
     }
   ],
   "lists": [
-        {
+    {
       "title": "List for question DyfjJC",
       "name": "fXiZrL",
       "type": "string",
@@ -787,14 +804,14 @@
       "type": "string",
       "items": [
         {
-          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
-          "text": "Land owner",
-          "value": "Land owner"
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
+          "text": "Commercial or business operator",
+          "value": "Commercial or business operator"
         },
         {
-          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
-          "text": "Property owner",
-          "value": "Property owner"
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
+          "text": "Community group",
+          "value": "Community group"
         },
         {
           "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
@@ -802,9 +819,9 @@
           "value": "Developer"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
-          "text": "Commericial or business operator",
-          "value": "Commericial or business operator"
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Land owner",
+          "value": "Land owner"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175297",
@@ -812,9 +829,9 @@
           "value": "Local resident"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
-          "text": "Community group",
-          "value": "Community group"
+          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Property owner",
+          "value": "Property owner"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
@@ -958,7 +975,6 @@
           "text": "Undeveloped land",
           "value": "Undeveloped land"
         }
-
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011b0"
     },
@@ -1063,8 +1079,8 @@
           "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
           "operator": "contains",
           "value": {
-              "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
-              "itemId": "a0579725-d87d-4da5-9e17-3ce001c0e168"
+            "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+            "itemId": "a0579725-d87d-4da5-9e17-3ce001c0e168"
           },
           "type": "ListItemRef"
         },
@@ -1073,8 +1089,8 @@
           "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
           "operator": "contains",
           "value": {
-              "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
-              "itemId": "81193154-ead8-4be9-aed2-0309ce1a3361"
+            "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+            "itemId": "81193154-ead8-4be9-aed2-0309ce1a3361"
           },
           "type": "ListItemRef"
         },
@@ -1083,8 +1099,8 @@
           "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
           "operator": "contains",
           "value": {
-              "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
-              "itemId": "3fd4a32f-dd9c-4507-b773-ede566448022"
+            "listId": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
+            "itemId": "3fd4a32f-dd9c-4507-b773-ede566448022"
           },
           "type": "ListItemRef"
         }
