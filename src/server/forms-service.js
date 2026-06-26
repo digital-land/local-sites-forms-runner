@@ -1,7 +1,11 @@
 import Boom from '@hapi/boom'
-
+import { config } from '~/src/config/config.js'
 import callForSitesDefinition from './forms/call-for-sites.json' with { type: 'json' }
+import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
+import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
+import { saveUserAnswers } from './common/helpers/mongo-client.js'
 
+const logger = createLogger()
 /**
  * @import { FormStatus } from '@defra/forms-engine-plugin/types'
  */
@@ -75,7 +79,71 @@ const formSubmissionService = {
 }
 
 const outputService = {
-  submit: () => Promise.resolve()
+  submit: async (context, request, model) => {
+    const { state } = context
+    const firstNameComponent = model.componentMap.get('firstName')
+    const userFirstNameAnswer = firstNameComponent.getFormValueFromState(state)
+    const emailComponent = model.componentMap.get('emailAddress')
+    const emailAddress = emailComponent.getFormValueFromState(state)
+    logger.info(`Submitting form data for reference ${context.referenceNumber}`)
+
+    if (!context.referenceNumber) {
+      logger.error(
+        `Unable to save usersAnswers: referenceNumber not found in context.state`
+      )
+    } else {
+      try {
+        await saveUserAnswers(context.referenceNumber, state)
+        logger.info(
+          `Saved usersAnswers to MongoDB document _id=${context.referenceNumber}`
+        )
+      } catch (error) {
+        logger.error('Failed to save usersAnswers to MongoDB', error)
+      }
+    }
+    // send email to site applicant
+    try {
+      await sendNotifyEmail(
+        emailAddress,
+        {
+          reference_number: context.referenceNumber,
+          first_name: userFirstNameAnswer,
+          date_submitted: new Date().toLocaleDateString(),
+          lpa_name: config.get('lpa.name'),
+          lpa_phone_number: config.get('lpa.phone'),
+          lpa_opening_hours: config.get('lpa.openingHours'),
+          lpa_call_charges: config.get('lpa.callCharges')
+        },
+        config.get('notify.localSites.applicationReceivedTemplateId')
+      )
+    } catch (error) {
+      request.logger.error(
+        error,
+        'Failed to send application submission email via Notify'
+      )
+    }
+    // send email to LPA
+    try {
+      const baseUrl = `${request.server.info.protocol}://${request.info.host}`
+      const csvLink = `${baseUrl}/exports/${context.referenceNumber}.csv`
+
+      await sendNotifyEmail(
+        emailAddress,
+        {
+          reference_number: context.referenceNumber,
+          date_submitted: new Date().toLocaleDateString(),
+          lpa_name: config.get('lpa.name'),
+          csv_file_link: csvLink
+        },
+        config.get('notify.localSites.applicationReceivedLpaTemplateId')
+      )
+    } catch (error) {
+      request.logger.error(
+        error,
+        'Failed to send application submission email via Notify'
+      )
+    }
+  }
 }
 
 export default { formsService, formSubmissionService, outputService }

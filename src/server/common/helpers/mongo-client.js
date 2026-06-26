@@ -24,6 +24,30 @@ async function getMongoDb() {
   return mongoDb
 }
 
+export async function getUserAnswers(id) {
+  const db = await getMongoDb()
+  const collection = db.collection(config.get('mongo.collection'))
+  return collection.findOne({ _id: id })
+}
+
+export async function createSaveAndExitRecord(doc) {
+  const db = await getMongoDb()
+  const collection = db.collection(config.get('mongo.saveAndExitCollection'))
+  return collection.insertOne(doc)
+}
+
+export async function getSaveAndExitRecord(token) {
+  const db = await getMongoDb()
+  const collection = db.collection(config.get('mongo.saveAndExitCollection'))
+  return collection.findOne({ _id: token })
+}
+
+export async function updateSaveAndExitRecord(token, fields) {
+  const db = await getMongoDb()
+  const collection = db.collection(config.get('mongo.saveAndExitCollection'))
+  return collection.updateOne({ _id: token }, { $set: fields })
+}
+
 export async function saveUserAnswers(referenceNumber, usersAnswers) {
   if (!referenceNumber) {
     throw new Error('Missing $$__referenceNumber in context.state')
