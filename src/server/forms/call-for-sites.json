@@ -18,15 +18,6 @@
           "schema": {},
           "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
         },
-        {
-          "type": "TextField",
-          "title": "Title",
-          "name": "DxfjAF",
-          "shortDescription": "Title",
-          "hint": "",
-          "options": {
-            "required": false
-          },
           {
             "type": "TextField",
             "title": "Title",
@@ -477,7 +468,7 @@
       "title": "How many jobs will this site create?",
       "components": [
         {
-          "type": "NumberField",
+          "type": "TextField",
           "name": "jobsCreated",
           "title": "How many jobs will this site create?",
           "hint": "State how many permanent jobs the site will create when completed.",
