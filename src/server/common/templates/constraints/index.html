@@ -26,15 +26,20 @@
         </strong>
       </div>
 
-      <h2>Constraints retrieved from www.planning.data.gov.uk for latitude=51.5074 & longitude=-0.1278</h2>
-       
+      <h2 class="govuk-heading-s">Constraints retrieved from www.planning.data.gov.uk that intersect your site boundary</h2>
+
+      <div id="constraints-map" class="map-container" style="height: 400px; margin-bottom: 20px;"></div>
+
+      <script type="application/json" id="constraints-geojson" nonce="{{ cspNonce }}">{{ data.payload | dump | safe }}</script>
+      <script type="application/json" id="site-geojson" nonce="{{ cspNonce }}">{{ data.siteGeoJSON | dump | safe }}</script>
+
 
         <ul class="govuk-task-list">
-        {% for item in data.payload.entities %}
+        {% for item in data.payload.features %}
           <li class="govuk-task-list__item govuk-task-list__item--with-link">
             <div class="govuk-task-list__name-and-hint">
               <a class="govuk-link govuk-task-list__link" href="/call-for-sites/constraints/details" aria-describedby="company-details-1-status">
-                {{ item.name }}
+                {{ item.properties.name or item.properties.reference or item.properties.dataset }}
               </a>
             </div>
              <strong class="govuk-tag govuk-tag--blue">
@@ -54,9 +59,14 @@
         <a href="/call-for-sites/no-constraints" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
           Save and exit
         </a>
-        
+
 
 
     </div>
   </div>
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script type="module" nonce="{{ cspNonce }}" src="{{ getAssetPath('constraints.js') }}"></script>
 {% endblock %}
