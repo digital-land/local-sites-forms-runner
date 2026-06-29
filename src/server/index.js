@@ -18,6 +18,9 @@ import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
 import services from '~/src/server/forms-service.js'
 import { context as viewContext } from '~/src/config/nunjucks/context/context.js'
 import { ConstraintsPageController } from '~/src/server/constraints/controller.ts'
+import { AddressLookupController } from '~/src/server/address-lookup/controller.js'
+import { BoundarySelectController } from '~/src/server/boundary-select/controller.js'
+import { FindTheNewSiteController } from '~/src/server/find-the-new-site/controller.js'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -76,7 +79,10 @@ export async function createServer() {
     plugin,
     options: {
       controllers: {
-        ConstraintsPageController
+        ConstraintsPageController,
+        AddressLookupController,
+        BoundarySelectController,
+        FindTheNewSiteController
       },
       baseUrl: `http://localhost:${config.get('port')}`,
       cache: config.get('session.cache.name'),
