@@ -36,6 +36,7 @@
   "author": "MHCLG",
   "license": "OGL-UK-3.0",
   "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1067.0",
     "@babel/runtime": "^7.28.6",
     "@defra/forms-engine-plugin": "^4.13.0",
     "@defra/hapi-tracing": "^1.30.0",
