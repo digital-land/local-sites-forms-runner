@@ -4,6 +4,7 @@ import { health } from '~/src/server/health/index.js'
 import { home } from '~/src/server/home/index.js'
 import { resume } from '~/src/server/resume/index.js'
 import { saveAndExit } from '~/src/server/save-and-exit/index.js'
+import { exportPlugin } from '~/src/server/export/index.js'
 import { devAuth } from '~/src/server/dev-auth/index.js'
 import { serveStaticFiles } from '~/src/server/common/helpers/serve-static-files.js'
 
@@ -27,6 +28,9 @@ export const router = {
 
       // Save and exit flow
       await server.register([saveAndExit])
+
+      // CSV export for saved answers
+      await server.register([exportPlugin])
 
       // Resume form flow (email link landing page)
       await server.register([resume])

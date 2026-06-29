@@ -1,7 +1,7 @@
 import convict from 'convict'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-
+import { loadSecretsFromManager } from '../config/secrets-manager.js'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const fourHoursMs = 14400000
@@ -10,6 +10,11 @@ const oneWeekMs = 604800000
 const isProduction = process.env.NODE_ENV === 'production'
 const isTest = process.env.NODE_ENV === 'test'
 const isDevelopment = process.env.NODE_ENV === 'development'
+
+// Load secrets from AWS
+if (process.env.NODE_ENV === 'production' && process.env.AWS_SECRETS_NAME) {
+  await loadSecretsFromManager('/local-sites-app/dev/')
+}
 
 // Allow an array config value to be supplied via env var as a comma-separated string.
 convict.addFormat({
@@ -149,6 +154,12 @@ export const config = convict({
     format: Boolean,
     default: isProduction,
     env: 'ENABLE_METRICS'
+  },
+  ordnanceSurveyApiUrl: {
+    doc: 'Ordnance Survey Places API base URL',
+    format: String,
+    default: 'https://api.os.uk/search/places/v1',
+    env: 'ORDNANCE_SURVEY_API_URL'
   },
   ordnanceSurveyApiKey: {
     doc: 'ordnanceSurveyApiKey',
