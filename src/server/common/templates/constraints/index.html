@@ -1,6 +1,7 @@
 {% extends 'layouts/page.njk' %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
-{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 
 
@@ -8,13 +9,18 @@
 
 {% block content %}
 
-
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
+      {% if data.error %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [{ text: data.error }]
+        }) }}
+      {% endif %}
 
       <h1 class="govuk-heading-m">Potential site constraints</h1>
-       <div id="event-name-hint" class="govuk-hint">
+      <div class="govuk-hint">
         Planning constraints might limit how you can develop or use the site
       </div>
 
@@ -33,34 +39,38 @@
       <script type="application/json" id="constraints-geojson" nonce="{{ cspNonce }}">{{ data.payload | dump | safe }}</script>
       <script type="application/json" id="site-geojson" nonce="{{ cspNonce }}">{{ data.siteGeoJSON | dump | safe }}</script>
 
-
-        <ul class="govuk-task-list">
-        {% for item in data.payload.features %}
+      <ul class="govuk-task-list">
+        {% for row in data.rows %}
           <li class="govuk-task-list__item govuk-task-list__item--with-link">
             <div class="govuk-task-list__name-and-hint">
-              <a class="govuk-link govuk-task-list__link" href="/call-for-sites/constraints/details" aria-describedby="company-details-1-status">
-                {{ item.properties.name or item.properties.reference or item.properties.dataset }}
+              <a class="govuk-link govuk-task-list__link" href="{{ row.href }}" aria-describedby="constraint-status-{{ loop.index }}">
+                {{ row.name }}
               </a>
             </div>
-             <strong class="govuk-tag govuk-tag--blue">
-              Incomplete
-            </strong>
+            <div class="govuk-task-list__status" id="constraint-status-{{ loop.index }}">
+              {% if row.status == "Completed" %}
+                {{ govukTag({ text: "Completed" }) }}
+              {% else %}
+                {{ govukTag({ text: "Incomplete", classes: "govuk-tag--blue" }) }}
+              {% endif %}
+            </div>
           </li>
-         {% else %}
-              <tr class="govuk-table__row">
-                <td colspan="5" class="govuk-table__cell">No constraints found.</td>
-              </tr>
         {% endfor %}
-        </ul>
-        <a href="/call-for-sites/no-constraints" role="button" draggable="false" class="govuk-button govuk-button" data-module="govuk-button">
-          Continue
-        </a>
+      </ul>
 
-        <a href="/call-for-sites/no-constraints" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-          Save and exit
-        </a>
+      <form method="post" novalidate>
+        <input type="hidden" name="crumb" value="{{ crumb }}"/>
 
+        {{ govukButton({ text: "Continue", preventDoubleClick: true }) }}
 
+        {{ govukButton({
+          text: "Save and exit",
+          classes: "govuk-button--secondary",
+          name: "action",
+          value: data.saveAndExit,
+          preventDoubleClick: true
+        }) }}
+      </form>
 
     </div>
   </div>
