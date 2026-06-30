@@ -342,6 +342,40 @@
       "id": "a4e63a1f-f107-4bb0-8bb1-a64331822422"
     },
     {
+      "path": "/constraint-question",
+      "title": "Constraint",
+      "controller": "ConstraintQuestionController",
+      "components": [
+        {
+          "type": "Html",
+          "name": "constraintQuestionInfo",
+          "title": "More information",
+          "content": "",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4add-8ae2-737f8e761365"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331822423"
+    },
+    {
+      "path": "/constraint-mitigation",
+      "title": "Mitigate constraint",
+      "controller": "ConstraintMitigationController",
+      "components": [
+        {
+          "type": "Html",
+          "name": "constraintMitigationInfo",
+          "title": "More information",
+          "content": "",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4add-8ae2-737f8e761366"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331822424"
+    },
+    {
       "path": "/no-constraints",
       "title": "Our records show there are no constraints on your site",
       "components": [

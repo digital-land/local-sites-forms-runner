@@ -16,42 +16,6 @@ if (process.env.NODE_ENV === 'production' && process.env.AWS_SECRETS_NAME) {
   await loadSecretsFromManager('/local-sites-app/dev/')
 }
 
-// Allow an array config value to be supplied via env var as a comma-separated string.
-convict.addFormat({
-  name: 'comma-separated-array',
-  validate(val) {
-    if (!Array.isArray(val)) {
-      throw new Error('must be an array')
-    }
-  },
-  coerce(val) {
-    return typeof val === 'string'
-      ? val
-          .split(',')
-          .map((item) => item.trim())
-          .filter(Boolean)
-      : val
-  }
-})
-
-// Planning constraint datasets queried from planning.data.gov.uk for a site.
-// Maintained by the team; override per environment via PLANNING_DATA_DATASETS.
-const planningDataDatasets = [
-  'special-area-of-conservation',
-  'special-protection-area',
-  'site-of-special-scientific-interest',
-  'national-nature-reserve',
-  'scheduled-monument',
-  'ancient-woodland',
-  'public-safety-zone-around-airport',
-  'flood-risk-zone',
-  'ramsar',
-  'world-heritage-site',
-  'coastal-change-management-area',
-  'park-and-garden',
-  'battlefield'
-]
-
 export const config = convict({
   serviceVersion: {
     doc: 'The service version, this variable is injected into your docker container in CDP environments',
@@ -404,12 +368,6 @@ export const config = convict({
       format: String,
       default: 'https://www.planning.data.gov.uk/entity.geojson',
       env: 'PLANNING_DATA_ENTITY_URL'
-    },
-    datasets: {
-      doc: 'Constraint datasets queried for a site, as a comma-separated list',
-      format: 'comma-separated-array',
-      default: planningDataDatasets,
-      env: 'PLANNING_DATA_DATASETS'
     }
   }
 })
