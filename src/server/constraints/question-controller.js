@@ -115,9 +115,7 @@ export class ConstraintQuestionController extends QuestionPageController {
       if (mitigate === 'no') {
         return h.redirect(LIST_PATH)
       }
-      return h.redirect(
-        `${MITIGATION_PATH}?type=${encodeURIComponent(slug)}`
-      )
+      return h.redirect(`${MITIGATION_PATH}?type=${encodeURIComponent(slug)}`)
     }
   }
 }

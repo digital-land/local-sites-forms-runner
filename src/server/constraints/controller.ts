@@ -154,6 +154,21 @@ function siteFeatureCollection(features) {
   };
 }
 
+const ADDRESS_COMPONENT = "DzfjCS";
+
+/**
+ * The chosen address coordinate (from the address-lookup step), used to centre
+ * the constraints map. Returns undefined when no coordinate is stored.
+ */
+function mapCenterFromState(state) {
+  const easting = Number(state?.[`${ADDRESS_COMPONENT}__easting`]);
+  const northing = Number(state?.[`${ADDRESS_COMPONENT}__northing`]);
+  if (Number.isFinite(easting) && Number.isFinite(northing) && easting && northing) {
+    return { easting, northing };
+  }
+  return undefined;
+}
+
 /**
  * Drop stored mitigation answers for constraint types that are no longer present
  * (e.g. after the user redraws the site boundary).
@@ -174,6 +189,7 @@ export class ConstraintsPageController extends QuestionPageController {
    */
   async renderList(request, context, h, extraError?) {
     const features = context.state?.DzYjCS;
+    const mapInitialCenter = mapCenterFromState(context.state);
     const { featureCollection, groups, error } = await fetchConstraints(
       request,
       features
@@ -184,6 +200,7 @@ export class ConstraintsPageController extends QuestionPageController {
     if (error) {
       return h.view("constraints/index", {
         backLink: BACK_LINK,
+        mapInitialCenter,
         data: {
           payload: EMPTY_FEATURE_COLLECTION,
           siteGeoJSON: siteFeatureCollection(features),
@@ -221,6 +238,7 @@ export class ConstraintsPageController extends QuestionPageController {
 
     return h.view("constraints/index", {
       backLink: BACK_LINK,
+      mapInitialCenter,
       data: {
         payload: featureCollection,
         siteGeoJSON: siteFeatureCollection(features),

@@ -1,4 +1,24 @@
-import { initMaps } from '@defra/forms-engine-plugin/shared.js'
+import { initMaps, map as fmap } from '@defra/forms-engine-plugin/shared.js'
+
+// Centre the geospatial map on the address chosen in the address-lookup step.
+// The server renders the easting/northing into #map-initial-center; mutate the
+// shared defaultConfig before initMaps so processGeospatial picks up the centre.
+const centerEl = document.getElementById('map-initial-center')
+if (centerEl?.textContent) {
+  try {
+    const { easting, northing } = JSON.parse(centerEl.textContent)
+    const { lat, long } = fmap.eastingNorthingToLatLong({
+      easting: Number(easting),
+      northing: Number(northing)
+    })
+    if (Number.isFinite(lat) && Number.isFinite(long)) {
+      fmap.defaultConfig.center = [long, lat]
+      fmap.defaultConfig.zoom = '16'
+    }
+  } catch {
+    // Ignore malformed centre data and fall back to the default map view.
+  }
+}
 
 initMaps({
   assetPath: '/assets',

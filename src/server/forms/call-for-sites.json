@@ -378,6 +378,7 @@
     {
       "path": "/no-constraints",
       "title": "Our records show there are no constraints on your site",
+      "controller": "NoConstraintsController",
       "components": [
         {
           "type": "YesNoField",
@@ -425,6 +426,7 @@
     {
       "path": "/explain-constraints",
       "title": "Explain what these constraints are and how you plan to deal with them",
+      "controller": "ExplainConstraintsController",
       "components": [
         {
           "type": "MultilineTextField",
