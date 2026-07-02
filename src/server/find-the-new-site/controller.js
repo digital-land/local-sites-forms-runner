@@ -1,6 +1,7 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
 const YAR_KEY = 'addressLookupJourney'
+const COMPONENT = 'DzfjCS'
 
 /**
  * The "Find the new site" map page. Default rendering, but its Back link
@@ -10,6 +11,25 @@ const YAR_KEY = 'addressLookupJourney'
  * previous-page back link is used (the choice page).
  */
 export class FindTheNewSiteController extends QuestionPageController {
+  /**
+   * Pass the chosen address's coordinate (from the address-lookup step) to the
+   * view so the map can centre on it. Read client-side in maps.js.
+   */
+  getViewModel(request, context) {
+    const viewModel = super.getViewModel(request, context)
+    const easting = Number(context.state?.[`${COMPONENT}__easting`])
+    const northing = Number(context.state?.[`${COMPONENT}__northing`])
+    if (
+      Number.isFinite(easting) &&
+      Number.isFinite(northing) &&
+      easting &&
+      northing
+    ) {
+      viewModel.mapInitialCenter = { easting, northing }
+    }
+    return viewModel
+  }
+
   getBackLink(request, context) {
     const journey = request.yar.get(YAR_KEY) ?? {}
     if (journey.lastStep) {

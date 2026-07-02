@@ -20,6 +20,8 @@ import { context as viewContext } from '~/src/config/nunjucks/context/context.js
 import { ConstraintsPageController } from '~/src/server/constraints/controller.ts'
 import { ConstraintQuestionController } from '~/src/server/constraints/question-controller.js'
 import { ConstraintMitigationController } from '~/src/server/constraints/mitigation-controller.js'
+import { NoConstraintsController } from '~/src/server/no-constraints/controller.js'
+import { ExplainConstraintsController } from '~/src/server/explain-constraints/controller.js'
 import { AddressLookupController } from '~/src/server/address-lookup/controller.js'
 import { BoundarySelectController } from '~/src/server/boundary-select/controller.js'
 import { FindTheNewSiteController } from '~/src/server/find-the-new-site/controller.js'
@@ -84,6 +86,8 @@ export async function createServer() {
         ConstraintsPageController,
         ConstraintQuestionController,
         ConstraintMitigationController,
+        NoConstraintsController,
+        ExplainConstraintsController,
         AddressLookupController,
         BoundarySelectController,
         FindTheNewSiteController

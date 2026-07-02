@@ -110,14 +110,43 @@ function init() {
     ]
   })
 
-  formsMap.createMap(
-    'constraints-map',
-    {
-      bounds: getBounds([site, constraints]),
-      plugins: [datasetsPlugin]
-    },
-    MAP_CONFIG
-  )
+  // Prefer centring on the chosen address (same point as /find-the-new-site),
+  // a touch more zoomed out. Fall back to fitting bounds when no address.
+  const initConfig = { plugins: [datasetsPlugin] }
+  const center = readCenter()
+  if (center) {
+    initConfig.center = center
+    initConfig.zoom = '16'
+  } else {
+    initConfig.bounds = getBounds([site, constraints])
+  }
+
+  formsMap.createMap('constraints-map', initConfig, MAP_CONFIG)
+}
+
+/**
+ * Read the address coordinate the server embedded in #map-initial-center and
+ * convert it (easting/northing) to a [long, lat] map centre.
+ * @returns {[number, number] | undefined}
+ */
+function readCenter() {
+  const el = document.getElementById('map-initial-center')
+  if (!el?.textContent) {
+    return undefined
+  }
+  try {
+    const { easting, northing } = JSON.parse(el.textContent)
+    const { lat, long } = formsMap.eastingNorthingToLatLong({
+      easting: Number(easting),
+      northing: Number(northing)
+    })
+    if (Number.isFinite(lat) && Number.isFinite(long)) {
+      return [long, lat]
+    }
+  } catch {
+    // Ignore malformed centre data.
+  }
+  return undefined
 }
 
 if (document.readyState === 'loading') {
