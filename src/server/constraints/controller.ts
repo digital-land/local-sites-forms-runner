@@ -2,7 +2,8 @@ import { QuestionPageController } from "@defra/forms-engine-plugin/controllers/i
 import Wreck from "@hapi/wreck";
 
 import { config } from "~/src/config/config.js";
-import { getConstraintMeta, getDatasetSlugs } from "~/src/server/constraints/metadata.js";
+import { groupByDataset } from "~/src/server/constraints/grouping.js";
+import { getDatasetSlugs } from "~/src/server/constraints/metadata.js";
 
 const EMPTY_FEATURE_COLLECTION = { type: "FeatureCollection", features: [] };
 
@@ -33,34 +34,6 @@ function featuresToWktPolygon(features) {
   const points = ring.map(([lng, lat]) => `${lng} ${lat}`).join(", ");
 
   return `POLYGON ((${points}))`;
-}
-
-/**
- * Group an entity.geojson FeatureCollection by dataset slug into the shape the
- * list template + the per-constraint question pages consume.
- * @returns array of { slug, names: string[] }
- */
-function groupByDataset(featureCollection) {
-  const groups = new Map();
-
-  for (const feature of featureCollection?.features ?? []) {
-    const props = feature?.properties ?? {};
-    const slug = props.dataset;
-    if (!slug) {
-      continue;
-    }
-
-    const meta = getConstraintMeta(slug);
-    const value =
-      props[meta.valueField] || props.name || props.reference || slug;
-
-    if (!groups.has(slug)) {
-      groups.set(slug, { slug, names: [] });
-    }
-    groups.get(slug).names.push(String(value));
-  }
-
-  return Array.from(groups.values());
 }
 
 /**

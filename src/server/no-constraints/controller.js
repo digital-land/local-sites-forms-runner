@@ -22,4 +22,13 @@ export class NoConstraintsController extends QuestionPageController {
     }
     return super.getNextPath(context)
   }
+
+  /**
+   * This page is reached via a redirect from the constraints list rather than the
+   * relevance walk, so `context.paths` has no prior entry and the default back
+   * link is missing/wrong. Point Back at the site-location page (ticket 63).
+   */
+  getBackLink() {
+    return { text: 'Back', href: '/call-for-sites/find-the-new-site' }
+  }
 }
