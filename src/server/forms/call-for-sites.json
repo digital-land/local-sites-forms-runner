@@ -391,15 +391,6 @@
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313"
-        },
-        {
-          "type": "HiddenField",
-          "name": "fieldName",
-          "title": "hidden field",
-          "hint": "",
-          "options": {
-            "required": false
-          }
         }
       ],
       "id": "a4e63a1f-f107-4bb0-8bb1-a64331821422"
