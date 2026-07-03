@@ -16,10 +16,30 @@ function humaniseSlug(slug) {
 /**
  * Display metadata for a constraint dataset. Falls back to sensible defaults for
  * slugs not (yet) listed in constraints-metadata.json so the flow never breaks.
+ *
+ * A slug may be composite (`base:level`, e.g. 'flood-risk-zone:3b') when a dataset
+ * is split by a sub-property (see `groupBy`/`levelLabels` in the metadata). In that
+ * case the base entry's fields are inherited and the titles are rebuilt from the
+ * level label.
  * @param {string} slug
  */
 export function getConstraintMeta(slug) {
-  const meta = constraints[slug]
+  const sep = slug.indexOf(':')
+  const base = sep === -1 ? slug : slug.slice(0, sep)
+  const level = sep === -1 ? undefined : slug.slice(sep + 1)
+  const meta = constraints[base]
+
+  if (meta && level && meta.levelLabels?.[level]) {
+    const label = meta.levelLabels[level]
+    return {
+      ...meta,
+      titleSingular: `A ${label} constraint may apply to your site`,
+      titlePlural: `${label} constraints may apply to your site`,
+      detailTitleSingular: `How will you mitigate the ${label} constraint?`,
+      detailTitlePlural: `How will you mitigate the ${label} constraints?`
+    }
+  }
+
   if (meta) {
     return meta
   }
