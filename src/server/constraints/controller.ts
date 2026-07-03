@@ -153,6 +153,25 @@ function pruneMitigation(mitigation, groups) {
   );
 }
 
+// The "no constraints" branch answers vs the constraints-branch answers. The two
+// branches are mutually exclusive, so whenever we render one branch we clear the
+// other's state — keeps the form free of orphaned/contradictory answers after the
+// user redraws the site boundary and flips branches.
+const NO_CONSTRAINTS_BRANCH_KEYS = [
+  "noConstraints",
+  "anyOtherConstraints",
+  "explainConstraints",
+];
+const CONSTRAINT_BRANCH_KEYS = ["constraintMitigation", "constraintsFound"];
+
+function omit(state, keys) {
+  const next = { ...state };
+  for (const key of keys) {
+    delete next[key];
+  }
+  return next;
+}
+
 export class ConstraintsPageController extends QuestionPageController {
 
   /**
@@ -185,22 +204,34 @@ export class ConstraintsPageController extends QuestionPageController {
       });
     }
 
+    const cacheService = getCacheService(request);
+
     // Genuinely no constraints intersect the site — divert to the dedicated page.
+    // Clear any constraint-branch answers left over from a previous boundary so
+    // they don't linger once the user is in the no-constraints branch.
     if (!groups.length) {
+      if (cacheService) {
+        await cacheService.setState(
+          request,
+          omit(context.state, CONSTRAINT_BRANCH_KEYS)
+        );
+      }
       return h.redirect(NO_CONSTRAINTS_PATH);
     }
 
+    // Keep answers for constraints the new boundary still intersects; drop the
+    // rest (constraints that no longer apply after a boundary edit).
     const mitigation = pruneMitigation(
       context.state?.constraintMitigation ?? {},
       groups
     );
 
     // Persist grouped constraints (for the question/mitigation pages + map) and
-    // the pruned answers.
-    const cacheService = getCacheService(request);
+    // the pruned answers. Also drop any no-constraints-branch answers left over
+    // from a previous boundary now that we're in the constraints branch.
     if (cacheService) {
       await cacheService.setState(request, {
-        ...context.state,
+        ...omit(context.state, NO_CONSTRAINTS_BRANCH_KEYS),
         constraintsFound: groups,
         constraintMitigation: mitigation,
       });
@@ -243,6 +274,13 @@ export class ConstraintsPageController extends QuestionPageController {
         return this.renderList(request, context, h);
       }
       if (!groups.length) {
+        const cacheService = getCacheService(request);
+        if (cacheService) {
+          await cacheService.setState(
+            request,
+            omit(context.state, CONSTRAINT_BRANCH_KEYS)
+          );
+        }
         return h.redirect(NO_CONSTRAINTS_PATH);
       }
 
