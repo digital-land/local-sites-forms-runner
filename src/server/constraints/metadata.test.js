@@ -1,0 +1,69 @@
+import {
+  getConstraintMeta,
+  getDatasetSlugs
+} from '~/src/server/constraints/metadata.js'
+
+describe('getConstraintMeta', () => {
+  test('returns the metadata entry for a known slug', () => {
+    const meta = getConstraintMeta('special-area-of-conservation')
+    expect(meta.titleSingular).toBe(
+      'A special area of conservation constraint may apply to your site'
+    )
+    expect(meta.valueField).toBe('name')
+  })
+
+  test('resolves level-specific titles for a composite flood-risk-zone slug', () => {
+    const meta = getConstraintMeta('flood-risk-zone:3b')
+    expect(meta.titleSingular).toBe(
+      'A Flood Zone 3b constraint may apply to your site'
+    )
+    expect(meta.titlePlural).toBe(
+      'Flood Zone 3b constraints may apply to your site'
+    )
+    expect(meta.detailTitleSingular).toBe(
+      'How will you mitigate the Flood Zone 3b constraint?'
+    )
+    expect(meta.detailTitlePlural).toBe(
+      'How will you mitigate the Flood Zone 3b constraints?'
+    )
+    // Inherited from the base entry.
+    expect(meta.nameLabel).toBe('Reference')
+    expect(meta.valueField).toBe('reference')
+  })
+
+  test('falls back to the base entry when the composite level is unknown', () => {
+    const meta = getConstraintMeta('flood-risk-zone:99')
+    expect(meta.titleSingular).toBe(
+      'A flood risk zone constraint may apply to your site'
+    )
+  })
+
+  test('humanises slugs with no metadata entry', () => {
+    const meta = getConstraintMeta('some-unknown-thing')
+    expect(meta.titleSingular).toBe(
+      'A some unknown thing constraint may apply to your site'
+    )
+    expect(meta.valueField).toBe('name')
+  })
+})
+
+describe('getDatasetSlugs', () => {
+  const slugs = getDatasetSlugs()
+
+  test('excludes the removed datasets', () => {
+    for (const removed of [
+      'public-safety-zone-around-airport',
+      'coastal-change-management-area',
+      'wildlife',
+      'mineral-safeguarding-area',
+      'locally-listed-building'
+    ]) {
+      expect(slugs).not.toContain(removed)
+    }
+  })
+
+  test('contains only base slugs (no composite keys)', () => {
+    expect(slugs).toContain('flood-risk-zone')
+    expect(slugs.every((slug) => !slug.includes(':'))).toBe(true)
+  })
+})

@@ -50,32 +50,35 @@ export function makeAgent(server) {
 }
 
 export const crumbOf = (body) =>
-  (String(body).match(/name="crumb"\s+value="([^"]+)"/) || [])[1]
+  (String(body).match(/name="crumb"\s+value="([^"]+)"/) ?? [])[1]
 
 export const titleOf = (body) =>
-  (String(body).match(/<h1[^>]*>([^<]+)<\/h1>/) || [])[1]?.trim()
+  (String(body).match(/<h1[^>]*>([^<]+)<\/h1>/) ?? [])[1]?.trim()
 
 export const backLinkOf = (body) =>
-  (String(body).match(/class="govuk-back-link"\s+href="([^"]+)"/) ||
-    String(body).match(/href="([^"]+)"\s+class="govuk-back-link"/) ||
+  (String(body).match(/class="govuk-back-link"\s+href="([^"]+)"/) ??
+    String(body).match(/href="([^"]+)"\s+class="govuk-back-link"/) ??
     [])[1]
 
 /** GET a page then POST it with its crumb + fields. */
 export async function submit(agent, path, fields) {
   const page = await agent.get(`${BASE}${path}`)
-  return agent.post(`${BASE}${path}`, { crumb: crumbOf(page.payload), ...fields })
+  return agent.post(`${BASE}${path}`, {
+    crumb: crumbOf(page.payload),
+    ...fields
+  })
 }
 
 /** Answer contact / on-behalf / connection, leaving the agent at the choice page. */
 export async function walkToChoice(agent) {
   await agent.get(BASE)
   await submit(agent, '/your-contact-details', {
-    DxfjAF: 'Mr',
-    DxfjAG: 'John',
-    DxfjAA: 'Doe',
-    DxeaAA: 'Acme',
-    DxfaAI: '01234567890',
-    DxfjAH: 'john@example.com'
+    title: 'Mr',
+    firstName: 'John',
+    lastName: 'Doe',
+    organisation: 'Acme',
+    phoneNumber: '01234567890',
+    emailAddress: 'john@example.com'
   })
   await submit(agent, '/on-behalf-of-someone-else', {
     behalfOfSomeoneElse: 'false'
@@ -89,4 +92,73 @@ export async function walkToFindAnAddress(agent) {
   await submit(agent, '/how-do-you-want-to-select-your-site-boundary', {
     boundarySelect: 'Find an address'
   })
+}
+
+/**
+ * A minimal valid GeospatialField (DzYjCS) value: a single closed Polygon. Pass a
+ * different set of coordinates (see `boundaryAt`) to simulate redrawing the site.
+ */
+export const SITE_BOUNDARY = [
+  {
+    id: 'site-1',
+    type: 'Feature',
+    properties: {
+      description: 'Site',
+      coordinateGridReference: 'TQ 00000 00000',
+      centroidGridReference: 'TQ 00000 00000'
+    },
+    geometry: {
+      type: 'Polygon',
+      coordinates: [
+        [
+          [-0.1, 51.5],
+          [-0.1, 51.6],
+          [-0.2, 51.6],
+          [-0.2, 51.5],
+          [-0.1, 51.5]
+        ]
+      ]
+    }
+  }
+]
+
+/** A distinct boundary (shifted by `d` degrees) — use it to redraw the site. */
+export function boundaryAt(d) {
+  return [
+    {
+      ...SITE_BOUNDARY[0],
+      id: `site-${d}`,
+      geometry: {
+        type: 'Polygon',
+        coordinates: [
+          [
+            [-0.1 + d, 51.5 + d],
+            [-0.1 + d, 51.6 + d],
+            [-0.2 + d, 51.6 + d],
+            [-0.2 + d, 51.5 + d],
+            [-0.1 + d, 51.5 + d]
+          ]
+        ]
+      }
+    }
+  ]
+}
+
+/** POST a drawn boundary to /find-the-new-site (redraw or first draw). */
+export function drawBoundary(agent, features) {
+  return submit(agent, '/find-the-new-site', {
+    DzYjCS: JSON.stringify(features)
+  })
+}
+
+/**
+ * Walk to the constraints list: choice → "Draw on a map" → draw a boundary,
+ * leaving the agent on /which-constraints-apply.
+ */
+export async function walkToConstraints(agent, features = SITE_BOUNDARY) {
+  await walkToChoice(agent)
+  await submit(agent, '/how-do-you-want-to-select-your-site-boundary', {
+    boundarySelect: 'Draw on a map'
+  })
+  return drawBoundary(agent, features)
 }
