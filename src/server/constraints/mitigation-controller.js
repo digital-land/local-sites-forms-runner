@@ -5,7 +5,6 @@ import { getConstraintMeta } from '~/src/server/constraints/metadata.js'
 const VIEW = 'constraints/mitigation'
 const LIST_PATH = '/call-for-sites/which-constraints-apply'
 const QUESTION_PATH = '/call-for-sites/constraint-question'
-const SAVE_AND_EXIT = 'save-and-exit'
 const MAX_LENGTH = 750
 
 /**
@@ -34,8 +33,7 @@ export class ConstraintMitigationController extends QuestionPageController {
       backLink: {
         text: 'Back',
         href: `${QUESTION_PATH}?type=${encodeURIComponent(slug)}`
-      },
-      saveAndExit: SAVE_AND_EXIT
+      }
     }
   }
 
@@ -56,23 +54,6 @@ export class ConstraintMitigationController extends QuestionPageController {
 
   makePostRouteHandler() {
     return async (request, context, h) => {
-      if (request.payload?.action === SAVE_AND_EXIT) {
-        // Persist whatever was typed before leaving, so progress isn't lost.
-        const { slug } = this.getGroup(request, context)
-        const detail = (request.payload?.detail ?? '').trim()
-        if (slug && detail) {
-          const existing = context.state?.constraintMitigation ?? {}
-          await this.setState(request, {
-            ...context.state,
-            constraintMitigation: {
-              ...existing,
-              [slug]: { mitigate: 'yes', detail }
-            }
-          })
-        }
-        return this.handleSaveAndExit(request, context, h)
-      }
-
       const { slug, group } = this.getGroup(request, context)
       if (!group) {
         return h.redirect(LIST_PATH)
