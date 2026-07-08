@@ -63,3 +63,20 @@ export function getConstraintMeta(slug) {
 export function getDatasetSlugs() {
   return Object.keys(constraints)
 }
+
+/**
+ * Whether `slug` names a known constraint dataset (accepting composite
+ * `base:level` slugs, e.g. 'flood-risk-zone:3b'). Used to validate the `type`
+ * query param before it is echoed back into a redirect URL — guards against an
+ * open-redirect / tainted-parameter finding even though the value is already
+ * gated by the constraints found for the site.
+ * @param {string} slug
+ */
+export function isKnownConstraintSlug(slug) {
+  if (typeof slug !== 'string' || !slug) {
+    return false
+  }
+  const sep = slug.indexOf(':')
+  const base = sep === -1 ? slug : slug.slice(0, sep)
+  return Object.prototype.hasOwnProperty.call(constraints, base)
+}

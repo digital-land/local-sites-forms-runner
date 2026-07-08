@@ -1,6 +1,9 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
-import { getConstraintMeta } from '~/src/server/constraints/metadata.js'
+import {
+  getConstraintMeta,
+  isKnownConstraintSlug
+} from '~/src/server/constraints/metadata.js'
 
 const VIEW = 'constraints/question'
 const LIST_PATH = '/call-for-sites/which-constraints-apply'
@@ -92,6 +95,11 @@ export class ConstraintQuestionController extends QuestionPageController {
       })
 
       if (mitigate === 'no') {
+        return h.redirect(LIST_PATH)
+      }
+      // Only ever redirect to the mitigation page for a known constraint slug —
+      // the `type` param must not be able to steer the redirect elsewhere.
+      if (!isKnownConstraintSlug(slug)) {
         return h.redirect(LIST_PATH)
       }
       return h.redirect(`${MITIGATION_PATH}?type=${encodeURIComponent(slug)}`)
