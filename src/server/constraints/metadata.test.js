@@ -1,6 +1,7 @@
 import {
   getConstraintMeta,
-  getDatasetSlugs
+  getDatasetSlugs,
+  isKnownConstraintSlug
 } from '~/src/server/constraints/metadata.js'
 
 describe('getConstraintMeta', () => {
@@ -65,5 +66,19 @@ describe('getDatasetSlugs', () => {
   test('contains only base slugs (no composite keys)', () => {
     expect(slugs).toContain('flood-risk-zone')
     expect(slugs.every((slug) => !slug.includes(':'))).toBe(true)
+  })
+})
+
+describe('isKnownConstraintSlug', () => {
+  test('accepts a known base slug and a composite level slug', () => {
+    expect(isKnownConstraintSlug('green-belt')).toBe(true)
+    expect(isKnownConstraintSlug('flood-risk-zone:3b')).toBe(true)
+  })
+
+  test('rejects unknown, removed, empty, and non-string values', () => {
+    expect(isKnownConstraintSlug('wildlife')).toBe(false)
+    expect(isKnownConstraintSlug('https://evil.example')).toBe(false)
+    expect(isKnownConstraintSlug('')).toBe(false)
+    expect(isKnownConstraintSlug(undefined)).toBe(false)
   })
 })
