@@ -8,7 +8,7 @@ import { getDatasetSlugs } from "~/src/server/constraints/metadata.js";
 const EMPTY_FEATURE_COLLECTION = { type: "FeatureCollection", features: [] };
 
 const NO_CONSTRAINTS_PATH = "/call-for-sites/no-constraints";
-const NEXT_PATH = "/call-for-sites/what-is-site-currently-used-for";
+const NEXT_PATH = "/call-for-sites/aware-of-any-other-constraints";
 const SAVE_AND_EXIT = "save-and-exit";
 
 /**
@@ -211,10 +211,11 @@ export class ConstraintsPageController extends QuestionPageController {
     // they don't linger once the user is in the no-constraints branch.
     if (!groups.length) {
       if (cacheService) {
-        await cacheService.setState(
-          request,
-          omit(context.state, CONSTRAINT_BRANCH_KEYS)
-        );
+        await cacheService.setState(request, {
+          ...omit(context.state, CONSTRAINT_BRANCH_KEYS),
+          // Steers the relevance walk to the no-constraints branch.
+          constraintsPresent: false,
+        });
       }
       return h.redirect(NO_CONSTRAINTS_PATH);
     }
@@ -234,6 +235,8 @@ export class ConstraintsPageController extends QuestionPageController {
         ...omit(context.state, NO_CONSTRAINTS_BRANCH_KEYS),
         constraintsFound: groups,
         constraintMitigation: mitigation,
+        // Steers the relevance walk to the aware-of-any-other-constraints branch.
+        constraintsPresent: true,
       });
     }
 
@@ -276,10 +279,10 @@ export class ConstraintsPageController extends QuestionPageController {
       if (!groups.length) {
         const cacheService = getCacheService(request);
         if (cacheService) {
-          await cacheService.setState(
-            request,
-            omit(context.state, CONSTRAINT_BRANCH_KEYS)
-          );
+          await cacheService.setState(request, {
+            ...omit(context.state, CONSTRAINT_BRANCH_KEYS),
+            constraintsPresent: false,
+          });
         }
         return h.redirect(NO_CONSTRAINTS_PATH);
       }

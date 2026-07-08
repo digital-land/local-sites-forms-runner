@@ -21,6 +21,7 @@ import { ConstraintsPageController } from '~/src/server/constraints/controller.t
 import { ConstraintQuestionController } from '~/src/server/constraints/question-controller.js'
 import { ConstraintMitigationController } from '~/src/server/constraints/mitigation-controller.js'
 import { NoConstraintsController } from '~/src/server/no-constraints/controller.js'
+import { AwareOfOtherConstraintsController } from '~/src/server/aware-of-any-other-constraints/controller.js'
 import { ExplainConstraintsController } from '~/src/server/explain-constraints/controller.js'
 import { AddressLookupController } from '~/src/server/address-lookup/controller.js'
 import { BoundarySelectController } from '~/src/server/boundary-select/controller.js'
@@ -87,6 +88,7 @@ export async function createServer() {
         ConstraintQuestionController,
         ConstraintMitigationController,
         NoConstraintsController,
+        AwareOfOtherConstraintsController,
         ExplainConstraintsController,
         AddressLookupController,
         BoundarySelectController,
@@ -127,7 +129,7 @@ export async function createServer() {
           request.payload &&
           typeof request.payload === 'object'
         ) {
-          const { value } = page.collection.validate(request.payload) 
+          const { value } = page.collection.validate(request.payload)
           const update = page.collection.getStateFromValidForm(value)
           state = { ...context.state, ...update }
 
