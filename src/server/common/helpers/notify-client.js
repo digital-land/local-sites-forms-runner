@@ -1,9 +1,7 @@
-import { createRequire } from 'node:module'
+import { NotifyClient } from 'notifications-node-client'
+
 import { config } from '~/src/config/config.js'
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
-
-const require = createRequire(import.meta.url)
-const { NotifyClient } = require('notifications-node-client')
 
 const logger = createLogger()
 

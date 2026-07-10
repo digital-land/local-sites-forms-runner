@@ -33,7 +33,8 @@ export default {
       '@defra/forms-engine-plugin',
       '@defra/forms-model',
       'nanoid',
-      'slug'
+      'slug',
+      'uuid'
     ].join('|')}/)`
   ]
 }

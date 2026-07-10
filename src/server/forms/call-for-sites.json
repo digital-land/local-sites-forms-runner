@@ -337,13 +337,59 @@
           "options": {},
           "schema": {},
           "id": "5315fd9b-1eb9-4add-8ae2-737f8e761364"
+        },
+        {
+          "type": "YesNoField",
+          "name": "constraintsPresent",
+          "title": "Constraints present (set by the controller, not shown)",
+          "hint": "",
+          "options": {
+            "required": false
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761999"
         }
       ],
       "id": "a4e63a1f-f107-4bb0-8bb1-a64331822422"
     },
     {
+      "path": "/constraint-question",
+      "title": "Constraint",
+      "controller": "ConstraintQuestionController",
+      "components": [
+        {
+          "type": "Html",
+          "name": "constraintQuestionInfo",
+          "title": "More information",
+          "content": "",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4add-8ae2-737f8e761365"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331822423"
+    },
+    {
+      "path": "/constraint-mitigation",
+      "title": "Mitigate constraint",
+      "controller": "ConstraintMitigationController",
+      "components": [
+        {
+          "type": "Html",
+          "name": "constraintMitigationInfo",
+          "title": "More information",
+          "content": "",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4add-8ae2-737f8e761366"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331822424"
+    },
+    {
       "path": "/no-constraints",
       "title": "Our records show there are no constraints on your site",
+      "controller": "NoConstraintsController",
       "components": [
         {
           "type": "YesNoField",
@@ -356,22 +402,15 @@
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313"
-        },
-        {
-          "type": "HiddenField",
-          "name": "fieldName",
-          "title": "hidden field",
-          "hint": "",
-          "options": {
-            "required": false
-          }
         }
       ],
-      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821422"
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821422",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf933"
     },
     {
       "path": "/aware-of-any-other-constraints",
       "title": "",
+      "controller": "AwareOfOtherConstraintsController",
       "components": [
         {
           "type": "YesNoField",
@@ -386,11 +425,13 @@
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761113"
         }
       ],
-      "id": "a4e63a1f-f107-4bb0-8bb1-a63331821422"
+      "id": "a4e63a1f-f107-4bb0-8bb1-a63331821422",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf922"
     },
     {
       "path": "/explain-constraints",
       "title": "Explain what these constraints are and how you plan to deal with them",
+      "controller": "ExplainConstraintsController",
       "components": [
         {
           "type": "MultilineTextField",
@@ -406,46 +447,7 @@
         }
       ],
       "id": "a4e63a1f-f106-4bb0-8bb1-a64331821422",
-      "condition": "6696addd-8827-4a71-9241-69679c7bf111"
-    },
-    {
-      "path": "/site-inside-conservation-area",
-      "title": "",
-      "components": [
-        {
-          "type": "RadiosField",
-          "name": "isSiteInsideConservationArea",
-          "title": "Can you explain how you will deal with this site being inside a conservation area?",
-          "hint": "",
-          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
-          "options": {
-            "required": true
-          },
-          "schema": {},
-          "id": "5315fd9b-1eb9-4cdd-8ae2-731f8a761313"
-        }
-      ],
-      "id": "a4e63a1f-f106-4bb0-8bb1-a54331821322"
-    },
-    {
-      "path": "/explain-site-inside-conservation-area",
-      "title": "",
-      "components": [
-        {
-          "type": "MultilineTextField",
-          "name": "explainSiteInsideConservationArea",
-          "title": "Can you explain how you will deal with this site being inside a conservation area?",
-          "hint": "",
-          "options": {
-            "required": true,
-            "maxWords": 750
-          },
-          "schema": {},
-          "id": "5315fd9b-1eb9-4cdd-8ae2-731f8e762313"
-        }
-      ],
-      "id": "a4e63a1f-f106-4bb0-8bb1-a64391821422",
-      "condition": "6696abdd-8827-4a71-9241-69679c7bf111"
+      "condition": "6696addd-8827-4a71-9241-69679c7bf911"
     },
     {
       "path": "/what-is-site-currently-used-for",
@@ -464,8 +466,7 @@
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e771313"
         }
       ],
-      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821322",
-      "condition": "6696addd-8827-4a71-9241-69679c7bf333"
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821322"
     },
     {
       "path": "/existing-uses-of-site-with-lease",
@@ -1125,6 +1126,53 @@
     {
       "items": [
         {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318226f1",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761313",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318226f2",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761113",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        }
+      ],
+      "coordinator": "or",
+      "displayName": "User declared constraints (either branch)",
+      "id": "6696addd-8827-4a71-9241-69679c7bf911"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318226f3",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761999",
+          "operator": "is",
+          "value": true,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "Constraints were found on the site",
+      "id": "6696addd-8827-4a71-9241-69679c7bf922"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318226f4",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e761999",
+          "operator": "is",
+          "value": false,
+          "type": "BooleanValue"
+        }
+      ],
+      "displayName": "No constraints were found on the site",
+      "id": "6696addd-8827-4a71-9241-69679c7bf933"
+    },
+    {
+      "items": [
+        {
           "id": "a4e63a6f-f107-4bb0-8bb1-a643318226ef",
           "componentId": "5315fd9b-1eb1-4cad-4ae2-747f4a761313",
           "operator": "contains",
@@ -1210,19 +1258,6 @@
       ],
       "displayName": "Yes, the site has been marketed",
       "id": "6696addd-8827-4a71-9241-69699c7bf113"
-    },
-    {
-      "items": [
-        {
-          "id": "a4e63a6f-f107-2bb0-8bb1-a723318229ef",
-          "componentId": "5315fd9b-1eb9-4cdd-8ae2-731f8a761313",
-          "operator": "is",
-          "value": "Yes",
-          "type": "StringValue"
-        }
-      ],
-      "displayName": "Yes, site is inside a conservation area",
-      "id": "6696abdd-8827-4a71-9241-69679c7bf111"
     }
   ],
   "schema": 2

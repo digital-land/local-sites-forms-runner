@@ -361,6 +361,14 @@ export const config = convict({
       env: 'DEV_AUTH_PASSWORD',
       sensitive: true
     }
+  },
+  planningData: {
+    entityUrl: {
+      doc: 'planning.data.gov.uk entity endpoint (GeoJSON) used to look up site constraints',
+      format: String,
+      default: 'https://www.planning.data.gov.uk/entity.geojson',
+      env: 'PLANNING_DATA_ENTITY_URL'
+    }
   }
 })
 

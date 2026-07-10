@@ -65,6 +65,9 @@ function formatAddress(dpa) {
   const lines = [addressLine1, addressLine2, town]
   const formatted = `${lines.filter((i) => !!i).join(', ')}, ${postcode}`
 
+  const easting = Number(dpa.X_COORDINATE)
+  const northing = Number(dpa.Y_COORDINATE)
+
   return {
     uprn: dpa.UPRN,
     address: dpa.ADDRESS,
@@ -73,7 +76,9 @@ function formatAddress(dpa) {
     town,
     county: '',
     postcode,
-    formatted
+    formatted,
+    easting: Number.isFinite(easting) ? easting : undefined,
+    northing: Number.isFinite(northing) ? northing : undefined
   }
 }
 
@@ -150,6 +155,8 @@ export async function search(postcodeQuery, buildingNameQuery, apiKey) {
  * @property {string} county
  * @property {string} postcode
  * @property {string} formatted
+ * @property {number} [easting]
+ * @property {number} [northing]
  */
 
 /**
@@ -164,4 +171,6 @@ export async function search(postcodeQuery, buildingNameQuery, apiKey) {
  * @property {string} [DEPENDENT_LOCALITY]
  * @property {string} [POST_TOWN]
  * @property {string} [POSTCODE]
+ * @property {number|string} [X_COORDINATE]
+ * @property {number|string} [Y_COORDINATE]
  */
