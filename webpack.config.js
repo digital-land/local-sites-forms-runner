@@ -33,6 +33,9 @@ export default {
     },
     maps: {
       import: ['./javascripts/maps.js']
+    },
+    constraints: {
+      import: ['./javascripts/constraints-map.js']
     }
   },
   experiments: {

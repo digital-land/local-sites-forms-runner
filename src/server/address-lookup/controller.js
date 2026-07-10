@@ -3,6 +3,7 @@ import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/i
 import { config } from '~/src/config/config.js'
 import {
   search,
+  searchByPostcode,
   searchByUPRN
 } from '~/src/server/common/services/ordnance-survey-service.js'
 
@@ -247,8 +248,22 @@ export class AddressLookupController extends QuestionPageController {
       )
     }
 
+    // Manual addresses carry no coordinate, so best-effort geocode the typed
+    // postcode to centre the map on /find-the-new-site. Never blocks the flow.
+    let coords = {}
+    try {
+      const apiKey = config.get('ordnanceSurveyApiKey')
+      const [match] = await searchByPostcode(values.postcode, apiKey)
+      if (match?.easting && match?.northing) {
+        coords = { easting: match.easting, northing: match.northing }
+      }
+    } catch (err) {
+      request.logger.warn(err, 'Failed to geocode manual address postcode')
+    }
+
     await this.writeAddress(request, context, {
       ...values,
+      ...coords,
       uprn: '',
       formatted: ''
     })
@@ -266,7 +281,10 @@ export class AddressLookupController extends QuestionPageController {
       [`${COMPONENT}__town`]: address.town ?? '',
       [`${COMPONENT}__county`]: address.county ?? '',
       [`${COMPONENT}__postcode`]: address.postcode ?? '',
-      [`${COMPONENT}__uprn`]: address.uprn ?? ''
+      [`${COMPONENT}__uprn`]: address.uprn ?? '',
+      // Used by /find-the-new-site to centre the map on the chosen address.
+      [`${COMPONENT}__easting`]: address.easting ?? '',
+      [`${COMPONENT}__northing`]: address.northing ?? ''
     })
   }
 }
