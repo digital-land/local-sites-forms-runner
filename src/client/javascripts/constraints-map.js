@@ -132,8 +132,19 @@ function init() {
   const { map } = formsMap.createMap('constraints-map', initConfig, MAP_CONFIG)
 
   map.on(formsMap.EVENTS.mapReady, ({ map: ml }) => {
-    addGeoJsonLayers(ml, 'site', site, '#1d70b8', 'rgba(29,112,184,0.10)')
-    addGeoJsonLayers(ml, 'constraints', constraints, '#d4351c', 'rgba(212,53,28,0.15)')
+    const draw = () => {
+      addGeoJsonLayers(ml, 'site', site, '#1d70b8', 'rgba(29,112,184,0.10)')
+      addGeoJsonLayers(ml, 'constraints', constraints, '#d4351c', 'rgba(212,53,28,0.15)')
+    }
+
+    // MAP_READY fires before the MapLibre style finishes loading, and adding
+    // sources/layers before then is a no-op that throws. `style.load` fires on
+    // the initial load and again on every basemap switch (which wipes all
+    // sources/layers), so re-draw each time; the getSource guard prevents dupes.
+    ml.on('style.load', draw)
+    if (ml.isStyleLoaded()) {
+      draw()
+    }
   })
 }
 
