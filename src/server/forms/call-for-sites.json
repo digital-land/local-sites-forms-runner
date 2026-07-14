@@ -469,6 +469,28 @@
       "id": "a4e63a1f-f107-4bb0-8bb1-a64331821322"
     },
     {
+      "path": "/provide-usage-description",
+      "title": "Provide usage description",
+      "components": [
+        {
+          "type": "MultilineTextField",
+          "name": "provideUsageDescription",
+          "title": "Provide usage description",
+          "hint": "",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Enter the site usage description"
+          },
+          "schema": {
+            "max": 750
+          },
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e771413"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-a64331821323",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf200"
+    },
+    {
       "path": "/existing-uses-of-site-with-lease",
       "title": "Are there existing uses on this site with a lease?",
       "components": [
@@ -1258,6 +1280,22 @@
       ],
       "displayName": "Yes, the site has been marketed",
       "id": "6696addd-8827-4a71-9241-69699c7bf113"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318227ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e771313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011b0",
+            "itemId": "8794d07a-8c5b-422d-8fc1-770b8b175267"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "displayName": "Other use selected",
+      "id": "6696addd-8827-4a71-9241-69679c7bf200"
     }
   ],
   "schema": 2
