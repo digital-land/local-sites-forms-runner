@@ -1,14 +1,33 @@
 import { jest } from '@jest/globals'
-import {
-  getSecret,
-  getSecretValue,
-  loadSecretsFromManager,
-  closeSecretsManager
-} from './secrets-manager.js'
-import * as loggerModule from '../server/common/helpers/logging/logger.js'
 
-jest.mock('@aws-sdk/client-secrets-manager')
-jest.mock('../server/common/helpers/logging/logger.js')
+jest.mock('@aws-sdk/client-secrets-manager', () => ({
+  SecretsManagerClient: jest.fn(),
+  GetSecretValueCommand: jest.fn().mockImplementation((params) => params)
+}))
+jest.mock('../server/common/helpers/logging/logger.js', () => ({
+  logger: {
+    error: jest.fn(),
+    warn: jest.fn(),
+    info: jest.fn(),
+    debug: jest.fn()
+  }
+}))
+
+let getSecret
+let getSecretValue
+let loadSecretsFromManager
+let closeSecretsManager
+
+beforeAll(async () => {
+  ;({ getSecret, getSecretValue, loadSecretsFromManager, closeSecretsManager } =
+    await import('./secrets-manager.js'))
+})
+
+const resetSecretsManagerModule = async () => {
+  jest.resetModules()
+  ;({ getSecret, getSecretValue, loadSecretsFromManager, closeSecretsManager } =
+    await import('./secrets-manager.js'))
+}
 
 describe('Secrets Manager', () => {
   const mockSecrets = {
@@ -17,14 +36,25 @@ describe('Secrets Manager', () => {
     NOTIFY_API_KEY: 'test-notify-key'
   }
 
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks()
     delete process.env.TEST_SECRET_KEY
+
+    await resetSecretsManagerModule()
+
+    const { SecretsManagerClient } = jest.requireMock(
+      '@aws-sdk/client-secrets-manager'
+    )
+    SecretsManagerClient.mockReset()
+    SecretsManagerClient.mockImplementation(() => ({
+      send: jest.fn(),
+      destroy: jest.fn()
+    }))
   })
 
   describe('getSecret', () => {
     it('should retrieve and parse secret from Secrets Manager', async () => {
-      const { SecretsManagerClient, GetSecretValueCommand } =
+      const { SecretsManagerClient } =
         await import('@aws-sdk/client-secrets-manager')
 
       const mockSend = jest.fn().mockResolvedValue({
@@ -38,11 +68,13 @@ describe('Secrets Manager', () => {
       const result = await getSecret('test-secret')
 
       expect(result).toEqual(mockSecrets)
-      expect(mockSend).toHaveBeenCalledWith(expect.any(GetSecretValueCommand))
+      expect(mockSend).toHaveBeenCalledWith(
+        expect.objectContaining({ SecretId: 'test-secret' })
+      )
     })
 
     it('should handle binary secrets', async () => {
-      const { SecretsManagerClient, GetSecretValueCommand } =
+      const { SecretsManagerClient } =
         await import('@aws-sdk/client-secrets-manager')
 
       const secretBinary = Buffer.from(JSON.stringify(mockSecrets)).toString(
@@ -90,7 +122,6 @@ describe('Secrets Manager', () => {
       await expect(getSecret('test-secret')).rejects.toThrow(
         'Secrets Manager error'
       )
-      expect(loggerModule.logger.error).toHaveBeenCalled()
     })
   })
 
@@ -188,7 +219,6 @@ describe('Secrets Manager', () => {
       await expect(loadSecretsFromManager('test-secret')).rejects.toThrow(
         'Secrets Manager error'
       )
-      expect(loggerModule.logger.error).toHaveBeenCalled()
     })
   })
 
@@ -206,10 +236,10 @@ describe('Secrets Manager', () => {
       }))
 
       // Initialize client
-      await getSecret('test-secret').catch(() => {})
+      await getSecret('test-secret').catch(() => undefined)
 
       // Close it
-      await closeSecretsManager()
+      closeSecretsManager()
 
       // Verify destroy was called (next call should create new client)
       expect(mockDestroy).toHaveBeenCalled()

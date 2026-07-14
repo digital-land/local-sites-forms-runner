@@ -76,7 +76,7 @@ function flatten(obj, prefix = '', res = {}) {
  */
 export const exportPlugin = {
   name: 'export-csv',
-  register: async function (server) {
+  register: function (server) {
     server.route({
       method: 'GET',
       path: '/exports/{id}.csv',
@@ -104,7 +104,8 @@ export const exportPlugin = {
         const csv = rows.join('\n')
 
         const filename = `${id}.csv`
-        return h.response(csv)
+        return h
+          .response(csv)
           .type('text/csv')
           .header('content-disposition', `attachment; filename="${filename}"`)
       }

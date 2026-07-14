@@ -1,11 +1,3 @@
-jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
-  saveUserAnswers: jest.fn()
-}))
-jest.mock('~/src/server/common/services/ordnance-survey-service.js', () => ({
-  search: jest.fn(),
-  searchByUPRN: jest.fn()
-}))
-
 import { createServer } from '~/src/server/index.js'
 import { search } from '~/src/server/common/services/ordnance-survey-service.js'
 import {
@@ -14,6 +6,14 @@ import {
   submit,
   titleOf
 } from '~/src/server/common/test-helpers/cfs-journey.js'
+
+jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
+  saveUserAnswers: jest.fn()
+}))
+jest.mock('~/src/server/common/services/ordnance-survey-service.js', () => ({
+  search: jest.fn(),
+  searchByUPRN: jest.fn()
+}))
 
 const ADDR = {
   uprn: '100',
@@ -25,7 +25,11 @@ const ADDR = {
   postcode: 'SW1A 2AA',
   formatted: '10, Downing Street, London, SW1A 2AA'
 }
-const ADDR2 = { ...ADDR, uprn: '200', formatted: '11, Downing Street, London, SW1A 2AA' }
+const ADDR2 = {
+  ...ADDR,
+  uprn: '200',
+  formatted: '11, Downing Street, London, SW1A 2AA'
+}
 
 describe('#AddressLookupController', () => {
   /** @type {import('@hapi/hapi').Server} */
@@ -59,7 +63,9 @@ describe('#AddressLookupController', () => {
 
       expect(res.headers.location).toContain(`step=${step}`)
 
-      const page = await agent.get(`/call-for-sites/find-an-address?step=${step}`)
+      const page = await agent.get(
+        `/call-for-sites/find-an-address?step=${step}`
+      )
       expect(titleOf(page.payload)).toBe(title)
     }
   )

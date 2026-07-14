@@ -23,15 +23,15 @@ function titleCase(value) {
  */
 function formatAddressLine1(dpa) {
   const parts =
-    dpa.ORGANISATION_NAME ||
-    dpa.SUB_BUILDING_NAME ||
-    dpa.BUILDING_NAME ||
-    dpa.BUILDING_NUMBER
+    (dpa.ORGANISATION_NAME ??
+    dpa.SUB_BUILDING_NAME ??
+    dpa.BUILDING_NAME ??
+    dpa.BUILDING_NUMBER)
       ? [
-          dpa.ORGANISATION_NAME || '',
-          dpa.SUB_BUILDING_NAME || '',
-          dpa.BUILDING_NAME || '',
-          dpa.BUILDING_NUMBER || ''
+          dpa.ORGANISATION_NAME ?? '',
+          dpa.SUB_BUILDING_NAME ?? '',
+          dpa.BUILDING_NAME ?? '',
+          dpa.BUILDING_NUMBER ?? ''
         ]
           .filter((item) => !!item)
           .join(' ')
@@ -44,8 +44,8 @@ function formatAddressLine1(dpa) {
  */
 function formatAddressLine2(dpa) {
   const parts =
-    dpa.THOROUGHFARE_NAME || dpa.DEPENDENT_LOCALITY
-      ? [dpa.THOROUGHFARE_NAME || '', dpa.DEPENDENT_LOCALITY || '']
+    (dpa.THOROUGHFARE_NAME ?? dpa.DEPENDENT_LOCALITY)
+      ? [dpa.THOROUGHFARE_NAME ?? '', dpa.DEPENDENT_LOCALITY ?? '']
           .filter((item) => !!item)
           .join(', ')
       : ''
@@ -60,8 +60,8 @@ function formatAddressLine2(dpa) {
 function formatAddress(dpa) {
   const addressLine1 = formatAddressLine1(dpa)
   const addressLine2 = formatAddressLine2(dpa)
-  const town = titleCase(dpa.POST_TOWN || '')
-  const postcode = dpa.POSTCODE || ''
+  const town = titleCase(dpa.POST_TOWN ?? '')
+  const postcode = dpa.POSTCODE ?? ''
   const lines = [addressLine1, addressLine2, town]
   const formatted = `${lines.filter((i) => !!i).join(', ')}, ${postcode}`
 

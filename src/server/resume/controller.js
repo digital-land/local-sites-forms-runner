@@ -16,10 +16,15 @@ const QUESTION_LABELS = {
   'recommended-album': 'What album or song do you always recommend to others?'
 }
 
-function renderForm(h, { token, question, attempts, values = {}, errors = {}, errorList = [] }) {
+function renderForm(
+  h,
+  { token, question, attempts, values = {}, errors = {}, errorList = [] }
+) {
   const hasError = errorList.length > 0
   return h.view('resume/index', {
-    pageTitle: hasError ? 'Error: Continue with your form' : 'Continue with your form',
+    pageTitle: hasError
+      ? 'Error: Continue with your form'
+      : 'Continue with your form',
     token,
     question,
     attempts,
@@ -35,7 +40,10 @@ function renderForm(h, { token, question, attempts, values = {}, errors = {}, er
  */
 export const resumeController = {
   async handler(request, h) {
-    const token = request.query.token
+    const token =
+      typeof request.query.token === 'string'
+        ? request.query.token
+        : request.query.token?.[0]
 
     if (!token) {
       return h.view('resume/invalid', { pageTitle: 'Link invalid' })
@@ -69,7 +77,9 @@ export const resumeController = {
 
     return renderForm(h, {
       token,
-      question: QUESTION_LABELS[doc.securityQuestion] ?? QUESTION_LABELS['favourite-character'],
+      question:
+        QUESTION_LABELS[doc.securityQuestion] ??
+        QUESTION_LABELS['favourite-character'],
       attempts: attemptsLeft
     })
   }
@@ -81,7 +91,10 @@ export const resumeController = {
  */
 export const resumeSubmitController = {
   async handler(request, h) {
-    const token = request.query.token
+    const token =
+      typeof request.query.token === 'string'
+        ? request.query.token
+        : request.query.token?.[0]
     const payload = request.payload ?? {}
     const answer = (payload.answer ?? '').trim()
 
@@ -112,7 +125,9 @@ export const resumeSubmitController = {
       return h.view('resume/invalid', { pageTitle: 'Link already used' })
     }
 
-    const question = QUESTION_LABELS[doc.securityQuestion] ?? QUESTION_LABELS['favourite-character']
+    const question =
+      QUESTION_LABELS[doc.securityQuestion] ??
+      QUESTION_LABELS['favourite-character']
     const attemptsLeft = MAX_ATTEMPTS - (doc.invalidAttempts ?? 0)
 
     if (!answer) {
@@ -121,8 +136,15 @@ export const resumeSubmitController = {
         question,
         attempts: attemptsLeft,
         values: { answer },
-        errors: { answer: { text: 'Enter your answer to the security question' } },
-        errorList: [{ text: 'Enter your answer to the security question', href: '#answer' }]
+        errors: {
+          answer: { text: 'Enter your answer to the security question' }
+        },
+        errorList: [
+          {
+            text: 'Enter your answer to the security question',
+            href: '#answer'
+          }
+        ]
       })
     }
 
@@ -168,8 +190,7 @@ export const resumeSubmitController = {
  */
 export const welcomeBackController = {
   handler(request, h) {
-    const resumeUrl =
-      request.yar.get('pendingReturnUrl') ?? '/call-for-sites'
+    const resumeUrl = request.yar.get('pendingReturnUrl') ?? '/call-for-sites'
     return h.view('resume/welcome-back', {
       pageTitle: 'Welcome back to your form',
       resumeUrl
