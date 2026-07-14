@@ -510,6 +510,78 @@
       "id": "a4e63a1f-f107-4bb0-8bb1-a54331821322"
     },
     {
+      "path": "/what-could-site-be-used-for",
+      "title": "What could the site be used for?",
+      "components": [
+        {
+          "type": "Html",
+          "name": "planningUseClassesGuidance",
+          "title": "Planning use classes guidance",
+          "content": "<p class=\"govuk-body\">Read the <a class=\"govuk-link\" href=\"__PLANNING_PORTAL_URL__\" target=\"_blank\" rel=\"noreferrer noopener\">Planning Portal (opens in new tab)</a> for a full explanation of the planning use classes.</p>",
+          "options": {},
+          "schema": {},
+          "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e772413"
+        },
+        {
+          "type": "CheckboxesField",
+          "name": "siteCouldBeUsedFor",
+          "title": "What could the site be used for?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-b64331821324"
+    },
+    {
+      "path": "/provide-description-proposed-usage",
+      "title": "Provide a description of the proposed site usage",
+      "components": [
+        {
+          "type": "MultilineTextField",
+          "name": "provideProposedUsageDescription",
+          "title": "Provide a description of the proposed site usage",
+          "hint": "",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Enter the proposed site usage"
+          },
+          "schema": {
+            "max": 750
+          },
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e772513"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-b64331821325",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf201"
+    },
+    {
+      "path": "/how-many-homes-will-this-site-provide",
+      "title": "How many homes will this site provide?",
+      "components": [
+        {
+          "type": "MultilineTextField",
+          "name": "homesProvided",
+          "title": "How many homes will this site provide?",
+          "hint": "",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Enter how many homes will be provided"
+          },
+          "schema": {
+            "max": 750
+          },
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e772613"
+        }
+      ],
+      "id": "a4e63a1f-f107-4bb0-8bb1-b64331821326",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf202"
+    },
+    {
       "path": "/how-many-jobs-will-this-create",
       "title": "How many jobs will this site create?",
       "components": [
@@ -525,7 +597,8 @@
           "id": "5315fd9b-1eb9-4cdd-8ae2-767f8a761313"
         }
       ],
-      "id": "a4e63a1f-f107-4bb0-8bb1-a54331811322"
+      "id": "a4e63a1f-f107-4bb0-8bb1-a54331811322",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf203"
     },
     {
       "path": "/site-used-for-multiple-developments",
@@ -1018,6 +1091,84 @@
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011b0"
     },
     {
+      "title": "List for question siteCouldBeUsedFor",
+      "name": "fCbUsF",
+      "type": "string",
+      "items": [
+        {
+          "id": "c0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Class B2: General industry",
+          "value": "Class B2: General industry"
+        },
+        {
+          "id": "c4193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Class B8: Storage and distribution",
+          "value": "Class B8: Storage and distribution"
+        },
+        {
+          "id": "c1d4a42f-dd9c-4507-b773-ede566448022",
+          "text": "Class C1: Hotels",
+          "value": "Class C1: Hotels"
+        },
+        {
+          "id": "c294d07a-8c5b-422d-8fc1-770b8b175293",
+          "text": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes",
+          "value": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes"
+        },
+        {
+          "id": "c294d07a-8c5b-422d-8fc1-770b8b175297",
+          "text": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres",
+          "value": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres"
+        },
+        {
+          "id": "c394d07a-8c5b-422d-8fc1-770b8b175217",
+          "text": "Class C3: Dwelling-houses",
+          "value": "Class C3: Dwelling-houses"
+        },
+        {
+          "id": "c494d07a-8c5b-422d-8fc1-770b8b175227",
+          "text": "Class C4: Houses in multiple occupation",
+          "value": "Class C4: Houses in multiple occupation"
+        },
+        {
+          "id": "c594d07a-8c5b-422d-8fc1-770b8b175237",
+          "text": "Class E: Commercial, business and service",
+          "value": "Class E: Commercial, business and service"
+        },
+        {
+          "id": "c694d07a-8c5b-422d-8fc1-770b8b175247",
+          "text": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries",
+          "value": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries"
+        },
+        {
+          "id": "c794d07a-8c5b-422d-8fc1-770b8b175257",
+          "text": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation",
+          "value": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation"
+        },
+        {
+          "id": "c894d07a-8c5b-422d-8fc1-770b8b175258",
+          "text": "Same as current use",
+          "value": "Same as current use"
+        },
+        {
+          "id": "c994d07a-8c5b-422d-8fc1-770b8b175259",
+          "text": "Rewilding",
+          "value": "Rewilding"
+        },
+        {
+          "id": "ca94d07a-8c5b-422d-8fc1-770b8b175260",
+          "text": "Green space",
+          "value": "Green space"
+        },
+        {
+          "id": "cb94d07a-8c5b-422d-8fc1-770b8b175267",
+          "text": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list",
+          "value": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list"
+        }
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011d0"
+    },
+    {
       "title": "List for question any of these constraints apply",
       "name": "fHiZqQ",
       "type": "string",
@@ -1296,6 +1447,126 @@
       ],
       "displayName": "Other use selected",
       "id": "6696addd-8827-4a71-9241-69679c7bf200"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318228ef",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "cb94d07a-8c5b-422d-8fc1-770b8b175267"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "displayName": "Proposed use includes Other",
+      "id": "6696addd-8827-4a71-9241-69679c7bf201"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318229ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c394d07a-8c5b-422d-8fc1-770b8b175217"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318230ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c494d07a-8c5b-422d-8fc1-770b8b175227"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "coordinator": "or",
+      "displayName": "Proposed use includes C3 or C4",
+      "id": "6696addd-8827-4a71-9241-69679c7bf202"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318231ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c0579775-d87d-4da5-9e17-3ce001c0e168"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318232ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c4193154-ead8-4be9-aed2-0309ce1a3361"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318233ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c1d4a42f-dd9c-4507-b773-ede566448022"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318234ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c294d07a-8c5b-422d-8fc1-770b8b175293"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318235ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c294d07a-8c5b-422d-8fc1-770b8b175297"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318236ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c594d07a-8c5b-422d-8fc1-770b8b175237"
+          },
+          "type": "ListItemRef"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318237ff",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
+          "operator": "contains",
+          "value": {
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
+            "itemId": "c694d07a-8c5b-422d-8fc1-770b8b175247"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "coordinator": "or",
+      "displayName": "Proposed use includes a jobs-generating class",
+      "id": "6696addd-8827-4a71-9241-69679c7bf203"
     }
   ],
   "schema": 2
