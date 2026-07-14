@@ -711,8 +711,30 @@
       "id": "a4e63a1f-f207-4bb0-8bb1-a23331811322"
     },
     {
+      "path": "/explain-vehicle-access-to-public-highway",
+      "title": "Explain how you will provide vehicle access to and from the public highway",
+      "components": [
+        {
+          "type": "MultilineTextField",
+          "name": "provideVehicleAccessExplanation",
+          "title": "Explain how you will provide vehicle access to and from the public highway",
+          "hint": "",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Enter a supporting statement on how you will provide access to the site"
+          },
+          "schema": {
+            "max": 750
+          },
+          "id": "5315fd9b-1eb9-4cad-8ae2-737f4a761413"
+        }
+      ],
+      "id": "a4e63a1f-f207-4bb0-8bb1-b23331811322",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf210"
+    },
+    {
       "path": "/contamination-or-pollution-constraints",
-      "title": "",
+      "title": "Does the site have any contamination or pollution constraints?",
       "components": [
         {
           "type": "YesNoField",
@@ -1581,6 +1603,27 @@
       "coordinator": "or",
       "displayName": "Proposed use includes a jobs-generating class",
       "id": "6696addd-8827-4a71-9241-69679c7bf203"
+    },
+    {
+      "items": [
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318240ff",
+          "componentId": "5315fd9b-1eb9-4cad-8ae2-737f4a761313",
+          "operator": "is",
+          "value": "No",
+          "type": "StringValue"
+        },
+        {
+          "id": "a4e63a6f-f107-4bb0-8bb1-a643318241ff",
+          "componentId": "5315fd9b-1eb9-4cad-8ae2-737f4a761313",
+          "operator": "is",
+          "value": "New access will be provided",
+          "type": "StringValue"
+        }
+      ],
+      "coordinator": "or",
+      "displayName": "No existing vehicle access or new access to be provided",
+      "id": "6696addd-8827-4a71-9241-69679c7bf210"
     }
   ],
   "schema": 2
