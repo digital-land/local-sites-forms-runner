@@ -4,6 +4,7 @@ import callForSitesDefinition from './forms/call-for-sites.json' with { type: 'j
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
 import { saveUserAnswers } from './common/helpers/mongo-client.js'
+import { buildCsvForReference } from './export/index.js'
 
 const logger = createLogger()
 /**
@@ -83,6 +84,8 @@ const outputService = {
     const { state } = context
     const firstNameComponent = model.componentMap.get('firstName')
     const userFirstNameAnswer = firstNameComponent.getFormValueFromState(state)
+    const lastNameComponent = model.componentMap.get('lastName')
+    const userLastNameAnswer = lastNameComponent.getFormValueFromState(state)
     const emailComponent = model.componentMap.get('emailAddress')
     const emailAddress = emailComponent.getFormValueFromState(state)
     logger.info(`Submitting form data for reference ${context.referenceNumber}`)
@@ -108,6 +111,7 @@ const outputService = {
         {
           reference_number: context.referenceNumber,
           first_name: userFirstNameAnswer,
+          last_name: userLastNameAnswer,
           date_submitted: new Date().toLocaleDateString(),
           lpa_name: config.get('lpa.name'),
           lpa_phone_number: config.get('lpa.phone'),
@@ -127,13 +131,32 @@ const outputService = {
       const baseUrl = `${request.server.info.protocol}://${request.info.host}`
       const csvLink = `${baseUrl}/exports/${context.referenceNumber}.csv`
 
+      let fileSizeLabel = 'N/A'
+      try {
+        const { byteLength } = await buildCsvForReference(
+          context.referenceNumber
+        )
+        // human readable size
+        const units = ['B', 'KB', 'MB', 'GB']
+        let size = byteLength
+        let unit = units.shift()
+        while (size >= 1024 && units.length) {
+          size = size / 1024
+          unit = units.shift()
+        }
+        fileSizeLabel = `${Math.round(size * 10) / 10} ${unit}`
+      } catch (err) {
+        logger.warn('Unable to compute CSV file size', err)
+      }
+
       await sendNotifyEmail(
         emailAddress,
         {
           reference_number: context.referenceNumber,
-          date_submitted: new Date().toLocaleDateString(),
           lpa_name: config.get('lpa.name'),
-          csv_file_link: csvLink
+          download_link: csvLink,
+          file_type: 'CSV',
+          file_size: fileSizeLabel
         },
         config.get('notify.localSites.applicationReceivedLpaTemplateId')
       )
