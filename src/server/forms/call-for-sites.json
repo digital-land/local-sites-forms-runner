@@ -586,14 +586,17 @@
       "title": "How many jobs will this site create?",
       "components": [
         {
-          "type": "TextField",
+          "type": "MultilineTextField",
           "name": "jobsCreated",
           "title": "How many jobs will this site create?",
           "hint": "State how many permanent jobs the site will create when completed.",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter how many jobs will be created"
           },
-          "schema": {},
+          "schema": {
+            "max": 750
+          },
           "id": "5315fd9b-1eb9-4cdd-8ae2-767f8a761313"
         }
       ],
