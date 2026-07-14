@@ -646,15 +646,26 @@
       "title": "Name and address of the site owners",
       "components": [
         {
+          "type": "Html",
+          "name": "landRegistryGuidance",
+          "title": "Land Registry guidance",
+          "content": "<p class=\"govuk-body\"><a class=\"govuk-link\" href=\"https://www.gov.uk/search-property-information-land-registry\" target=\"_blank\" rel=\"noreferrer noopener\">Search for property information from HM Land Registry (opens in new tab)</a></p>",
+          "options": {},
+          "schema": {},
+          "id": "5325fd9b-1eb1-4cdd-8ae2-737f4a761313"
+        },
+        {
           "type": "MultilineTextField",
           "name": "siteMultipleOwnersAddress",
           "title": "Name and address of the site owners",
           "hint": "",
           "options": {
             "required": true,
-            "maxWords": 250
+            "customValidationMessage": "Enter the site owners' contact details"
           },
-          "schema": {},
+          "schema": {
+            "max": 250
+          },
           "id": "5315fd9b-1eb1-4cdd-8ae2-737f4a761313"
         }
       ],
