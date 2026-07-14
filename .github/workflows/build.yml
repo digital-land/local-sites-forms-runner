@@ -1,11 +1,12 @@
 name: Check Pull Request
 
 on:
-  inputs:
-    environment:
-      description: 'Environment'
-      required: true
-      default: 'dev'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment'
+        required: true
+        default: 'dev'
   push:
     branches:
       - main
