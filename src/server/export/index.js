@@ -1,6 +1,52 @@
 import { getUserAnswers } from '~/src/server/common/helpers/mongo-client.js'
 
 /**
+ * Build CSV string and return byte length for a given reference id
+ * @param {string} reference
+ * @returns {Promise<{csv:string,byteLength:number}>}
+ */
+export async function buildCsvForReference(reference) {
+  const doc = await getUserAnswers(reference)
+  if (!doc) {
+    return { csv: '', byteLength: 0 }
+  }
+
+  const data = doc.usersAnswers || doc
+
+  function flatten(obj, prefix = '', res = {}) {
+    if (obj === null || obj === undefined) {
+      res[prefix] = ''
+      return res
+    }
+
+    if (typeof obj !== 'object' || Array.isArray(obj)) {
+      res[prefix] = Array.isArray(obj) ? JSON.stringify(obj) : String(obj)
+      return res
+    }
+
+    for (const [k, v] of Object.entries(obj)) {
+      const key = prefix ? `${prefix}.${k}` : k
+      flatten(v, key, res)
+    }
+
+    return res
+  }
+
+  const flat = flatten(data)
+  const header = ['Heading', 'Value']
+  const rows = [header.join(',')]
+
+  for (const [pathKey, value] of Object.entries(flat)) {
+    const safeValue = String(value).replace(/"/g, '""')
+    rows.push(`"${pathKey}","${safeValue}"`)
+  }
+
+  const csv = rows.join('\n')
+  const byteLength = Buffer.byteLength(csv, 'utf8')
+  return { csv, byteLength }
+}
+
+/**
  * Flatten nested object into path => value map
  * @param {Record<string, any>} obj
  * @param {string} [prefix]
