@@ -1,0 +1,45 @@
+name: Check Pull Request
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+      - ready_for_review
+
+jobs:
+  build:
+    name: Run Pull Request Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code repository
+        uses: actions/checkout@v4
+      - name: Install app dependencies
+        run: npm ci
+      - name: Build application
+        run: npm run build
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.0
+      - name: Run terraform format check
+        id: fmt
+        run: terraform fmt -check -recursive -diff
+        continue-on-error: true
+      - name: Run lint
+        run: npm run lint
+      - name: Run tests
+        run: npm test
+      - name: Test Docker Image Build
+        run: |
+          set +e
+          docker build --no-cache --tag local-sites-forms-runner .
+          exit $?
+
