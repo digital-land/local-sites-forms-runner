@@ -214,11 +214,11 @@ export default {
         },
         {
           from: join(defraFormsPath, '../interactive-map/assets'),
-          to: 'assets/interactive-map/assets'
+          to: 'dxt-assets/interactive-map/assets'
         },
         {
           from: join(defraFormsPath, './.server/client/images/esri-logo.png'),
-          to: 'assets/interactive-map/assets/images'
+          to: 'dxt-assets/interactive-map/assets/images'
         }
       ]
     })
