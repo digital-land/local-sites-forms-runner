@@ -904,16 +904,16 @@
     },
     {
       "path": "/site-development-complete",
-      "title": "",
+      "title": "When do you expect the development to be finished?",
       "components": [
         {
-          "type": "MonthYearField",
+          "type": "DatePartsField",
           "name": "siteDevelopmentComplete",
-          "title": "When do you expect the development to be complete?",
-          "hint": "",
+          "title": "When do you expect the development to be finished?",
+          "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
-            "earliestMonthYear": 2026
+            "maxDaysInPast": 0
           },
           "schema": {},
           "id": "5643fd9b-1eb1-4cad-4ae2-747f4a761313"
