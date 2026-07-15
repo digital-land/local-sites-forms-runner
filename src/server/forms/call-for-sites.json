@@ -803,18 +803,20 @@
     },
     {
       "path": "/provide-details-of-constraints",
-      "title": "",
+      "title": "Provide details of the constraints",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "provideDetailsOfConstraints",
-          "title": "Provide details of the constraints?",
+          "title": "Provide details of the constraints",
           "hint": "",
           "options": {
             "required": true,
-            "maxWords": 250
+            "customValidationMessage": "Enter further detail"
           },
-          "schema": {},
+          "schema": {
+            "max": 250
+          },
           "id": "5675fd9b-1eb1-4cad-4ae2-747f4a761313"
         }
       ],
@@ -823,7 +825,7 @@
     },
     {
       "path": "/has-the-site-been-marketed",
-      "title": "",
+      "title": "Has the site been marketed?",
       "components": [
         {
           "type": "YesNoField",
