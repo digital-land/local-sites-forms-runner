@@ -15,7 +15,7 @@ const manifestPath = path.join(
 let webpackManifest
 
 /**
- * @param {Request | null} request
+ *
  */
 export function context() {
   if (!webpackManifest) {

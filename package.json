@@ -25,7 +25,7 @@
     "lint:types": "tsc --build tsconfig.json",
     "lint:scss": "stylelint \"src/**/*.scss\" --cache --cache-location .cache/stylelint --cache-strategy content --color --ignore-path .gitignore",
     "postversion": "git add package.json package-lock.json && git commit -m $npm_package_version",
-    "test": "jest --coverage --verbose",
+    "test": "jest --coverage --verbose --runInBand --detectOpenHandles --forceExit",
     "test:watch": "jest --watch",
     "server:watch": "tsx watch --env-file=.env --enable-source-maps ./src",
     "server:debug": "tsx watch --env-file=.env --enable-source-maps --inspect ./src",

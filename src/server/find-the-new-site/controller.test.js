@@ -1,7 +1,3 @@
-jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
-  saveUserAnswers: jest.fn()
-}))
-
 import { createServer } from '~/src/server/index.js'
 import {
   makeAgent,
@@ -9,6 +5,10 @@ import {
   submit,
   backLinkOf
 } from '~/src/server/common/test-helpers/cfs-journey.js'
+
+jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
+  saveUserAnswers: jest.fn()
+}))
 
 describe('#FindTheNewSiteController', () => {
   /** @type {import('@hapi/hapi').Server} */
