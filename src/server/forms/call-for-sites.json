@@ -844,18 +844,20 @@
     },
     {
       "path": "/how-has-the-site-been-marketed",
-      "title": "",
+      "title": "Provide details of how the site has been marketed",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "howHasTheSiteBeenMarketed",
-          "title": "Provide details of how the site has been marketed?",
+          "title": "Provide details of how the site has been marketed",
           "hint": "",
           "options": {
             "required": true,
-            "maxWords": 250
+            "customValidationMessage": "Enter further detail"
           },
-          "schema": {},
+          "schema": {
+            "max": 250
+          },
           "id": "5613fd9b-1eb1-4cad-4ae2-747f4a761313"
         }
       ],
@@ -864,22 +866,41 @@
     },
     {
       "path": "/site-ready-for-development",
-      "title": "",
+      "title": "When do you expect the site to be ready for development?",
       "components": [
         {
-          "type": "MonthYearField",
+          "type": "DatePartsField",
           "name": "siteReadyForDevelopment",
           "title": "When do you expect the site to be ready for development?",
-          "hint": "",
+          "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
-            "earliestMonthYear": 2026
+            "maxDaysInPast": 0
           },
           "schema": {},
           "id": "5664fd9b-1eb1-4cad-4ae2-747f4a761313"
         }
       ],
       "id": "a4e10a1f-f207-4bb0-9bb1-a23412811322"
+    },
+    {
+      "path": "/first-units-ready-on-site",
+      "title": "When do you expect the first units to be ready on site?",
+      "components": [
+        {
+          "type": "DatePartsField",
+          "name": "firstUnitsReadyOnSite",
+          "title": "When do you expect the first units to be ready on site?",
+          "hint": "If you do not know the day of completion, enter 01.",
+          "options": {
+            "required": false,
+            "maxDaysInPast": 0
+          },
+          "schema": {},
+          "id": "5664fd9b-1eb1-4cad-4ae2-747f4a761413"
+        }
+      ],
+      "id": "a4e10a1f-f207-4bb0-9bb1-b23412811322"
     },
     {
       "path": "/site-development-complete",
