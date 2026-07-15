@@ -753,18 +753,29 @@
     },
     {
       "path": "/dangerous-substances-on-site",
-      "title": "",
+      "title": "Explain what dangerous substances are present at this site?",
       "components": [
+        {
+          "type": "Html",
+          "name": "comahGuidance",
+          "title": "COMAH guidance",
+          "content": "<p class=\"govuk-body\">Find out if your site is covered by the <a class=\"govuk-link\" href=\"https://www.hse.gov.uk/comah/\" target=\"_blank\" rel=\"noreferrer noopener\">Control of Major Accident Hazards (COMAH) regulations (opens in new tab)</a>.</p>",
+          "options": {},
+          "schema": {},
+          "id": "5325fd9b-1eb1-4cad-4ae2-737f4a761313"
+        },
         {
           "type": "MultilineTextField",
           "name": "dangerousSubstancesOnSite",
           "title": "Explain what dangerous substances are present at this site?",
-          "hint": "Find out if your site is covered by the Control of Major Accident Hazards (COMAH) regulations.",
+          "hint": "",
           "options": {
             "required": true,
-            "maxWords": 750
+            "customValidationMessage": "Enter a supporting statement"
           },
-          "schema": {},
+          "schema": {
+            "max": 750
+          },
           "id": "5315fd9b-1eb1-4cad-4ae2-737f4a761313"
         }
       ],
@@ -773,7 +784,7 @@
     },
     {
       "path": "/any-of-these-constraints-apply",
-      "title": "",
+      "title": "Does the site have any of these constraints?",
       "components": [
         {
           "type": "CheckboxesField",
