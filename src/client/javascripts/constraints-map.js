@@ -134,7 +134,13 @@ function init() {
   map.on(formsMap.EVENTS.mapReady, ({ map: ml }) => {
     const draw = () => {
       addGeoJsonLayers(ml, 'site', site, '#1d70b8', 'rgba(29,112,184,0.10)')
-      addGeoJsonLayers(ml, 'constraints', constraints, '#d4351c', 'rgba(212,53,28,0.15)')
+      addGeoJsonLayers(
+        ml,
+        'constraints',
+        constraints,
+        '#d4351c',
+        'rgba(212,53,28,0.15)'
+      )
     }
 
     // MAP_READY fires before the MapLibre style finishes loading, and adding

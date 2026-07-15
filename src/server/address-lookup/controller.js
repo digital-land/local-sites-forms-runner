@@ -31,7 +31,7 @@ export class AddressLookupController extends QuestionPageController {
   stepHref(step) {
     return `${this.getHref(this.path)}?step=${step}`
   }
-  
+
   viewModel(step, journey, { errors, fieldErrors, payload } = {}) {
     const detailsHref = this.stepHref(STEPS.details)
     const manualHref = this.stepHref(STEPS.manual)
@@ -157,11 +157,15 @@ export class AddressLookupController extends QuestionPageController {
         : 'Enter a valid postcode or enter an address manually'
       return h.view(
         VIEW,
-        this.viewModel(STEPS.details, {}, {
-          errors: [{ text: message, href: '#postcode' }],
-          fieldErrors: { postcode: { text: message } },
-          payload
-        })
+        this.viewModel(
+          STEPS.details,
+          {},
+          {
+            errors: [{ text: message, href: '#postcode' }],
+            fieldErrors: { postcode: { text: message } },
+            payload
+          }
+        )
       )
     }
 
@@ -244,7 +248,11 @@ export class AddressLookupController extends QuestionPageController {
       }))
       return h.view(
         VIEW,
-        this.viewModel(STEPS.manual, {}, { errors, fieldErrors, payload: values })
+        this.viewModel(
+          STEPS.manual,
+          {},
+          { errors, fieldErrors, payload: values }
+        )
       )
     }
 
