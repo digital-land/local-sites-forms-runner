@@ -6,99 +6,24 @@
   },
   "pages": [
     {
-      "path": "/your-contact-details",
-      "title": "Your contact details",
+      "path": "/on-behalf-of-someone-else",
+      "title": "Are you submitting this site on behalf of someone else?",
+      "controller": "OnBehalfOfSomeoneElseController",
       "components": [
         {
           "type": "Html",
-          "name": "moreInfo",
-          "title": "More information",
-          "content": "<div class=\"govuk-hint\">Your contact details will not be shared with anyone else or published. We will use this information as our main contact for this site</div>",
+          "name": "onBehalfSupportingText",
+          "title": "Supporting text",
+          "content": "<p class=\"govuk-hint\">Answer 'No' if you are submitting this site on behalf of your employer.</p>\n<details class=\"govuk-details\" data-module=\"govuk-details\">\n  <summary class=\"govuk-details__summary\">\n    <span class=\"govuk-details__summary-text\">More information</span>\n  </summary>\n  <div class=\"govuk-details__text\">We'll use this information to make sure we ask you for the correct information</div>\n</details>",
           "options": {},
           "schema": {},
-          "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
+          "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711365"
         },
-          {
-            "type": "TextField",
-            "title": "Title",
-            "name": "title",
-            "shortDescription": "Title",
-            "hint": "",
-            "options": {
-              "required": false
-            },
-            "schema": {},
-            "id": "3dd12499-c881-44e4-b211-f7865f5fc69b"
-          },
-          {
-            "type": "TextField",
-            "title": "First name",
-            "name": "firstName",
-            "shortDescription": "First name",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd73499-c881-44e4-b211-f7865f5fc69c"
-          },
-          {
-            "type": "TextField",
-            "title": "Last name",
-            "name": "lastName",
-            "shortDescription": "Last name",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd74499-c881-44e4-b211-f7865f5fc69d"
-          },
-          {
-            "type": "TextField",
-            "title": "Organisation",
-            "name": "organisation",
-            "shortDescription": "Organisation",
-            "options": {
-              "required": false
-            },
-            "schema": {},
-            "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
-          },
-          {
-            "type": "TelephoneNumberField",
-            "name": "phoneNumber",
-            "title": "Phone number",
-            "hint": "",
-            "shortDescription": "Telephone number",
-            "options": {
-               "required": true
-            },
-            "schema": {},
-            "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
-          },
-          {
-            "type": "EmailAddressField",
-            "title": "Email address",
-            "name": "emailAddress",
-            "shortDescription": "Email address",
-            "hint": "",
-            "options": {
-              "required": true
-            },
-            "schema": {},
-            "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
-          }
-      ],
-      "id": "a4e63a6f-f107-4bb0-8bb1-a61331822422"
-    },
-    {
-      "path": "/on-behalf-of-someone-else",
-      "title": "Are you submitting this site on behalf of someone else?",
-      "components": [
         {
           "type": "YesNoField",
           "name": "behalfOfSomeoneElse",
           "title": "Are you submitting this site on behalf of someone else?",
-          "hint": "Answer 'No' if you are submitting this site on behalf of your employer.",
+          "hint": "",
           "options": {
             "required": true,
             "classes": ""
@@ -111,7 +36,7 @@
     },
     {
       "path": "/submitting-yourself",
-      "title": "",
+      "title": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
       "components": [
         {
           "type": "RadiosField",
@@ -129,6 +54,49 @@
       ],
       "condition": "6696addd-8827-4a71-9241-69679c7bf888",
       "id": "a4f63a6f-f107-4bb0-8bb1-a61332822422"
+    },
+    {
+      "path": "/their-main-connection-to-site",
+      "title": "What is their main connection to the site?",
+      "components": [
+        {
+          "type": "RadiosField",
+          "title": "What is their main connection to the site?",
+          "name": "theirConnectionToSite",
+          "shortDescription": "Their connection to site",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a2",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72499-c881-44e4-b212-f7865f5fc69c"
+        }
+      ],
+      "condition": "6696addd-8827-4a71-9241-69679c7bf888",
+      "id": "a4f63a1f-f107-4bb0-8bb1-b61331822422"
+    },
+    {
+      "path": "/explain-their-connection",
+      "title": "Please explain their connection to the site",
+      "components": [
+        {
+          "type": "MultilineTextField",
+          "title": "Please explain their connection to the site",
+          "name": "explainTheirConnection",
+          "hint": "",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Enter a supporting statement"
+          },
+          "schema": {
+            "max": 250
+          },
+          "id": "3dd72499-c881-44e4-b212-f7865f5fc69d"
+        }
+      ],
+      "condition": "a3c62596-b6cd-4773-a791-baff64e248b3",
+      "id": "a4f63a1f-f107-4bb0-8bb1-b61331822423"
     },
     {
       "path": "/their-contact-details",
@@ -217,8 +185,28 @@
       "id": "a4f63a6f-f107-4bb0-8bb1-a61331822422"
     },
     {
+      "path": "/describes-you",
+      "title": "Which of the following best describes you (or your organisation)?",
+      "components": [
+        {
+          "type": "RadiosField",
+          "title": "Which of the following best describes you (or your organisation)?",
+          "name": "describesYou",
+          "shortDescription": "Type of submitter",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd72499-c881-44e4-b212-f7865f5fc69e"
+        }
+      ],
+      "id": "a4f63a1f-f107-4bb0-8bb1-b61331822424"
+    },
+    {
       "path": "/connection-to-site",
-      "title": "",
+      "title": "What is your connection to the site?",
       "components": [
         {
           "type": "RadiosField",
@@ -234,28 +222,114 @@
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
         }
       ],
-      "condition": "6696addd-8827-4a71-9241-69679c7bf188",
       "id": "a4f63a1f-f107-4bb0-8bb1-a61331822422"
     },
     {
       "path": "/other-site-connection",
-      "title": "",
+      "title": "Please explain your connection to the site",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "otherSiteConnection",
-          "title": "Explain what is your connection to the site?",
+          "title": "Please explain your connection to the site",
           "hint": "",
           "options": {
             "required": true,
-            "maxWords": 250
+            "customValidationMessage": "Enter a supporting statement"
           },
-          "schema": {},
+          "schema": {
+            "max": 250
+          },
           "id": "5315fd9b-1eb9-4cdd-8ae2-731f8e711313"
         }
       ],
       "id": "a2e63a1f-f106-4bb0-8bb1-a64331821422",
       "condition": "a3c62596-b6cd-4773-a791-baff64e248b2"
+    },
+    {
+      "path": "/your-contact-details",
+      "title": "Your contact details",
+      "components": [
+        {
+          "type": "Html",
+          "name": "moreInfo",
+          "title": "More information",
+          "content": "<div class=\"govuk-hint\">Your contact details will not be shared with anyone else or published. We will use this information as our main contact for this site</div>",
+          "options": {},
+          "schema": {},
+          "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
+        },
+        {
+          "type": "TextField",
+          "title": "Title",
+          "name": "title",
+          "shortDescription": "Title",
+          "hint": "",
+          "options": {
+            "required": false
+          },
+          "schema": {},
+          "id": "3dd12499-c881-44e4-b211-f7865f5fc69b"
+        },
+        {
+          "type": "TextField",
+          "title": "First name",
+          "name": "firstName",
+          "shortDescription": "First name",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd73499-c881-44e4-b211-f7865f5fc69c"
+        },
+        {
+          "type": "TextField",
+          "title": "Last name",
+          "name": "lastName",
+          "shortDescription": "Last name",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd74499-c881-44e4-b211-f7865f5fc69d"
+        },
+        {
+          "type": "TextField",
+          "title": "Organisation",
+          "name": "organisation",
+          "shortDescription": "Organisation",
+          "options": {
+            "required": false
+          },
+          "schema": {},
+          "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
+        },
+        {
+          "type": "TelephoneNumberField",
+          "name": "phoneNumber",
+          "title": "Phone number",
+          "hint": "",
+          "shortDescription": "Telephone number",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
+        },
+        {
+          "type": "EmailAddressField",
+          "title": "Email address",
+          "name": "emailAddress",
+          "shortDescription": "Email address",
+          "hint": "",
+          "options": {
+            "required": true
+          },
+          "schema": {},
+          "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
+        }
+      ],
+      "id": "a4e63a6f-f107-4bb0-8bb1-a61331822422"
     },
     {
       "path": "/how-do-you-want-to-select-your-site-boundary",
@@ -1019,10 +1093,55 @@
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
           "text": "Other",
-          "value": "Other"
+          "value": "Other",
+          "description": "On the next page you will be given the opportunity to explain your connection"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a1"
+    },
+    {
+      "title": "List for question theirConnectionToSite",
+      "name": "fXiZlT",
+      "type": "string",
+      "items": [
+        {
+          "id": "b794d07a-8c5b-422d-8fc1-770b8b175293",
+          "text": "Commercial or business operator",
+          "value": "Commercial or business operator"
+        },
+        {
+          "id": "b794d07a-8c5b-422d-8fc1-770b8b175217",
+          "text": "Community group",
+          "value": "Community group"
+        },
+        {
+          "id": "b1d4a42f-dd9c-4507-b773-ede566448022",
+          "text": "Developer",
+          "value": "Developer"
+        },
+        {
+          "id": "b0579775-d87d-4da5-9e17-3ce001c0e168",
+          "text": "Land owner",
+          "value": "Land owner"
+        },
+        {
+          "id": "b794d07a-8c5b-422d-8fc1-770b8b175297",
+          "text": "Local resident",
+          "value": "Local resident"
+        },
+        {
+          "id": "b4193154-ead8-4be9-aed2-0309ce1a3361",
+          "text": "Property owner",
+          "value": "Property owner"
+        },
+        {
+          "id": "b794d07a-8c5b-422d-8fc1-770b8b175227",
+          "text": "Other",
+          "value": "Other",
+          "description": "On the next page you will be given the opportunity to explain their connection"
+        }
+      ],
+      "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a2"
     },
     {
       "title": "List for question existingUseOfSiteWithLease",
@@ -1353,6 +1472,22 @@
       ],
       "displayName": "Explain site connection",
       "id": "a3c62596-b6cd-4773-a791-baff64e248b2"
+    },
+    {
+      "items": [
+        {
+          "id": "356b55cc-829f-4c7d-9b35-e080110dbb7b",
+          "componentId": "3dd72499-c881-44e4-b212-f7865f5fc69c",
+          "operator": "is",
+          "value": {
+            "itemId": "b794d07a-8c5b-422d-8fc1-770b8b175227",
+            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011a2"
+          },
+          "type": "ListItemRef"
+        }
+      ],
+      "displayName": "Explain their site connection",
+      "id": "a3c62596-b6cd-4773-a791-baff64e248b3"
     },
     {
       "items": [
