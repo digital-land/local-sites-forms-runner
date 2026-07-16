@@ -923,7 +923,7 @@
     },
     {
       "path": "/additional-comments",
-      "title": "",
+      "title": "Provide any additional comments you want to make about the site",
       "components": [
         {
           "type": "MultilineTextField",
@@ -931,10 +931,11 @@
           "title": "Provide any additional comments you want to make about the site",
           "hint": "Tell us if there's anything else you'd like us to know about this site, and the use or uses you have suggested for it.",
           "options": {
-            "required": false,
-            "maxWords": 750
+            "required": false
           },
-          "schema": {},
+          "schema": {
+            "max": 750
+          },
           "id": "5661fd9b-1eb1-4cad-4ae2-747f4a761313"
         }
       ],
