@@ -70,6 +70,20 @@ module.exports = {
         // https://nodejs.org/api/esm.html#mandatory-file-extensions
         'import/extensions': ['error', 'always', { ignorePackages: true }],
 
+        // Allow devDependencies used by build tooling and tests
+        'n/no-unpublished-import': [
+          'error',
+          {
+            allowModules: [
+              'cheerio',
+              'clean-webpack-plugin',
+              'copy-webpack-plugin',
+              'terser-webpack-plugin',
+              'webpack-assets-manifest'
+            ]
+          }
+        ],
+
         // Skip rules handled by TypeScript compiler
         'import/default': 'off',
         'import/namespace': 'off',
@@ -135,15 +149,7 @@ module.exports = {
       rules: {
         // Allow Jest to assert on mocked unbound methods
         '@typescript-eslint/unbound-method': 'off',
-        'jest/unbound-method': 'error',
-
-        // Allow import devDependencies
-        'n/no-unpublished-import': [
-          'error',
-          {
-            allowModules: []
-          }
-        ]
+        'jest/unbound-method': 'error'
       }
     }
   ],

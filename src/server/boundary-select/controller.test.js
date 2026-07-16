@@ -1,9 +1,12 @@
+import { createServer } from '~/src/server/index.js'
+import {
+  makeAgent,
+  walkToChoice
+} from '~/src/server/common/test-helpers/cfs-journey.js'
+
 jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
   saveUserAnswers: jest.fn()
 }))
-
-import { createServer } from '~/src/server/index.js'
-import { makeAgent, walkToChoice } from '~/src/server/common/test-helpers/cfs-journey.js'
 
 describe('#BoundarySelectController', () => {
   /** @type {import('@hapi/hapi').Server} */

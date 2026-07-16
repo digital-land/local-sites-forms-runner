@@ -73,46 +73,49 @@ function getBounds(collections) {
   ]
 }
 
+/**
+ * Draw a GeoJSON FeatureCollection onto the raw MapLibre instance as a fill +
+ * outline layer pair. Re-runs safely on every MAP_READY (MapLibre wipes
+ * sources/layers on style switch), so it re-adds them for the new style.
+ * @param {any} ml - the underlying MapLibre map instance
+ * @param {string} id
+ * @param {{ features: any[] }} geojson
+ * @param {string} lineColor
+ * @param {string} fillColor
+ */
+function addGeoJsonLayers(ml, id, geojson, lineColor, fillColor) {
+  if (!geojson.features?.length || ml.getSource(id)) {
+    return
+  }
+
+  ml.addSource(id, { type: 'geojson', data: geojson })
+  ml.addLayer({
+    id: `${id}-fill`,
+    type: 'fill',
+    source: id,
+    paint: { 'fill-color': fillColor }
+  })
+  ml.addLayer({
+    id: `${id}-line`,
+    type: 'line',
+    source: id,
+    paint: { 'line-color': lineColor, 'line-width': 2 }
+  })
+}
+
 function init() {
   const container = document.getElementById('constraints-map')
-  const defra = window.defra
 
-  if (!container || !defra) {
+  if (!container) {
     return
   }
 
   const constraints = readGeoJSON('constraints-geojson')
   const site = readGeoJSON('site-geojson')
 
-  const datasetsPlugin = defra.datasetsMaplibrePlugin({
-    datasets: [
-      {
-        id: 'constraints',
-        label: 'Planning constraints',
-        geojson: constraints,
-        style: {
-          stroke: '#d4351c',
-          strokeWidth: 2,
-          fill: 'rgba(212,53,28,0.15)'
-        }
-      },
-      {
-        id: 'site',
-        label: 'Your site',
-        geojson: site,
-        showInMenu: false,
-        style: {
-          stroke: '#1d70b8',
-          strokeWidth: 2,
-          fill: 'rgba(29,112,184,0.10)'
-        }
-      }
-    ]
-  })
-
   // Prefer centring on the chosen address (same point as /find-the-new-site),
   // a touch more zoomed out. Fall back to fitting bounds when no address.
-  const initConfig = { plugins: [datasetsPlugin] }
+  const initConfig = {}
   const center = readCenter()
   if (center) {
     initConfig.center = center
@@ -121,7 +124,33 @@ function init() {
     initConfig.bounds = getBounds([site, constraints])
   }
 
-  formsMap.createMap('constraints-map', initConfig, MAP_CONFIG)
+  // Render the site + constraints as plain MapLibre GeoJSON layers on MAP_READY.
+  // The @defra datasets plugin (beta) bundles an incompatible Preact instance
+  // that crashes the map init (`useRef` on a null hooks dispatcher), so we draw
+  // the layers directly on the underlying MapLibre map instead.
+  const { map } = formsMap.createMap('constraints-map', initConfig, MAP_CONFIG)
+
+  map.on(formsMap.EVENTS.mapReady, ({ map: ml }) => {
+    const draw = () => {
+      addGeoJsonLayers(ml, 'site', site, '#1d70b8', 'rgba(29,112,184,0.10)')
+      addGeoJsonLayers(
+        ml,
+        'constraints',
+        constraints,
+        '#d4351c',
+        'rgba(212,53,28,0.15)'
+      )
+    }
+
+    // MAP_READY fires before the MapLibre style finishes loading, and adding
+    // sources/layers before then is a no-op that throws. `style.load` fires on
+    // the initial load and again on every basemap switch (which wipes all
+    // sources/layers), so re-draw each time; the getSource guard prevents dupes.
+    ml.on('style.load', draw)
+    if (ml.isStyleLoaded()) {
+      draw()
+    }
+  })
 }
 
 /**
