@@ -25,7 +25,7 @@
     "lint:types": "tsc --build tsconfig.json",
     "lint:scss": "stylelint \"src/**/*.scss\" --cache --cache-location .cache/stylelint --cache-strategy content --color --ignore-path .gitignore",
     "postversion": "git add package.json package-lock.json && git commit -m $npm_package_version",
-    "test": "jest --coverage --verbose",
+    "test": "jest --coverage --verbose --runInBand --detectOpenHandles --forceExit",
     "test:watch": "jest --watch",
     "server:watch": "tsx watch --env-file=.env --enable-source-maps ./src",
     "server:debug": "tsx watch --env-file=.env --enable-source-maps --inspect ./src",
@@ -38,7 +38,7 @@
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "^3.1067.0",
     "@babel/runtime": "^7.28.6",
-    "@defra/forms-engine-plugin": "^4.13.0",
+    "@defra/forms-engine-plugin": "^4.15.0",
     "@defra/hapi-tracing": "^1.30.0",
     "@elastic/ecs-pino-format": "^1.5.0",
     "@hapi/boom": "^10.0.1",

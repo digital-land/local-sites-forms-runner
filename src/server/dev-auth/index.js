@@ -2,7 +2,12 @@ import { config } from '~/src/config/config.js'
 import { devAuthGetController, devAuthPostController } from './controller.js'
 
 const BYPASS_PATHS = new Set(['/health', '/dev-auth/login'])
-const BYPASS_PREFIXES = ['/stylesheets/', '/javascripts/', '/assets/', '/public/']
+const BYPASS_PREFIXES = [
+  '/stylesheets/',
+  '/javascripts/',
+  '/assets/',
+  '/public/'
+]
 
 /**
  * @satisfies {ServerRegisterPluginObject<void>}

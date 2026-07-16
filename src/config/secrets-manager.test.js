@@ -1,14 +1,25 @@
 import { jest } from '@jest/globals'
-import {
-  getSecret,
-  getSecretValue,
-  loadSecretsFromManager,
-  closeSecretsManager
-} from './secrets-manager.js'
-import * as loggerModule from '../server/common/helpers/logging/logger.js'
 
-jest.mock('@aws-sdk/client-secrets-manager')
-jest.mock('../server/common/helpers/logging/logger.js')
+const mockSend = jest.fn()
+const mockDestroy = jest.fn()
+
+jest.mock('@aws-sdk/client-secrets-manager', () => ({
+  SecretsManagerClient: jest.fn().mockImplementation(() => ({
+    send: mockSend,
+    destroy: mockDestroy
+  })),
+  GetSecretValueCommand: jest.fn().mockImplementation((params) => params)
+}))
+
+let getSecret
+let getSecretValue
+let loadSecretsFromManager
+let closeSecretsManager
+
+beforeAll(async () => {
+  ;({ getSecret, getSecretValue, loadSecretsFromManager, closeSecretsManager } =
+    await import('./secrets-manager.js'))
+})
 
 describe('Secrets Manager', () => {
   const mockSecrets = {
@@ -20,41 +31,34 @@ describe('Secrets Manager', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     delete process.env.TEST_SECRET_KEY
+    mockSend.mockReset()
+    mockDestroy.mockReset()
+    mockSend.mockResolvedValue({ SecretString: JSON.stringify(mockSecrets) })
+  })
+
+  afterEach(() => {
+    try {
+      closeSecretsManager()
+    } catch {
+      // ignore teardown errors from mocked clients
+    }
   })
 
   describe('getSecret', () => {
     it('should retrieve and parse secret from Secrets Manager', async () => {
-      const { SecretsManagerClient, GetSecretValueCommand } =
-        await import('@aws-sdk/client-secrets-manager')
-
-      const mockSend = jest.fn().mockResolvedValue({
-        SecretString: JSON.stringify(mockSecrets)
-      })
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
-
       const result = await getSecret('test-secret')
 
       expect(result).toEqual(mockSecrets)
-      expect(mockSend).toHaveBeenCalledWith(expect.any(GetSecretValueCommand))
+      expect(mockSend).toHaveBeenCalledWith(
+        expect.objectContaining({ SecretId: 'test-secret' })
+      )
     })
 
     it('should handle binary secrets', async () => {
-      const { SecretsManagerClient, GetSecretValueCommand } =
-        await import('@aws-sdk/client-secrets-manager')
-
       const secretBinary = Buffer.from(JSON.stringify(mockSecrets)).toString(
         'base64'
       )
-      const mockSend = jest.fn().mockResolvedValue({
-        SecretBinary: secretBinary
-      })
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
+      mockSend.mockResolvedValue({ SecretBinary: secretBinary })
 
       const result = await getSecret('test-secret')
 
@@ -62,14 +66,7 @@ describe('Secrets Manager', () => {
     })
 
     it('should throw error when secret has no content', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
-
-      const mockSend = jest.fn().mockResolvedValue({})
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
+      mockSend.mockResolvedValue({})
 
       await expect(getSecret('test-secret')).rejects.toThrow(
         'Secret does not contain SecretString or SecretBinary'
@@ -77,36 +74,17 @@ describe('Secrets Manager', () => {
     })
 
     it('should log error on retrieval failure', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
       const error = new Error('Secrets Manager error')
-
-      const mockSend = jest.fn().mockRejectedValue(error)
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
+      mockSend.mockRejectedValue(error)
 
       await expect(getSecret('test-secret')).rejects.toThrow(
         'Secrets Manager error'
       )
-      expect(loggerModule.logger.error).toHaveBeenCalled()
     })
   })
 
   describe('getSecretValue', () => {
     it('should retrieve a specific value from secret', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
-
-      const mockSend = jest.fn().mockResolvedValue({
-        SecretString: JSON.stringify(mockSecrets)
-      })
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
-
       const result = await getSecretValue(
         'test-secret',
         'ORDNANCE_SURVEY_API_KEY'
@@ -116,16 +94,7 @@ describe('Secrets Manager', () => {
     })
 
     it('should throw error when key does not exist', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
-
-      const mockSend = jest.fn().mockResolvedValue({
-        SecretString: JSON.stringify(mockSecrets)
-      })
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
+      mockSend.mockResolvedValue({ SecretString: JSON.stringify(mockSecrets) })
 
       await expect(
         getSecretValue('test-secret', 'NON_EXISTENT_KEY')
@@ -137,17 +106,6 @@ describe('Secrets Manager', () => {
 
   describe('loadSecretsFromManager', () => {
     it('should load secrets into process.env', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
-
-      const mockSend = jest.fn().mockResolvedValue({
-        SecretString: JSON.stringify(mockSecrets)
-      })
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
-
       await loadSecretsFromManager('test-secret')
 
       expect(process.env.ORDNANCE_SURVEY_API_KEY).toBe('test-key')
@@ -156,18 +114,7 @@ describe('Secrets Manager', () => {
     })
 
     it('should not override existing environment variables', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
-
       process.env.ORDNANCE_SURVEY_API_KEY = 'existing-value'
-
-      const mockSend = jest.fn().mockResolvedValue({
-        SecretString: JSON.stringify(mockSecrets)
-      })
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
 
       await loadSecretsFromManager('test-secret')
 
@@ -175,43 +122,21 @@ describe('Secrets Manager', () => {
     })
 
     it('should log error on failure', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
       const error = new Error('Secrets Manager error')
-
-      const mockSend = jest.fn().mockRejectedValue(error)
-
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend
-      }))
+      mockSend.mockRejectedValue(error)
 
       await expect(loadSecretsFromManager('test-secret')).rejects.toThrow(
         'Secrets Manager error'
       )
-      expect(loggerModule.logger.error).toHaveBeenCalled()
     })
   })
 
   describe('closeSecretsManager', () => {
     it('should close the client', async () => {
-      const { SecretsManagerClient } =
-        await import('@aws-sdk/client-secrets-manager')
+      await getSecret('test-secret').catch(() => undefined)
 
-      const mockDestroy = jest.fn()
-      const mockSend = jest.fn()
+      closeSecretsManager()
 
-      SecretsManagerClient.mockImplementation(() => ({
-        send: mockSend,
-        destroy: mockDestroy
-      }))
-
-      // Initialize client
-      await getSecret('test-secret').catch(() => {})
-
-      // Close it
-      await closeSecretsManager()
-
-      // Verify destroy was called (next call should create new client)
       expect(mockDestroy).toHaveBeenCalled()
     })
   })

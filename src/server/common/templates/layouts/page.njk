@@ -11,12 +11,6 @@
 
 {% block head %}
   <link href="{{ getAssetPath('stylesheets/application.scss') }}" rel="stylesheet">
-  <link href="{{assetPath}}/interactive-map/css/index.css" rel="stylesheet" type="text/css">
-  <link href="{{assetPath}}/interactive-map/plugins/map-styles/dist/css/index.css" rel="stylesheet" type="text/css">
-  <link href="{{assetPath}}/interactive-map/plugins/search/dist/css/index.css" rel="stylesheet" type="text/css">
-  <link href="{{assetPath}}/interactive-map/plugins/scale-bar/dist/css/index.css" rel="stylesheet" type="text/css">
-  <link href="{{assetPath}}/interactive-map/plugins/interact/dist/css/index.css" rel="stylesheet" type="text/css">
-  <link href="{{assetPath}}/interactive-map/plugins/draw-ml/dist/css/index.css" rel="stylesheet" type="text/css">
 {% endblock %}
 
 {% set bodyClasses = "borchester-template__body" %}
@@ -79,15 +73,6 @@
 
 {% block bodyEnd %}
   <script type="module" src="{{ getAssetPath('application.js') }}"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/providers/maplibre/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/providers/open-names/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/plugins/map-styles/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/plugins/search/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/plugins/scale-bar/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/plugins/interact/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/plugins/draw-ml/dist/umd/index.js"></script>
-  <script nonce="{{ cspNonce }}" src="{{assetPath}}/interactive-map/plugins/datasets/dist/umd/maplibre/index.js"></script>
   {% if mapInitialCenter %}
   <script type="application/json" id="map-initial-center" nonce="{{ cspNonce }}">{{ mapInitialCenter | dump | safe }}</script>
   {% endif %}
