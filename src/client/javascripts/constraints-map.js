@@ -105,9 +105,8 @@ function addGeoJsonLayers(ml, id, geojson, lineColor, fillColor) {
 
 function init() {
   const container = document.getElementById('constraints-map')
-  const defra = window.defra
 
-  if (!container || !defra) {
+  if (!container) {
     return
   }
 

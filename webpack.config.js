@@ -213,66 +213,12 @@ export default {
           to: 'assets/images'
         },
         {
-          from: join(defraFormsPath, '../interactive-map/dist'),
-          to: 'assets/interactive-map'
-        },
-        {
-          from: join(defraFormsPath, '../interactive-map/providers/maplibre'),
-          to: 'assets/interactive-map/providers/maplibre'
-        },
-        {
-          from: join(
-            defraFormsPath,
-            '../interactive-map/providers/beta/open-names'
-          ),
-          to: 'assets/interactive-map/providers/open-names'
-        },
-        {
-          from: join(
-            defraFormsPath,
-            '../interactive-map/plugins/beta/map-styles/dist'
-          ),
-          to: 'assets/interactive-map/plugins/map-styles/dist'
-        },
-        {
-          from: join(
-            defraFormsPath,
-            '../interactive-map/plugins/beta/scale-bar/dist'
-          ),
-          to: 'assets/interactive-map/plugins/scale-bar/dist'
-        },
-        {
-          from: join(
-            defraFormsPath,
-            '../interactive-map/plugins/interact/dist'
-          ),
-          to: 'assets/interactive-map/plugins/interact/dist'
-        },
-        {
-          from: join(defraFormsPath, '../interactive-map/plugins/search/dist'),
-          to: 'assets/interactive-map/plugins/search/dist'
-        },
-        {
-          from: join(
-            defraFormsPath,
-            '../interactive-map/plugins/beta/draw-ml/dist'
-          ),
-          to: 'assets/interactive-map/plugins/draw-ml/dist'
-        },
-        {
-          from: join(
-            defraFormsPath,
-            '../interactive-map/plugins/beta/datasets/dist'
-          ),
-          to: 'assets/interactive-map/plugins/datasets/dist'
-        },
-        {
           from: join(defraFormsPath, '../interactive-map/assets'),
-          to: 'assets/interactive-map/assets'
+          to: 'dxt-assets/interactive-map/assets'
         },
         {
           from: join(defraFormsPath, './.server/client/images/esri-logo.png'),
-          to: 'assets/interactive-map/assets/images'
+          to: 'dxt-assets/interactive-map/assets/images'
         }
       ]
     })
