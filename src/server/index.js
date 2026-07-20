@@ -26,6 +26,7 @@ import { ExplainConstraintsController } from '~/src/server/explain-constraints/c
 import { AddressLookupController } from '~/src/server/address-lookup/controller.js'
 import { BoundarySelectController } from '~/src/server/boundary-select/controller.js'
 import { FindTheNewSiteController } from '~/src/server/find-the-new-site/controller.js'
+import { OnBehalfOfSomeoneElseController } from '~/src/server/on-behalf-of-someone-else/controller.js'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -92,7 +93,8 @@ export async function createServer() {
         ExplainConstraintsController,
         AddressLookupController,
         BoundarySelectController,
-        FindTheNewSiteController
+        FindTheNewSiteController,
+        OnBehalfOfSomeoneElseController
       },
       baseUrl: `http://localhost:${config.get('port')}`,
       cache: config.get('session.cache.name'),

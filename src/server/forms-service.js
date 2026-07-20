@@ -11,6 +11,14 @@ const logger = createLogger()
  * @import { FormStatus } from '@defra/forms-engine-plugin/types'
  */
 
+// Interpolate runtime config placeholders into the static form definition once at load
+const callForSitesResolvedDefinition = JSON.parse(
+  JSON.stringify(callForSitesDefinition).replaceAll(
+    '__PLANNING_PORTAL_URL__',
+    config.get('planningPortal.url')
+  )
+)
+
 // Form metadata
 const now = new Date()
 const user = { id: 'example-user', displayName: 'Example user' }
@@ -59,7 +67,7 @@ const formsService = {
   getFormDefinition: function (id, /** @type {FormStatus} */ _state) {
     switch (id) {
       case callForSitesMetadata.id:
-        return Promise.resolve(callForSitesDefinition)
+        return Promise.resolve(callForSitesResolvedDefinition)
       default:
         return Promise.reject(Boom.notFound())
     }
@@ -81,7 +89,7 @@ const formSubmissionService = {
 
 const outputService = {
   submit: async (context, request, model) => {
-    const { state } = context
+    const { state, relevantState } = context
     const firstNameComponent = model.componentMap.get('firstName')
     const userFirstNameAnswer = firstNameComponent.getFormValueFromState(state)
     const lastNameComponent = model.componentMap.get('lastName')
@@ -96,7 +104,9 @@ const outputService = {
       )
     } else {
       try {
-        await saveUserAnswers(context.referenceNumber, state)
+        // Persist only answers from relevant pages so values orphaned by
+        // abandoned conditional branches are excluded from the final output
+        await saveUserAnswers(context.referenceNumber, relevantState)
         logger.info(
           `Saved usersAnswers to MongoDB document _id=${context.referenceNumber}`
         )
