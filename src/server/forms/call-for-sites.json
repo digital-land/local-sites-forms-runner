@@ -1017,8 +1017,8 @@
     },
     {
       "path": "/summary",
-      "title": "Check your answers",
-      "controller": "SummaryPageController"
+      "title": "Check your answers before sending your application",
+      "controller": "CheckYourAnswersController"
     }
   ],
   "lists": [
