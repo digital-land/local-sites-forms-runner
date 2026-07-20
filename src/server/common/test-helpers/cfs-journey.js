@@ -69,9 +69,14 @@ export async function submit(agent, path, fields) {
   })
 }
 
-/** Answer contact / on-behalf / connection, leaving the agent at the choice page. */
+/** Answer on-behalf / describes-you / connection / contact, leaving the agent at the choice page. */
 export async function walkToChoice(agent) {
   await agent.get(BASE)
+  await submit(agent, '/on-behalf-of-someone-else', {
+    behalfOfSomeoneElse: 'false'
+  })
+  await submit(agent, '/describes-you', { describesYou: 'Private individual' })
+  await submit(agent, '/connection-to-site', { DyfjCS: 'Land owner' })
   await submit(agent, '/your-contact-details', {
     title: 'Mr',
     firstName: 'John',
@@ -80,10 +85,6 @@ export async function walkToChoice(agent) {
     phoneNumber: '01234567890',
     emailAddress: 'john@example.com'
   })
-  await submit(agent, '/on-behalf-of-someone-else', {
-    behalfOfSomeoneElse: 'false'
-  })
-  await submit(agent, '/connection-to-site', { DyfjCS: 'Land owner' })
 }
 
 /** Walk through the choice page choosing "Find an address" → /find-an-address. */
