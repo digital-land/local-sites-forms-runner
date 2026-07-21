@@ -141,21 +141,7 @@ function hidePluginUi(container) {
   }
 }
 
-/** The print button ships hidden; printing needs JS. */
-function initPrintButton() {
-  for (const button of document.querySelectorAll('[data-print-page]')) {
-    if (button.dataset.printBound) {
-      continue
-    }
-    button.dataset.printBound = 'true'
-    button.removeAttribute('hidden')
-    button.addEventListener('click', () => window.print())
-  }
-}
-
 function init() {
-  initPrintButton()
-
   const container = document.getElementById('summary-site-map')
   const printImg = document.getElementById('summary-site-map-print')
 

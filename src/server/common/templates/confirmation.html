@@ -6,6 +6,7 @@
 {% extends baseLayoutPath %}
 
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
 
 {% set mainClasses = "govuk-main-wrapper--l" %}
 {% set pageTitle = "Application sent" %}
@@ -26,6 +27,16 @@
           <a href="{{ feedbackLink }}" class="govuk-link govuk-link--no-visited-state">What do you think of this service?</a> (takes 30 seconds)
         </p>
       {% endif %}
+
+      <div class="govuk-button-group">
+        {# Shown by application.js only when JS is available; printing needs it. #}
+        {{ govukButton({
+          text: "Print this page",
+          classes: "govuk-button--secondary",
+          type: "button",
+          attributes: { "data-print-page": "", hidden: true }
+        }) }}
+      </div>
     </div>
   </div>
 {% endblock %}
