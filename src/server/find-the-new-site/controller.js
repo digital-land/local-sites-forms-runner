@@ -1,7 +1,15 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
+import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
+
 const YAR_KEY = 'addressLookupJourney'
 const COMPONENT = 'DzfjCS'
+
+/**
+ * Where the constraints list stores a pending check-your-answers return
+ * destination while the (re)drawn boundary is re-checked.
+ */
+export const CONSTRAINTS_RETURN_KEY = 'constraintsReturnUrl'
 
 /**
  * The "Find the new site" map page. Default rendering, but its Back link
@@ -39,5 +47,21 @@ export class FindTheNewSiteController extends QuestionPageController {
       }
     }
     return super.getBackLink(request, context)
+  }
+
+  /**
+   * A (re)drawn boundary must go through the constraints check before any
+   * return to check-your-answers — the engine would otherwise honour returnUrl
+   * and jump straight back to the summary with stale constraint results. Stash
+   * the return intent for the constraints list to consume once every found
+   * constraint is answered.
+   */
+  proceed(request, h, nextPath) {
+    const returnUrl = safeReturnUrl(request.query.returnUrl)
+    if (returnUrl) {
+      request.yar.set(CONSTRAINTS_RETURN_KEY, returnUrl)
+      return h.redirect(this.getHref(nextPath ?? '/which-constraints-apply'))
+    }
+    return super.proceed(request, h, nextPath)
   }
 }

@@ -105,6 +105,42 @@ export class CheckYourAnswersController extends SummaryPageController {
       )
     })
 
+    this.addSiteMiniMap(viewModel, state)
+
     return viewModel
+  }
+
+  /**
+   * Append a mini-map container to the drawn-boundary row's value and expose
+   * the site GeoJSON to the view, which loads summary-map.js to render a
+   * non-interactive thumbnail of the site. Without JS the row keeps its
+   * textual answer only.
+   */
+  addSiteMiniMap(viewModel, state) {
+    const features = state.DzYjCS
+    if (!Array.isArray(features) || !features.length) {
+      return
+    }
+
+    viewModel.details.forEach((detail, sectionIndex) => {
+      const index = detail.items.findIndex((item) => item.name === 'DzYjCS')
+      if (index === -1) {
+        return
+      }
+
+      const row = viewModel.checkAnswers[sectionIndex]?.summaryList.rows[index]
+      if (!row?.value) {
+        return
+      }
+
+      row.value.html =
+        `${row.value.html}` +
+        '<div class="app-summary-map">' +
+        '<div id="summary-site-map" class="app-summary-map__canvas" aria-hidden="true"></div>' +
+        '<img id="summary-site-map-print" class="app-summary-map__print" alt="">' +
+        '</div>'
+    })
+
+    viewModel.siteGeoJSON = { type: 'FeatureCollection', features }
   }
 }

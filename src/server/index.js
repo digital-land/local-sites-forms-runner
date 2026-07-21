@@ -110,6 +110,33 @@ export async function createServer() {
       },
       viewContext,
       services,
+      onRequest: (request, h, context) => {
+        // The engine's V2 relevance guard bounces a premature summary request
+        // to the first unanswered page but drops the check-your-answers intent
+        // on the way (its returnUrl logic keys off the V1 `next` arrays, which
+        // are always empty in V2 definitions). Reattach it here: answering the
+        // missing question then returns the user straight to the summary, which
+        // repeats the bounce until the form is complete.
+        const requestedPath = `/${request.params.path ?? ''}`
+        if (
+          request.method !== 'get' ||
+          requestedPath !== '/summary' ||
+          context.isForceAccess
+        ) {
+          return h.continue
+        }
+
+        const summaryPage = request.app.model?.pageMap.get('/summary')
+        const relevantPath = context.paths.at(-1)
+        if (!summaryPage || !relevantPath || relevantPath === '/summary') {
+          return h.continue
+        }
+
+        const returnUrl = encodeURIComponent(summaryPage.getHref('/summary'))
+        return h.redirect(
+          `${summaryPage.getHref(relevantPath)}?returnUrl=${returnUrl}`
+        )
+      },
       saveAndExit: async (request, h, context) => {
         // Persist the current form answers and remember the page the user came
         // from so the standalone save-progress flow can save them and offer a

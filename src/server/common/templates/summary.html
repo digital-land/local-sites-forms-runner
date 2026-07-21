@@ -95,3 +95,11 @@
     {% include "partials/debug.html" %}
   {% endif %}
 {% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% if siteGeoJSON %}
+    <script type="application/json" id="summary-site-geojson" nonce="{{ cspNonce }}">{{ siteGeoJSON | dump | safe }}</script>
+    <script type="module" nonce="{{ cspNonce }}" src="{{ getAssetPath('summary-map.js') }}"></script>
+  {% endif %}
+{% endblock %}

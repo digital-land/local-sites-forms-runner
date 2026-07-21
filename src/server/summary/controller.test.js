@@ -8,6 +8,7 @@ import {
   submit,
   backLinkOf,
   walkToConstraints,
+  boundaryAt,
   SITE_BOUNDARY
 } from '~/src/server/common/test-helpers/cfs-journey.js'
 
@@ -163,6 +164,21 @@ describe('#CheckYourAnswersController', () => {
     )
   })
 
+  test('renders the site mini map container, GeoJSON payload and bundle', async () => {
+    const agent = makeAgent(server)
+    await journeyWithoutConstraints(agent)
+
+    const res = await agent.get(SUMMARY)
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain('id="summary-site-map"')
+    expect(res.payload).toContain('id="summary-site-map-print"')
+    expect(res.payload).toContain('id="summary-site-geojson"')
+    expect(res.payload).toContain('"type":"FeatureCollection"')
+    expect(res.payload).toContain('summary-map.js')
+    // The map thumbnail augments the textual answer, not replaces it
+    expect(res.payload).toContain('Added 1 location')
+  })
+
   test('standard Change links carry returnUrl back to the summary', async () => {
     const agent = makeAgent(server)
     await journeyWithoutConstraints(agent)
@@ -247,6 +263,129 @@ describe('#CheckYourAnswersController', () => {
     const status = await agent.get(`${BASE}/status`)
     expect(status.statusCode).toBe(200)
     expect(status.payload).toContain('Application sent')
+  })
+
+  test('changing a branch-opening answer walks only the new pages, each returning to the summary', async () => {
+    const agent = makeAgent(server)
+    await journeyWithoutConstraints(agent)
+    const RET = encodeURIComponent(SUMMARY)
+
+    // Change on-behalf No → Yes from the summary; the answer itself returns
+    let res = await submit(
+      agent,
+      `/on-behalf-of-someone-else?returnUrl=${RET}`,
+      {
+        behalfOfSomeoneElse: 'true'
+      }
+    )
+    expect(res.headers.location).toBe(SUMMARY)
+
+    // The summary bounces to each newly-relevant page WITH returnUrl attached
+    res = await agent.get(SUMMARY)
+    expect(res.headers.location).toBe(
+      `${BASE}/submitting-yourself?returnUrl=${RET}`
+    )
+    res = await submit(agent, `/submitting-yourself?returnUrl=${RET}`, {
+      DyfjJC: 'Company'
+    })
+    expect(res.headers.location).toBe(SUMMARY)
+
+    res = await agent.get(SUMMARY)
+    expect(res.headers.location).toBe(
+      `${BASE}/their-main-connection-to-site?returnUrl=${RET}`
+    )
+    res = await submit(
+      agent,
+      `/their-main-connection-to-site?returnUrl=${RET}`,
+      {
+        theirConnectionToSite: 'Land owner'
+      }
+    )
+    expect(res.headers.location).toBe(SUMMARY)
+
+    res = await agent.get(SUMMARY)
+    expect(res.headers.location).toBe(
+      `${BASE}/their-contact-details?returnUrl=${RET}`
+    )
+    res = await submit(agent, `/their-contact-details?returnUrl=${RET}`, {
+      theirTitle: 'Ms',
+      theirFirstName: 'Jane',
+      theirLastName: 'Roe',
+      theirOrganisation: '',
+      theirPhone: '01234567890',
+      theirEmail: 'jane@example.com'
+    })
+    expect(res.headers.location).toBe(SUMMARY)
+
+    // All new pages answered — the summary now renders, with the new answers
+    const summary = await agent.get(SUMMARY)
+    expect(summary.statusCode).toBe(200)
+    expect(summary.payload).toContain('Jane')
+  })
+
+  test('redrawing the boundary from the summary re-checks constraints before returning', async () => {
+    const agent = makeAgent(server)
+    await journeyWithConstraints(agent)
+    const RET = encodeURIComponent(SUMMARY)
+
+    Wreck.get.mockResolvedValue(GREEN_BELT)
+    let res = await submit(agent, `/find-the-new-site?returnUrl=${RET}`, {
+      DzYjCS: JSON.stringify(boundaryAt(0.05))
+    })
+    // Not straight back to the summary — the constraints check runs first
+    expect(res.headers.location).toBe(LIST)
+
+    const list = await agent.get(LIST)
+    expect(list.statusCode).toBe(200)
+
+    // Same constraint still applies and its answer was kept → Continue
+    res = await submit(agent, '/which-constraints-apply', {})
+    expect(res.headers.location).toBe(SUMMARY)
+
+    // Re-entering the constraints branch cleared the aware-of-other answer, so
+    // the summary bounces there (with returnUrl) before rendering
+    res = await agent.get(SUMMARY)
+    expect(res.headers.location).toBe(
+      `${BASE}/aware-of-any-other-constraints?returnUrl=${RET}`
+    )
+    res = await submit(
+      agent,
+      `/aware-of-any-other-constraints?returnUrl=${RET}`,
+      {
+        anyOtherConstraints: 'false'
+      }
+    )
+    expect(res.headers.location).toBe(SUMMARY)
+
+    const summary = await agent.get(SUMMARY)
+    expect(summary.statusCode).toBe(200)
+    expect(summary.payload).toContain('Green belt constraint')
+  })
+
+  test('a redraw that clears all constraints routes through no-constraints then back to the summary', async () => {
+    const agent = makeAgent(server)
+    await journeyWithConstraints(agent)
+    const RET = encodeURIComponent(SUMMARY)
+
+    Wreck.get.mockResolvedValue(EMPTY)
+    let res = await submit(agent, `/find-the-new-site?returnUrl=${RET}`, {
+      DzYjCS: JSON.stringify(boundaryAt(0.05))
+    })
+    expect(res.headers.location).toBe(LIST)
+
+    const list = await agent.get(LIST)
+    expect(list.headers.location).toBe(
+      `${BASE}/no-constraints?returnUrl=${RET}`
+    )
+
+    res = await submit(agent, `/no-constraints?returnUrl=${RET}`, {
+      noConstraints: 'false'
+    })
+    expect(res.headers.location).toBe(SUMMARY)
+
+    const summary = await agent.get(SUMMARY)
+    expect(summary.statusCode).toBe(200)
+    expect(summary.payload).not.toContain('Green belt constraint')
   })
 
   test('no-constraints submissions do not carry constraint keys', async () => {

@@ -1,7 +1,7 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
 import { getConstraintMeta } from '~/src/server/constraints/metadata.js'
-import { safeReturnUrl } from '~/src/server/constraints/question-controller.js'
+import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
 
 const VIEW = 'constraints/mitigation'
 const LIST_PATH = '/call-for-sites/which-constraints-apply'
