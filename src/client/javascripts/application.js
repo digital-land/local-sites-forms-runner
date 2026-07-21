@@ -18,9 +18,3 @@ createAll(ServiceNavigation)
 createAll(SkipLink)
 
 initAll()
-
-// Printing requires JS, so the button ships hidden and is enabled here.
-for (const button of document.querySelectorAll('[data-print-page]')) {
-  button.removeAttribute('hidden')
-  button.addEventListener('click', () => window.print())
-}

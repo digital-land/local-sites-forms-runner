@@ -4,21 +4,11 @@ import {
   getConstraintMeta,
   isKnownConstraintSlug
 } from '~/src/server/constraints/metadata.js'
+import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
 
 const VIEW = 'constraints/question'
 const LIST_PATH = '/call-for-sites/which-constraints-apply'
 const MITIGATION_PATH = '/call-for-sites/constraint-mitigation'
-
-/**
- * Optional return destination (e.g. the check-answers page's Change links pass
- * returnUrl=/call-for-sites/summary). Relative paths only, so the query param
- * can never redirect off-site.
- */
-export function safeReturnUrl(raw) {
-  return typeof raw === 'string' && raw.startsWith('/') && !raw.startsWith('//')
-    ? raw
-    : undefined
-}
 
 /**
  * Screen 1 of the per-constraint mitigation flow: "A <type> constraint may apply
