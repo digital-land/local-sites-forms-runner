@@ -130,10 +130,8 @@ describe('Application sent confirmation page', () => {
       crumb: crumbOf(question.payload),
       answer: 'Paris'
     })
-    expect(answered.headers.location).toBe(
-      `${BASE}/resume/success?token=${record._id}`
-    )
-    await resumed.get(`${BASE}/resume/success?token=${record._id}`)
+    expect(answered.headers.location).toBe(`${BASE}/resume/success`)
+    await resumed.get(`${BASE}/resume/success`)
 
     // 3. Finish the journey in the resumed session and submit
     Wreck.get.mockResolvedValue(EMPTY)

@@ -13,6 +13,7 @@ describe('#safeReturnUrl', () => {
     ['a protocol-relative URL under the prefix', '/call-for-sites//evil.com'],
     ['a backslash host trick', '/call-for-sites/\\evil.com'],
     ['a path outside the app', '/other-app/summary'],
+    ['an in-app path not on the allowlist', '/call-for-sites/some-other-page'],
     ['the app prefix without trailing slash', '/call-for-sites'],
     ['a root-relative path outside the journey', '/'],
     ['a CRLF header injection', '/call-for-sites/summary\r\nLocation: x'],
