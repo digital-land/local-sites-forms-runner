@@ -124,7 +124,9 @@ describe('#CheckYourAnswersController', () => {
     expect(res.payload).toContain('id="summary-site-map-print"')
     expect(res.payload).toContain('id="summary-site-geojson"')
     expect(res.payload).toContain('"type":"FeatureCollection"')
-    expect(res.payload).toContain('summary-map.js')
+    // Match the bundle with or without the production contenthash/.min suffix
+    // (dev build emits summary-map.js; prod emits summary-map.<hash>.min.js)
+    expect(res.payload).toMatch(/summary-map(\.\w{7})?(\.min)?\.js/)
     // The map thumbnail augments the textual answer, not replaces it
     expect(res.payload).toContain('Added 1 location')
   })
