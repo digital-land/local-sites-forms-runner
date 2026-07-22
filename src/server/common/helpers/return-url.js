@@ -1,26 +1,21 @@
 /**
- * Validate an optional return destination (e.g. the check-your-answers page's
+ * Resolve an optional return destination (e.g. the check-your-answers page's
  * Change links pass returnUrl=/call-for-sites/summary).
  *
- * Allowlist by prefix: the value must be a path inside this app's own journey.
- * Anything else — absolute URLs, protocol-relative `//host`, backslash tricks
- * (`/\host`), CRLF injection, or paths outside `/call-for-sites/` — is rejected
- * so a query param can never steer a redirect off-site (CWE-601 open redirect).
+ * The untrusted input is used only as a lookup key into a fixed allowlist of
+ * in-app destinations; the value returned is always a constant from this table,
+ * never the caller's string. A query param therefore can never steer a redirect
+ * off-site (CWE-601 open redirect). Add an entry here to permit a new return
+ * target — deny by default.
  * @param {unknown} raw
  * @returns {string | undefined}
  */
-const ALLOWED_PREFIX = '/call-for-sites/'
+const RETURN_DESTINATIONS = new Map([
+  ['/call-for-sites/summary', '/call-for-sites/summary']
+])
 
 export function safeReturnUrl(raw) {
-  if (typeof raw !== 'string') {
-    return undefined
-  }
-  if (!raw.startsWith(ALLOWED_PREFIX)) {
-    return undefined
-  }
-  // Reject protocol-relative (`//`), backslash host tricks and CRLF injection.
-  if (raw.includes('//') || raw.includes('\\') || /[\r\n]/.test(raw)) {
-    return undefined
-  }
-  return raw
+  return typeof raw === 'string' && RETURN_DESTINATIONS.has(raw)
+    ? RETURN_DESTINATIONS.get(raw)
+    : undefined
 }
