@@ -155,7 +155,9 @@ export const resumeSubmitController = {
       request.yar.clear(SESSION_KEY)
       request.yar.set('pendingFormState', doc.formState)
       request.yar.set('pendingReturnUrl', doc.returnUrl ?? '/call-for-sites')
-      return h.redirect(`/call-for-sites/resume/success?token=${token}`)
+      return h.redirect(
+        `/call-for-sites/resume/success?token=${encodeURIComponent(token)}`
+      )
     }
 
     const newInvalidAttempts = (doc.invalidAttempts ?? 0) + 1
