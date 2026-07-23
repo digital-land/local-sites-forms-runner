@@ -196,7 +196,6 @@ export async function walkUsageToSummary(agent) {
     hasTheSiteBeenMarketed: 'false'
   })
   const emptyDate = (name) => ({
-    [`${name}__day`]: '',
     [`${name}__month`]: '',
     [`${name}__year`]: ''
   })
