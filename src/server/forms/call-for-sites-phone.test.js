@@ -5,7 +5,7 @@ function allComponents() {
 }
 
 const PHONE_FIELD_NAMES = ['theirPhone', 'phoneNumber']
-const PHONE_PATTERN = /^(?=(?:\D*\d){10,15}\D*$)\+?[\d\s()-]+$/
+const PHONE_PATTERN = /^\+?[\s()-]{0,4}\d(?:[\s()-]{0,4}\d){9,14}[\s()-]{0,4}$/
 
 const phoneFields = allComponents().filter((c) =>
   PHONE_FIELD_NAMES.includes(c.name)
