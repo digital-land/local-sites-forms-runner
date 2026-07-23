@@ -5,6 +5,7 @@ function allComponents() {
 }
 
 const PHONE_FIELD_NAMES = ['theirPhone', 'phoneNumber']
+const PHONE_PATTERN = /^(?=(?:\D*\d){10,15}\D*$)\+?[\d\s()-]+$/
 
 const phoneFields = allComponents().filter((c) =>
   PHONE_FIELD_NAMES.includes(c.name)
@@ -36,13 +37,14 @@ describe('call-for-sites phone number fields', () => {
     }
   )
 
-  test('the validation pattern is applied consistently across all phone fields', () => {
-    const patterns = new Set(phoneFields.map((f) => f.schema.regex))
-    expect(patterns.size).toBe(1)
+  test('every phone field uses exactly the expected pattern', () => {
+    expect(phoneFields.map((f) => f.schema.regex)).toEqual(
+      phoneFields.map(() => PHONE_PATTERN.source)
+    )
   })
 
   describe('validation pattern', () => {
-    const pattern = new RegExp(phoneFields[0].schema.regex)
+    const pattern = PHONE_PATTERN
 
     const valid = [
       '07123 456789',
