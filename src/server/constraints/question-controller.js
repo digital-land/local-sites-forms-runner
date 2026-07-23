@@ -4,6 +4,7 @@ import {
   getConstraintMeta,
   isKnownConstraintSlug
 } from '~/src/server/constraints/metadata.js'
+import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
 
 const VIEW = 'constraints/question'
 const LIST_PATH = '/call-for-sites/which-constraints-apply'
@@ -25,10 +26,11 @@ export class ConstraintQuestionController extends QuestionPageController {
     const slug = request.query.type ?? request.payload?.type
     const groups = context.state?.constraintsFound ?? []
     const group = groups.find((g) => g.slug === slug)
-    return { slug, group }
+    const returnUrl = safeReturnUrl(request.query.returnUrl)
+    return { slug, group, returnUrl }
   }
 
-  buildViewModel(slug, group, { mitigate, error } = {}) {
+  buildViewModel(slug, group, { mitigate, error, returnUrl } = {}) {
     const meta = getConstraintMeta(slug)
     const plural = group.names.length > 1
 
@@ -44,13 +46,13 @@ export class ConstraintQuestionController extends QuestionPageController {
       plural,
       mitigate,
       error,
-      backLink: { text: 'Back', href: LIST_PATH }
+      backLink: { text: 'Back', href: returnUrl ?? LIST_PATH }
     }
   }
 
   makeGetRouteHandler() {
     return (request, context, h) => {
-      const { slug, group } = this.getGroup(request, context)
+      const { slug, group, returnUrl } = this.getGroup(request, context)
       if (!group) {
         return h.redirect(LIST_PATH)
       }
@@ -58,14 +60,17 @@ export class ConstraintQuestionController extends QuestionPageController {
       const prior = context.state?.constraintMitigation?.[slug]
       return h.view(
         VIEW,
-        this.buildViewModel(slug, group, { mitigate: prior?.mitigate })
+        this.buildViewModel(slug, group, {
+          mitigate: prior?.mitigate,
+          returnUrl
+        })
       )
     }
   }
 
   makePostRouteHandler() {
     return async (request, context, h) => {
-      const { slug, group } = this.getGroup(request, context)
+      const { slug, group, returnUrl } = this.getGroup(request, context)
       if (!group) {
         return h.redirect(LIST_PATH)
       }
@@ -75,7 +80,8 @@ export class ConstraintQuestionController extends QuestionPageController {
         return h.view(
           VIEW,
           this.buildViewModel(slug, group, {
-            error: 'Select yes if you will mitigate this constraint'
+            error: 'Select yes if you will mitigate this constraint',
+            returnUrl
           })
         )
       }
@@ -95,14 +101,19 @@ export class ConstraintQuestionController extends QuestionPageController {
       })
 
       if (mitigate === 'no') {
-        return h.redirect(LIST_PATH)
+        return h.redirect(returnUrl ?? LIST_PATH)
       }
       // Only ever redirect to the mitigation page for a known constraint slug —
       // the `type` param must not be able to steer the redirect elsewhere.
       if (!isKnownConstraintSlug(slug)) {
         return h.redirect(LIST_PATH)
       }
-      return h.redirect(`${MITIGATION_PATH}?type=${encodeURIComponent(slug)}`)
+      const returnQuery = returnUrl
+        ? `&returnUrl=${encodeURIComponent(returnUrl)}`
+        : ''
+      return h.redirect(
+        `${MITIGATION_PATH}?type=${encodeURIComponent(slug)}${returnQuery}`
+      )
     }
   }
 }

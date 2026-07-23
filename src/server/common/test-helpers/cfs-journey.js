@@ -163,3 +163,57 @@ export async function walkToConstraints(agent, features = SITE_BOUNDARY) {
   })
   return drawBoundary(agent, features)
 }
+
+/**
+ * Answer every page from site usage through additional comments (minimal
+ * path), leaving the agent ready to GET /summary.
+ */
+export async function walkUsageToSummary(agent) {
+  await submit(agent, '/what-is-site-currently-used-for', {
+    currentSiteUsage: 'Undeveloped land'
+  })
+  await submit(agent, '/existing-uses-of-site-with-lease', {
+    existingUseOfSiteWithLease: 'No'
+  })
+  await submit(agent, '/what-could-site-be-used-for', {
+    siteCouldBeUsedFor: 'Green space'
+  })
+  await submit(agent, '/site-used-for-multiple-developments', {
+    siteUsedForMultipleDevelopments: 'No'
+  })
+  await submit(agent, '/site-multiple-owners', { siteMultipleOwners: 'No' })
+  await submit(agent, '/any-site-access-issues', {
+    anySiteAccessIssues: 'false'
+  })
+  await submit(agent, '/existing-vehicle-access-to-site', {
+    existingVehicleAccess: 'Yes'
+  })
+  await submit(agent, '/contamination-or-pollution-constraints', {
+    contaminationOrPollutionConstraints: 'false'
+  })
+  await submit(agent, '/any-of-these-constraints-apply', {})
+  await submit(agent, '/has-the-site-been-marketed', {
+    hasTheSiteBeenMarketed: 'false'
+  })
+  const emptyDate = (name) => ({
+    [`${name}__day`]: '',
+    [`${name}__month`]: '',
+    [`${name}__year`]: ''
+  })
+  await submit(
+    agent,
+    '/site-ready-for-development',
+    emptyDate('siteReadyForDevelopment')
+  )
+  await submit(
+    agent,
+    '/first-units-ready-on-site',
+    emptyDate('firstUnitsReadyOnSite')
+  )
+  await submit(
+    agent,
+    '/site-development-complete',
+    emptyDate('siteDevelopmentComplete')
+  )
+  await submit(agent, '/additional-comments', { additionalComments: '' })
+}
