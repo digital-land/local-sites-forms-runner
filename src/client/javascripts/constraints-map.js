@@ -33,8 +33,9 @@ function readGeoJSON(id) {
 }
 
 /**
- * Compute [[minLng, minLat], [maxLng, maxLat]] across all features, or undefined
- * when there are no coordinates.
+ * Compute flat [west, south, east, north] bounds across all features — the
+ * format @defra/interactive-map expects — or undefined when there are no
+ * coordinates.
  * @param {Array<{ features: any[] }>} collections
  */
 function getBounds(collections) {
@@ -67,10 +68,7 @@ function getBounds(collections) {
     return undefined
   }
 
-  return [
-    [minX, minY],
-    [maxX, maxY]
-  ]
+  return [minX, minY, maxX, maxY]
 }
 
 /**

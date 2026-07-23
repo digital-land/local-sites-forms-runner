@@ -1,0 +1,105 @@
+{# Overrides the forms-engine summary view (same filename shadows it via the
+   plugin's nunjucks search paths). Changes from the engine version: the submit
+   button reads "Continue" and a JS-enabled Print button is added. #}
+{% extends baseLayoutPath %}
+
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "partials/components.html" import componentList with context %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if previewMode %}
+        {% include "partials/preview-banner.html" %}
+      {% endif %}
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: checkErrorTemplates(errors)
+        }) }}
+      {% endif %}
+
+      {% if hasMissingNotificationEmail %}
+        {% include "partials/warn-missing-notification-email.html" %}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">
+        {{ pageTitle }}
+      </h1>
+
+      {% for section in checkAnswers %}
+        {% if section.title.text %}
+          <h2 class="govuk-heading-m">
+            {{ section.title.text }}
+          </h2>
+          {{ govukSummaryList(section.summaryList) }}
+        {% else %}
+          <div class="{% if not loop.first %}govuk-!-margin-top-9 govuk-!-padding-top-4{% endif %}">
+            {{ govukSummaryList(section.summaryList) }}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <form method="post" action="#" novalidate>
+        <input type="hidden" name="crumb" value="{{ crumb }}">
+
+        {% block customPageContent %}{% endblock %}
+
+        {{ componentList(components) }}
+
+        {% if declaration %}
+          <h2 class="govuk-heading-m" id="declaration">Declaration</h2>
+          <div class="govuk-body">
+          {{ declaration | safe }}
+          </div>
+        {% endif %}
+
+        <div class="govuk-button-group">
+          {# The prevent-multiple-clicks CSS class wires up to debounce-click.js to disable the button for 10s. #}
+          {{ govukButton({
+            text: "Continue",
+            classes: "prevent-multiple-clicks",
+            name: "action",
+            value: "send",
+            preventDoubleClick: false
+          }) }}
+
+          {# Shown by application.js only when JS is available; printing needs it. #}
+          {{ govukButton({
+            text: "Print this page",
+            classes: "govuk-button--secondary",
+            type: "button",
+            attributes: { "data-print-page": "", hidden: true }
+          }) }}
+
+          {% if allowSaveAndExit %}
+            {{ govukButton({
+              text: "Save and exit",
+              classes: "govuk-button--secondary",
+              name: "action",
+              value: "save-and-exit",
+              preventDoubleClick: true
+            }) }}
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if config.cdpEnvironment == 'local' and context | length and not context.isForceAccess %}
+    {% include "partials/debug.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% if siteGeoJSON %}
+    <script type="application/json" id="summary-site-geojson" nonce="{{ cspNonce }}">{{ siteGeoJSON | dump | safe }}</script>
+    <script type="module" nonce="{{ cspNonce }}" src="{{ getAssetPath('summary-map.js') }}"></script>
+  {% endif %}
+{% endblock %}
