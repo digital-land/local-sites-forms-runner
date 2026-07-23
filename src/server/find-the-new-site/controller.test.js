@@ -9,6 +9,14 @@ import {
 jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
   saveUserAnswers: jest.fn()
 }))
+// The manual address step best-effort geocodes the typed postcode. Mock the
+// Ordnance Survey service so no real HTTP fires (it hangs to a timeout in CI
+// where there is no network egress).
+jest.mock('~/src/server/common/services/ordnance-survey-service.js', () => ({
+  search: jest.fn().mockResolvedValue([]),
+  searchByUPRN: jest.fn().mockResolvedValue([]),
+  searchByPostcode: jest.fn().mockResolvedValue([])
+}))
 
 describe('#FindTheNewSiteController', () => {
   /** @type {import('@hapi/hapi').Server} */

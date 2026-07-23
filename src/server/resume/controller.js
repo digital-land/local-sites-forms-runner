@@ -155,7 +155,10 @@ export const resumeSubmitController = {
       request.yar.clear(SESSION_KEY)
       request.yar.set('pendingFormState', doc.formState)
       request.yar.set('pendingReturnUrl', doc.returnUrl ?? '/call-for-sites')
-      return h.redirect(`/call-for-sites/resume/success?token=${token}`)
+      // The success page reads its state from the session (pendingReturnUrl),
+      // not the query, so redirect to a constant path — no user input reaches
+      // the redirect target.
+      return h.redirect('/call-for-sites/resume/success')
     }
 
     const newInvalidAttempts = (doc.invalidAttempts ?? 0) + 1
@@ -185,7 +188,7 @@ export const resumeSubmitController = {
 }
 
 /**
- * GET /call-for-sites/resume/success?token=
+ * GET /call-for-sites/resume/success
  * @satisfies {Partial<ServerRoute>}
  */
 export const welcomeBackController = {

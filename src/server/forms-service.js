@@ -105,8 +105,20 @@ const outputService = {
     } else {
       try {
         // Persist only answers from relevant pages so values orphaned by
-        // abandoned conditional branches are excluded from the final output
-        await saveUserAnswers(context.referenceNumber, relevantState)
+        // abandoned conditional branches are excluded from the final output.
+        // The constraints sub-flow stores its answers in custom state keys
+        // rather than components, so relevantState never picks them up — merge
+        // them in explicitly while that branch is live.
+        const constraintState = state.constraintsPresent
+          ? {
+              constraintsFound: state.constraintsFound ?? [],
+              constraintMitigation: state.constraintMitigation ?? {}
+            }
+          : {}
+        await saveUserAnswers(context.referenceNumber, {
+          ...relevantState,
+          ...constraintState
+        })
         logger.info(
           `Saved usersAnswers to MongoDB document _id=${context.referenceNumber}`
         )

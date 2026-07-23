@@ -56,3 +56,40 @@ $borchester-off-white: #FAF1E6;
 .govuk-footer__copyright-logo::before {
   display: none;
 }
+// Mini map on the check-your-answers page: a non-interactive thumbnail of the
+// drawn site boundary. Library controls/panels are hidden (the OS attribution
+// and logo are kept — required by the OS licence); a PNG snapshot stands in
+// for the WebGL canvas when printing.
+.app-summary-map {
+  margin-top: 10px;
+  max-width: 100%;
+
+  .im-c-control,
+  .im-c-panel,
+  .im-c-map-button,
+  .im-c-button-wrapper,
+  .im-c-actions,
+  .im-c-cross-hair {
+    display: none;
+  }
+}
+
+.app-summary-map__print {
+  display: none;
+}
+
+@media print {
+  .app-summary-map__canvas {
+    display: none;
+  }
+
+  .app-summary-map__print[src] {
+    display: block;
+    width: 100%;
+  }
+
+  // Action buttons are meaningless on paper.
+  .govuk-button-group {
+    display: none;
+  }
+}

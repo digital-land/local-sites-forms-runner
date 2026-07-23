@@ -36,6 +36,9 @@ export default {
     },
     constraints: {
       import: ['./javascripts/constraints-map.js']
+    },
+    'summary-map': {
+      import: ['./javascripts/summary-map.js']
     }
   },
   experiments: {
