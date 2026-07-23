@@ -1,0 +1,76 @@
+import definition from '~/src/server/forms/call-for-sites.json' with { type: 'json' }
+
+function allComponents() {
+  return (definition.pages ?? []).flatMap((page) => page.components ?? [])
+}
+
+const PHONE_FIELD_NAMES = ['theirPhone', 'phoneNumber']
+
+const phoneFields = allComponents().filter((c) =>
+  PHONE_FIELD_NAMES.includes(c.name)
+)
+
+describe('call-for-sites phone number fields', () => {
+  test('both phone fields exist', () => {
+    expect(phoneFields.map((f) => f.name).sort()).toEqual(
+      [...PHONE_FIELD_NAMES].sort()
+    )
+  })
+
+  test.each(phoneFields.map((f) => [f.name, f]))(
+    '%s is a TextField with a regex, tel autocomplete and custom messages',
+    (_name, field) => {
+      expect(field.type).toBe('TextField')
+      expect(field.schema.regex).toBeTruthy()
+      expect(field.options.required).toBe(true)
+      expect(field.options.autocomplete).toBe('tel')
+      expect(field.options.customValidationMessages['string.empty']).toBe(
+        'Enter a phone number'
+      )
+      expect(field.options.customValidationMessages['any.required']).toBe(
+        'Enter a phone number'
+      )
+      expect(
+        field.options.customValidationMessages['string.pattern.base']
+      ).toEqual(expect.stringContaining('Enter a phone number in the correct'))
+    }
+  )
+
+  test('the validation pattern is applied consistently across all phone fields', () => {
+    const patterns = new Set(phoneFields.map((f) => f.schema.regex))
+    expect(patterns.size).toBe(1)
+  })
+
+  describe('validation pattern', () => {
+    const pattern = new RegExp(phoneFields[0].schema.regex)
+
+    const valid = [
+      '07123 456789',
+      '020 7946 0000',
+      '+44 7123 456789',
+      '+44 (0)20 7946 0000',
+      '01234567890',
+      '(01234) 567890',
+      '0113-496-0000'
+    ]
+
+    const invalid = [
+      ['blank', ''],
+      ['letters', '07123 45678a'],
+      ['fully alphabetic', 'not a number'],
+      ['too few digits (9)', '012345678'],
+      ['too many digits (16)', '0123456789012345'],
+      ['more than one plus', '++44 7123 456789'],
+      ['plus not at the start', '44 +7123 456789'],
+      ['unsupported symbol', '07123#456789']
+    ]
+
+    test.each(valid)('accepts %s', (value) => {
+      expect(pattern.test(value)).toBe(true)
+    })
+
+    test.each(invalid)('rejects %s', (_label, value) => {
+      expect(pattern.test(value)).toBe(false)
+    })
+  })
+})
