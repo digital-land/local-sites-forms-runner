@@ -19,6 +19,28 @@ const callForSitesResolvedDefinition = JSON.parse(
   )
 )
 
+let yearlyDefinitionCache = null
+
+function resolveForCurrentYear() {
+  const year = new Date().getFullYear()
+  if (yearlyDefinitionCache?.year !== year) {
+    const definition = structuredClone(callForSitesResolvedDefinition)
+    for (const page of definition.pages) {
+      for (const component of page.components ?? []) {
+        if (component.options?.earliestMonthYear !== undefined) {
+          component.options.earliestMonthYear = year
+        }
+      }
+    }
+    yearlyDefinitionCache = {
+      year,
+      definition,
+      updatedAt: new Date(year, 0, 1)
+    }
+  }
+  return yearlyDefinitionCache
+}
+
 // Form metadata
 const now = new Date()
 const user = { id: 'example-user', displayName: 'Example user' }
@@ -44,12 +66,20 @@ const callForSitesMetadata = {
   live: author
 }
 
+function currentCallForSitesMetadata() {
+  const { updatedAt } = resolveForCurrentYear()
+  return {
+    ...callForSitesMetadata,
+    live: { ...author, updatedAt }
+  }
+}
+
 const formsService = {
   getFormMetadata: function (slug) {
     console.log('Getting form metadata for slug:', slug)
     switch (slug) {
       case callForSitesMetadata.slug:
-        return Promise.resolve(callForSitesMetadata)
+        return Promise.resolve(currentCallForSitesMetadata())
       default:
         return Promise.reject(Boom.notFound())
     }
@@ -58,7 +88,7 @@ const formsService = {
     console.log('Getting form metadata for id:', id)
     switch (id) {
       case callForSitesMetadata.id:
-        return Promise.resolve(callForSitesMetadata)
+        return Promise.resolve(currentCallForSitesMetadata())
       default:
         return Promise.reject(Boom.notFound())
     }
@@ -67,7 +97,7 @@ const formsService = {
   getFormDefinition: function (id, /** @type {FormStatus} */ _state) {
     switch (id) {
       case callForSitesMetadata.id:
-        return Promise.resolve(callForSitesResolvedDefinition)
+        return Promise.resolve(resolveForCurrentYear().definition)
       default:
         return Promise.reject(Boom.notFound())
     }

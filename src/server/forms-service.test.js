@@ -61,6 +61,56 @@ describe('formsService', () => {
     })
   })
 
+  describe('earliestMonthYear tracking', () => {
+    afterEach(() => {
+      jest.useRealTimers()
+    })
+
+    const monthYearComponents = (definition) =>
+      definition.pages
+        .flatMap((p) => p.components ?? [])
+        .filter((c) => c.options?.earliestMonthYear !== undefined)
+
+    test('earliestMonthYear is set to the current year', async () => {
+      const definition = await formsService.getFormDefinition(VALID_ID)
+      const components = monthYearComponents(definition)
+      expect(components.length).toBeGreaterThan(0)
+      for (const component of components) {
+        expect(component.options.earliestMonthYear).toBe(
+          new Date().getFullYear()
+        )
+      }
+    })
+
+    test('definition is rebuilt when the year rolls over', async () => {
+      jest.useFakeTimers({ doNotFake: ['nextTick'] })
+
+      jest.setSystemTime(new Date('2030-12-31T23:00:00Z'))
+      const before = await formsService.getFormDefinition(VALID_ID)
+      for (const component of monthYearComponents(before)) {
+        expect(component.options.earliestMonthYear).toBe(2030)
+      }
+
+      jest.setSystemTime(new Date('2031-01-01T01:00:00Z'))
+      const after = await formsService.getFormDefinition(VALID_ID)
+      for (const component of monthYearComponents(after)) {
+        expect(component.options.earliestMonthYear).toBe(2031)
+      }
+    })
+
+    test('metadata updatedAt changes with the year so the engine model cache invalidates', async () => {
+      jest.useFakeTimers({ doNotFake: ['nextTick'] })
+
+      jest.setSystemTime(new Date('2030-06-01T00:00:00Z'))
+      const before = await formsService.getFormMetadata(VALID_SLUG)
+
+      jest.setSystemTime(new Date('2031-06-01T00:00:00Z'))
+      const after = await formsService.getFormMetadata(VALID_SLUG)
+
+      expect(after.live.updatedAt).not.toEqual(before.live.updatedAt)
+    })
+  })
+
   describe('site boundary / address-lookup flow', () => {
     /** @type {Awaited<ReturnType<typeof formsService.getFormDefinition>>} */
     let definition
