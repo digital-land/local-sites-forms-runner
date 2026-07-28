@@ -943,13 +943,13 @@
       "title": "When do you expect the site to be ready for development?",
       "components": [
         {
-          "type": "DatePartsField",
+          "type": "MonthYearField",
           "name": "siteReadyForDevelopment",
           "title": "When do you expect the site to be ready for development?",
           "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
-            "maxDaysInPast": 0
+            "earliestMonthYear": 2026
           },
           "schema": {},
           "id": "5664fd9b-1eb1-4cad-4ae2-747f4a761313"
@@ -962,13 +962,13 @@
       "title": "When do you expect the first units to be ready on site?",
       "components": [
         {
-          "type": "DatePartsField",
+          "type": "MonthYearField",
           "name": "firstUnitsReadyOnSite",
           "title": "When do you expect the first units to be ready on site?",
           "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
-            "maxDaysInPast": 0
+            "earliestMonthYear": 2026
           },
           "schema": {},
           "id": "5664fd9b-1eb1-4cad-4ae2-747f4a761413"
@@ -981,13 +981,13 @@
       "title": "When do you expect the development to be finished?",
       "components": [
         {
-          "type": "DatePartsField",
+          "type": "MonthYearField",
           "name": "siteDevelopmentComplete",
           "title": "When do you expect the development to be finished?",
           "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
-            "maxDaysInPast": 0
+            "earliestMonthYear": 2026
           },
           "schema": {},
           "id": "5643fd9b-1eb1-4cad-4ae2-747f4a761313"
