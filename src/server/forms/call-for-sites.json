@@ -157,15 +157,24 @@
           "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
         },
         {
-          "type": "TelephoneNumberField",
+          "type": "TextField",
           "name": "theirPhone",
           "title": "Phone number",
           "hint": "",
           "shortDescription": "Telephone number",
           "options": {
-            "required": true
+            "required": true,
+            "autocomplete": "tel",
+            "classes": "govuk-input--width-20",
+            "customValidationMessages": {
+              "string.empty": "Enter a phone number",
+              "any.required": "Enter a phone number",
+              "string.pattern.base": "Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789"
+            }
           },
-          "schema": {},
+          "schema": {
+            "regex": "^\\+?[\\s()-]{0,4}\\d(?:[\\s()-]{0,4}\\d){9,14}[\\s()-]{0,4}$"
+          },
           "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
         },
         {
@@ -305,15 +314,24 @@
           "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
         },
         {
-          "type": "TelephoneNumberField",
+          "type": "TextField",
           "name": "phoneNumber",
           "title": "Phone number",
           "hint": "",
           "shortDescription": "Telephone number",
           "options": {
-            "required": true
+            "required": true,
+            "autocomplete": "tel",
+            "classes": "govuk-input--width-20",
+            "customValidationMessages": {
+              "string.empty": "Enter a phone number",
+              "any.required": "Enter a phone number",
+              "string.pattern.base": "Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789"
+            }
           },
-          "schema": {},
+          "schema": {
+            "regex": "^\\+?[\\s()-]{0,4}\\d(?:[\\s()-]{0,4}\\d){9,14}[\\s()-]{0,4}$"
+          },
           "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
         },
         {
@@ -386,9 +404,7 @@
           "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
           "options": {
             "required": true,
-            "geometryTypes": [
-              "shape"
-            ]
+            "geometryTypes": ["shape"]
           },
           "schema": {
             "max": 1
