@@ -137,18 +137,6 @@ export const config = convict({
     default: 'ORDNANCE_SURVEY_API_SECRET',
     env: 'ORDNANCE_SURVEY_API_SECRET'
   },
-  googleAnalyticsMeasurementId: {
-    doc: 'Google Analytics measurement ID',
-    format: String,
-    default: '',
-    env: 'GOOGLE_ANALYTICS_MEASUREMENT_ID'
-  },
-  googleTagManagerId: {
-    doc: 'Google Tag Manager container ID',
-    format: String,
-    default: '',
-    env: 'GOOGLE_TAG_MANAGER_ID'
-  },
   lpa: {
     name: {
       doc: 'Local Planning Authority name',

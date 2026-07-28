@@ -32,8 +32,6 @@ export function context() {
     serviceUrl: '/',
     phase: config.get('phase'),
     feedbackEmail: config.get('feedbackEmail'),
-    googleAnalyticsMeasurementId: config.get('googleAnalyticsMeasurementId'),
-    googleTagManagerId: config.get('googleTagManagerId'),
     breadcrumbs: [],
     navigation: [],
 
