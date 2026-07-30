@@ -78,11 +78,11 @@
     },
     {
       "path": "/explain-their-connection",
-      "title": "Please explain their connection to the site",
+      "title": "Tell us what their connection to the site is",
       "components": [
         {
           "type": "MultilineTextField",
-          "title": "Please explain their connection to the site",
+          "title": "Tell us what their connection to the site is",
           "name": "explainTheirConnection",
           "hint": "",
           "options": {
