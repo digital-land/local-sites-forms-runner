@@ -257,13 +257,13 @@
     },
     {
       "path": "/your-contact-details",
-      "title": "Your contact details",
+      "title": "Enter your contact details",
       "components": [
         {
           "type": "Html",
           "name": "moreInfo",
           "title": "More information",
-          "content": "<div class=\"govuk-hint\">Your contact details will not be shared with anyone else or published. We will use this information as our main contact for this site</div>",
+          "content": "<div class=\"govuk-hint\">We will not share or publish your contact details. We will use this information as our contact for this site.</div>",
           "options": {},
           "schema": {},
           "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
