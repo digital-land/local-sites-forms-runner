@@ -100,13 +100,13 @@
     },
     {
       "path": "/their-contact-details",
-      "title": "Their contact details",
+      "title": "Enter their contact details",
       "components": [
         {
           "type": "Html",
           "name": "moreInfo",
           "title": "More information",
-          "content": "<div class=\"govuk-hint\">Their contact details will not be shared with anyone else or published</div>",
+          "content": "<div class=\"govuk-hint\">We will not share or publish their contact details.</div>",
           "options": {},
           "schema": {},
           "id": "5325fa9b-1eb9-4cdd-8ae2-737f8e711364"
