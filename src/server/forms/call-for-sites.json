@@ -351,15 +351,15 @@
     },
     {
       "path": "/how-do-you-want-to-select-your-site-boundary",
-      "title": "How do you want to select your site boundary?",
+      "title": "How do you want to find the site?",
       "controller": "BoundarySelectController",
       "components": [
         {
           "type": "RadiosField",
-          "title": "How do you want to select your site boundary?",
+          "title": "How do you want to find the site?",
           "name": "boundarySelect",
           "shortDescription": "Site boundary selection method",
-          "hint": "",
+          "hint": "If the site does not have an address, you can find it on a map.",
           "options": {
             "required": true
           },
@@ -1406,14 +1406,14 @@
       "type": "string",
       "items": [
         {
-          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820001",
-          "text": "Draw on a map",
-          "value": "Draw on a map"
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820002",
+          "text": "Enter a postcode",
+          "value": "Enter a postcode"
         },
         {
-          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820002",
-          "text": "Find an address",
-          "value": "Find an address"
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820001",
+          "text": "Find on a map",
+          "value": "Find on a map"
         }
       ],
       "id": "b1e63a6f-f107-4bb0-8bb1-a64331820000"
