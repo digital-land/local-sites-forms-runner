@@ -215,11 +215,11 @@
     },
     {
       "path": "/connection-to-site",
-      "title": "What is your connection to the site?",
+      "title": "What is your main connection to the site?",
       "components": [
         {
           "type": "RadiosField",
-          "title": "What is your connection to the site?",
+          "title": "What is your main connection to the site?",
           "name": "DyfjCS",
           "shortDescription": "Connection to site",
           "hint": "",
@@ -1092,6 +1092,11 @@
           "value": "Developer"
         },
         {
+          "id": "852f3c31-66a0-47b5-9351-ee1af8571bc2",
+          "text": "Land agent",
+          "value": "Land agent"
+        },
+        {
           "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
           "text": "Land owner",
           "value": "Land owner"
@@ -1109,8 +1114,7 @@
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
           "text": "Other",
-          "value": "Other",
-          "description": "On the next page you will be given the opportunity to explain your connection"
+          "value": "Other"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a1"
