@@ -36,11 +36,11 @@
     },
     {
       "path": "/submitting-yourself",
-      "title": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
+      "title": "What type of person or organisation are you submitting this site on behalf of?",
       "components": [
         {
           "type": "RadiosField",
-          "title": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
+          "title": "What type of person or organisation are you submitting this site on behalf of?",
           "name": "DyfjJC",
           "shortDescription": "Type of person",
           "hint": "",
@@ -195,11 +195,11 @@
     },
     {
       "path": "/describes-you",
-      "title": "Which of the following best describes you (or your organisation)?",
+      "title": "Which best describes you or your organisation?",
       "components": [
         {
           "type": "RadiosField",
-          "title": "Which of the following best describes you (or your organisation)?",
+          "title": "Which best describes you or your organisation?",
           "name": "describesYou",
           "shortDescription": "Type of submitter",
           "hint": "",
@@ -1044,9 +1044,9 @@
       "type": "string",
       "items": [
         {
-          "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
-          "text": "Private individual",
-          "value": "Private individual"
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448023",
+          "text": "Charity",
+          "value": "Charity"
         },
         {
           "id": "84193154-ead8-4be9-aed2-0309ce1a3360",
@@ -1054,19 +1054,19 @@
           "value": "Company"
         },
         {
-          "id": "3fd4a42f-dd9c-4507-b773-ede566448023",
-          "text": "Charity",
-          "value": "Charity"
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
+          "text": "Parish or community council",
+          "value": "Parish or community council"
+        },
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
+          "text": "Private individual",
+          "value": "Private individual"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175295",
           "text": "Public sector organisation",
           "value": "Public sector organisation"
-        },
-        {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
-          "text": "Parish or community council",
-          "value": "Parish or community council"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a0"
