@@ -235,12 +235,12 @@
     },
     {
       "path": "/other-site-connection",
-      "title": "Please explain your connection to the site",
+      "title": "Tell us what your connection to the site is",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "otherSiteConnection",
-          "title": "Please explain your connection to the site",
+          "title": "Tell us what your connection to the site is",
           "hint": "",
           "options": {
             "required": true,
