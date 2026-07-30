@@ -14,7 +14,7 @@
           "type": "Html",
           "name": "onBehalfSupportingText",
           "title": "Supporting text",
-          "content": "<p class=\"govuk-hint\">Answer 'No' if you are submitting this site on behalf of your employer.</p>\n<details class=\"govuk-details\" data-module=\"govuk-details\">\n  <summary class=\"govuk-details__summary\">\n    <span class=\"govuk-details__summary-text\">More information</span>\n  </summary>\n  <div class=\"govuk-details__text\">We'll use this information to make sure we ask you for the correct information</div>\n</details>",
+          "content": "<p class=\"govuk-hint\">Select no if you are submitting this site on behalf of your employer.</p>",
           "options": {},
           "schema": {},
           "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711365"
