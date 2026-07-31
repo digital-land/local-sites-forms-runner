@@ -921,7 +921,7 @@
           "type": "YesNoField",
           "name": "hasTheSiteBeenMarketed",
           "title": "Has the site been marketed?",
-          "hint": "",
+          "hint": "For example, if the site is for sale.",
           "options": {
             "required": true,
             "classes": ""
