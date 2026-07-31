@@ -673,13 +673,13 @@
     },
     {
       "path": "/how-many-jobs-will-this-create",
-      "title": "How many jobs will this site create?",
+      "title": "How many permanent jobs will this site create?",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "jobsCreated",
-          "title": "How many jobs will this site create?",
-          "hint": "State how many permanent jobs the site will create when completed.",
+          "title": "How many permanent jobs will this site create?",
+          "hint": "",
           "options": {
             "required": true,
             "customValidationMessage": "Enter how many jobs will be created"
