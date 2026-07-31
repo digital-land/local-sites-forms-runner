@@ -47,7 +47,7 @@ describe('#AddressLookupController', () => {
   test.each([
     [[], 'none', 'No address found'],
     [[ADDR], 'confirm', 'Confirm address'],
-    [[ADDR, ADDR2], 'select', 'Find the site']
+    [[ADDR, ADDR2], 'select', 'Select an address']
   ])(
     'postcode search with %j addresses branches to step=%s',
     async (addresses, step, title) => {
