@@ -934,12 +934,12 @@
     },
     {
       "path": "/how-has-the-site-been-marketed",
-      "title": "Provide details of how the site has been marketed",
+      "title": "Tell us how the site has been marketed",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "howHasTheSiteBeenMarketed",
-          "title": "Provide details of how the site has been marketed",
+          "title": "Tell us how the site has been marketed",
           "hint": "",
           "options": {
             "required": true,
