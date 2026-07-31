@@ -893,12 +893,12 @@
     },
     {
       "path": "/provide-details-of-constraints",
-      "title": "Provide details of the constraints",
+      "title": "Tell us about these constraints",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "provideDetailsOfConstraints",
-          "title": "Provide details of the constraints",
+          "title": "Tell us about these constraints",
           "hint": "",
           "options": {
             "required": true,
