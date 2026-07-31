@@ -52,7 +52,7 @@ export class AddressLookupController extends QuestionPageController {
       case STEPS.select:
         return {
           ...base,
-          pageTitle: 'Find the site',
+          pageTitle: 'Select an address',
           backLink: { href: detailsHref },
           postcode: journey.postcode,
           addressCount: addresses.length,

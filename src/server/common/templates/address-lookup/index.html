@@ -64,7 +64,7 @@
         <form method="post" action="?step=select" novalidate>
           <input type="hidden" name="crumb" value="{{ crumb }}">
           <input type="hidden" name="step" value="select">
-          {% set addressItems = [{ text: "Select an address", value: "" }] %}
+          {% set addressItems = [{ text: addressCount ~ " addresses found", value: "" }] %}
           {% for address in addresses %}
             {% set addressItems = (addressItems.push({ text: address.formatted, value: address.uprn, selected: address.uprn == selectedUprn }), addressItems) %}
           {% endfor %}
@@ -75,9 +75,11 @@
             items: addressItems,
             errorMessage: fieldErrors.uprn
           }) }}
+          <p class="govuk-body">
+            <a class="govuk-link" href="{{ manualHref }}">Enter address manually</a>
+          </p>
           <div class="govuk-button-group">
             {{ govukButton({ text: "Use this address", preventDoubleClick: true }) }}
-            <span class="govuk-body">or <a class="govuk-link" href="{{ manualHref }}">enter address manually</a></span>
           </div>
           {% if allowSaveAndExit %}
             <div class="govuk-button-group">
