@@ -1013,13 +1013,13 @@
     },
     {
       "path": "/additional-comments",
-      "title": "Provide any additional comments you want to make about the site",
+      "title": "Add any other comments about the site",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "additionalComments",
-          "title": "Provide any additional comments you want to make about the site",
-          "hint": "Tell us if there's anything else you'd like us to know about this site, and the use or uses you have suggested for it.",
+          "title": "Add any other comments about the site",
+          "hint": "",
           "options": {
             "required": false
           },
