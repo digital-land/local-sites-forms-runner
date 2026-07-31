@@ -1222,11 +1222,6 @@
           "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
           "text": "No",
           "value": "No"
-        },
-        {
-          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
-          "text": "New access will be provided",
-          "value": "New access will be provided"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c1"
@@ -1801,17 +1796,9 @@
           "operator": "is",
           "value": "No",
           "type": "StringValue"
-        },
-        {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318241ff",
-          "componentId": "5315fd9b-1eb9-4cad-8ae2-737f4a761313",
-          "operator": "is",
-          "value": "New access will be provided",
-          "type": "StringValue"
         }
       ],
-      "coordinator": "or",
-      "displayName": "No existing vehicle access or new access to be provided",
+      "displayName": "No existing vehicle access",
       "id": "6696addd-8827-4a71-9241-69679c7bf210"
     }
   ],
