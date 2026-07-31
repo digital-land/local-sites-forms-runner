@@ -764,13 +764,13 @@
     },
     {
       "path": "/any-site-access-issues",
-      "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
+      "title": "Are there any access issues with the site?",
       "components": [
         {
           "type": "YesNoField",
           "name": "anySiteAccessIssues",
-          "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
-          "hint": "",
+          "title": "Are there any access issues with the site?",
+          "hint": "For example, if there is a reliance on land owned by another party.",
           "options": {
             "required": true,
             "classes": ""
