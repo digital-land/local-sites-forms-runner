@@ -1,7 +1,7 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
 /**
- * "Explain what these constraints are and how you plan to deal with them" page.
+ * "Tell us about the other constraints and how you will mitigate them" page.
  *
  * Reached from /no-constraints when the user answered Yes. After submitting the
  * explanation the user proceeds to /what-is-site-currently-used-for.

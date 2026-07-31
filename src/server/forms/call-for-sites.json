@@ -520,13 +520,13 @@
     },
     {
       "path": "/explain-constraints",
-      "title": "Explain what these constraints are and how you plan to deal with them",
+      "title": "Tell us about the other constraints and how you will mitigate them",
       "controller": "ExplainConstraintsController",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "explainConstraints",
-          "title": "Explain what these constraints are and how you plan to deal with them",
+          "title": "Tell us about the other constraints and how you will mitigate them",
           "hint": "",
           "options": {
             "required": true,
