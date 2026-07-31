@@ -880,7 +880,7 @@
           "type": "CheckboxesField",
           "name": "anyOfTheseConstraintsApply",
           "title": "Does the site have any of these constraints?",
-          "hint": "",
+          "hint": "Select all that apply",
           "list": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
           "options": {
             "required": false
@@ -1379,17 +1379,17 @@
       "items": [
         {
           "id": "a0579725-d87d-4da5-9e17-3ce001c0e168",
-          "text": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?",
+          "text": "Noise pollution from neighbouring properties",
           "value": "noise"
         },
         {
           "id": "81193154-ead8-4be9-aed2-0309ce1a3361",
-          "text": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?",
+          "text": "Legal restriction, disputes or contractual issues",
           "value": "legal"
         },
         {
           "id": "3fd4a32f-dd9c-4507-b773-ede566448022",
-          "text": "The site cannot be connected to existing utilities, for example sewers, electricity, gas and broadband",
+          "text": "Cannot be connected to existing utilities",
           "value": "utility"
         }
       ],
