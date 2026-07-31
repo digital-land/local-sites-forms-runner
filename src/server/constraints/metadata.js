@@ -56,6 +56,24 @@ export function getConstraintMeta(slug) {
 }
 
 /**
+ * Display name for a constraint type, e.g. 'green-belt' -> 'Green belt',
+ * 'flood-risk-zone:3b' -> 'Flood Zone 3b'. Composite slugs use the level label
+ * from constraints-metadata.json when one exists.
+ * @param {string} slug
+ */
+export function getConstraintTypeName(slug) {
+  const sep = slug.indexOf(':')
+  const base = sep === -1 ? slug : slug.slice(0, sep)
+  const level = sep === -1 ? undefined : slug.slice(sep + 1)
+  const meta = constraints[base]
+
+  if (level) {
+    return meta?.levelLabels?.[level] ?? `${humaniseSlug(base)} ${level}`
+  }
+  return humaniseSlug(base)
+}
+
+/**
  * The dataset slugs queried from planning.data.gov.uk — the single source of
  * truth is constraints-metadata.json (keys of `constraints`).
  * @returns {string[]}
