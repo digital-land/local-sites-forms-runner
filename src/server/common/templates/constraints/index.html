@@ -19,9 +19,9 @@
         }) }}
       {% endif %}
 
-      <h1 class="govuk-heading-m">Potential site constraints</h1>
-      <div class="govuk-hint">
-        Planning constraints might limit how you can develop or use the site
+      <h1 class="govuk-heading-l">Potential site constraints</h1>
+      <div class="govuk-hint  govuk-!-font-size-22">
+        Planning constraints might limit how you can develop or use the site.
       </div>
 
       <div class="govuk-warning-text">
@@ -32,9 +32,11 @@
         </strong>
       </div>
 
-      <h2 class="govuk-heading-s">Constraints retrieved from www.planning.data.gov.uk that intersect your site boundary</h2>
+      <p class="govuk-body">We identify potential constraints by checking your site with the <a class="govuk-link" href="https://www.planning.data.gov.uk" target="_blank" rel="noopener noreferrer">Planning Data Platform (link opens in new tab)</a>.</p>
 
       <div id="constraints-map" class="map-container" style="height: 400px; margin-bottom: 20px;"></div>
+
+      <h2 class="govuk-heading-s">Check potential constraints</h2>
 
       <script type="application/json" id="constraints-geojson" nonce="{{ cspNonce }}">{{ data.payload | dump | safe }}</script>
       <script type="application/json" id="site-geojson" nonce="{{ cspNonce }}">{{ data.siteGeoJSON | dump | safe }}</script>

@@ -1,5 +1,6 @@
 import {
   getConstraintMeta,
+  getConstraintTypeName,
   getDatasetSlugs,
   isKnownConstraintSlug
 } from '~/src/server/constraints/metadata.js'
@@ -45,6 +46,25 @@ describe('getConstraintMeta', () => {
       'A some unknown thing constraint may apply to your site'
     )
     expect(meta.valueField).toBe('name')
+  })
+})
+
+describe('getConstraintTypeName', () => {
+  test('humanises a base slug', () => {
+    expect(getConstraintTypeName('green-belt')).toBe('Green belt')
+    expect(getConstraintTypeName('special-area-of-conservation')).toBe(
+      'Special area of conservation'
+    )
+  })
+
+  test('uses the level label for a composite slug', () => {
+    expect(getConstraintTypeName('flood-risk-zone:3b')).toBe('Flood Zone 3b')
+  })
+
+  test('falls back to humanised base plus level when the level is unknown', () => {
+    expect(getConstraintTypeName('flood-risk-zone:99')).toBe(
+      'Flood risk zone 99'
+    )
   })
 })
 

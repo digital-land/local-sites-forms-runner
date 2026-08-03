@@ -87,11 +87,11 @@ export async function walkToChoice(agent) {
   })
 }
 
-/** Walk through the choice page choosing "Find an address" → /find-an-address. */
+/** Walk through the choice page choosing "Enter a postcode" → /find-an-address. */
 export async function walkToFindAnAddress(agent) {
   await walkToChoice(agent)
   await submit(agent, '/how-do-you-want-to-select-your-site-boundary', {
-    boundarySelect: 'Find an address'
+    boundarySelect: 'Enter a postcode'
   })
 }
 
@@ -153,13 +153,13 @@ export function drawBoundary(agent, features) {
 }
 
 /**
- * Walk to the constraints list: choice → "Draw on a map" → draw a boundary,
+ * Walk to the constraints list: choice → "Find on a map" → draw a boundary,
  * leaving the agent on /which-constraints-apply.
  */
 export async function walkToConstraints(agent, features = SITE_BOUNDARY) {
   await walkToChoice(agent)
   await submit(agent, '/how-do-you-want-to-select-your-site-boundary', {
-    boundarySelect: 'Draw on a map'
+    boundarySelect: 'Find on a map'
   })
   return drawBoundary(agent, features)
 }

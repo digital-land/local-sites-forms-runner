@@ -144,8 +144,8 @@ describe('formsService', () => {
       const list = definition.lists.find((l) => l.name === 'boundarySelect')
       expect(list).toBeDefined()
       expect(list.items.map((i) => i.value)).toEqual([
-        'Draw on a map',
-        'Find an address'
+        'Enter a postcode',
+        'Find on a map'
       ])
     })
 

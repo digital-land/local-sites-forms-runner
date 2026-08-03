@@ -96,7 +96,7 @@ describe('Application sent confirmation page', () => {
       agent,
       '/how-do-you-want-to-select-your-site-boundary',
       {
-        boundarySelect: 'Draw on a map',
+        boundarySelect: 'Find on a map',
         action: 'save-and-exit'
       }
     )

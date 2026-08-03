@@ -3,7 +3,10 @@ import Wreck from '@hapi/wreck'
 
 import { config } from '~/src/config/config.js'
 import { groupByDataset } from '~/src/server/constraints/grouping.js'
-import { getDatasetSlugs } from '~/src/server/constraints/metadata.js'
+import {
+  getConstraintTypeName,
+  getDatasetSlugs
+} from '~/src/server/constraints/metadata.js'
 import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
 import { CONSTRAINTS_RETURN_KEY } from '~/src/server/find-the-new-site/controller.js'
 
@@ -108,18 +111,15 @@ function decorateGroups(groups, mitigation) {
 }
 
 /**
- * Flatten grouped constraints into one list row per individual constraint. Rows
- * of the same type share the same status and link to the same (grouped) question
- * page.
+ * One list row per constraint type (group), labelled with the type's display
+ * name rather than the individual entity names/references it contains.
  */
 function toRows(decorated) {
-  return decorated.flatMap((group) =>
-    group.names.map((name) => ({
-      name,
-      status: group.status,
-      href: group.href
-    }))
-  )
+  return decorated.map((group) => ({
+    name: getConstraintTypeName(group.slug),
+    status: group.status,
+    href: group.href
+  }))
 }
 
 function getCacheService(request) {

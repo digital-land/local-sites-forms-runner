@@ -95,8 +95,8 @@ describe('#ConstraintsPageController', () => {
     const res = await toList(agent, MULTI)
 
     expect(res.statusCode).toBe(200)
-    expect(res.payload).toContain('GB-1')
-    expect(res.payload).toContain('Old Town')
+    expect(res.payload).toContain('Green belt')
+    expect(res.payload).toContain('Conservation area')
     expect(res.payload).toContain('Incomplete')
     expect(res.payload).not.toContain('Completed')
   })
