@@ -14,7 +14,7 @@
           "type": "Html",
           "name": "onBehalfSupportingText",
           "title": "Supporting text",
-          "content": "<p class=\"govuk-hint\">Answer 'No' if you are submitting this site on behalf of your employer.</p>\n<details class=\"govuk-details\" data-module=\"govuk-details\">\n  <summary class=\"govuk-details__summary\">\n    <span class=\"govuk-details__summary-text\">More information</span>\n  </summary>\n  <div class=\"govuk-details__text\">We'll use this information to make sure we ask you for the correct information</div>\n</details>",
+          "content": "<p class=\"govuk-hint\">Select no if you are submitting this site on behalf of your employer.</p>",
           "options": {},
           "schema": {},
           "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711365"
@@ -36,11 +36,11 @@
     },
     {
       "path": "/submitting-yourself",
-      "title": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
+      "title": "What type of person or organisation are you submitting this site on behalf of?",
       "components": [
         {
           "type": "RadiosField",
-          "title": "Which of the following best describes the person (or organisation) you are submitting on behalf of?",
+          "title": "What type of person or organisation are you submitting this site on behalf of?",
           "name": "DyfjJC",
           "shortDescription": "Type of person",
           "hint": "",
@@ -78,11 +78,11 @@
     },
     {
       "path": "/explain-their-connection",
-      "title": "Please explain their connection to the site",
+      "title": "Tell us what their connection to the site is",
       "components": [
         {
           "type": "MultilineTextField",
-          "title": "Please explain their connection to the site",
+          "title": "Tell us what their connection to the site is",
           "name": "explainTheirConnection",
           "hint": "",
           "options": {
@@ -100,13 +100,13 @@
     },
     {
       "path": "/their-contact-details",
-      "title": "Their contact details",
+      "title": "Enter their contact details",
       "components": [
         {
           "type": "Html",
           "name": "moreInfo",
           "title": "More information",
-          "content": "<div class=\"govuk-hint\">Their contact details will not be shared with anyone else or published</div>",
+          "content": "<div class=\"govuk-hint\">We will not share or publish their contact details.</div>",
           "options": {},
           "schema": {},
           "id": "5325fa9b-1eb9-4cdd-8ae2-737f8e711364"
@@ -195,11 +195,11 @@
     },
     {
       "path": "/describes-you",
-      "title": "Which of the following best describes you (or your organisation)?",
+      "title": "Which best describes you or your organisation?",
       "components": [
         {
           "type": "RadiosField",
-          "title": "Which of the following best describes you (or your organisation)?",
+          "title": "Which best describes you or your organisation?",
           "name": "describesYou",
           "shortDescription": "Type of submitter",
           "hint": "",
@@ -215,11 +215,11 @@
     },
     {
       "path": "/connection-to-site",
-      "title": "What is your connection to the site?",
+      "title": "What is your main connection to the site?",
       "components": [
         {
           "type": "RadiosField",
-          "title": "What is your connection to the site?",
+          "title": "What is your main connection to the site?",
           "name": "DyfjCS",
           "shortDescription": "Connection to site",
           "hint": "",
@@ -235,12 +235,12 @@
     },
     {
       "path": "/other-site-connection",
-      "title": "Please explain your connection to the site",
+      "title": "Tell us what your connection to the site is",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "otherSiteConnection",
-          "title": "Please explain your connection to the site",
+          "title": "Tell us what your connection to the site is",
           "hint": "",
           "options": {
             "required": true,
@@ -257,13 +257,13 @@
     },
     {
       "path": "/your-contact-details",
-      "title": "Your contact details",
+      "title": "Enter your contact details",
       "components": [
         {
           "type": "Html",
           "name": "moreInfo",
           "title": "More information",
-          "content": "<div class=\"govuk-hint\">Your contact details will not be shared with anyone else or published. We will use this information as our main contact for this site</div>",
+          "content": "<div class=\"govuk-hint\">We will not share or publish your contact details. We will use this information as our contact for this site.</div>",
           "options": {},
           "schema": {},
           "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e711364"
@@ -351,15 +351,15 @@
     },
     {
       "path": "/how-do-you-want-to-select-your-site-boundary",
-      "title": "How do you want to select your site boundary?",
+      "title": "How do you want to find the site?",
       "controller": "BoundarySelectController",
       "components": [
         {
           "type": "RadiosField",
-          "title": "How do you want to select your site boundary?",
+          "title": "How do you want to find the site?",
           "name": "boundarySelect",
           "shortDescription": "Site boundary selection method",
-          "hint": "",
+          "hint": "If the site does not have an address, you can find it on a map.",
           "options": {
             "required": true
           },
@@ -520,13 +520,13 @@
     },
     {
       "path": "/explain-constraints",
-      "title": "Explain what these constraints are and how you plan to deal with them",
+      "title": "Tell us about the other constraints and how you will mitigate them",
       "controller": "ExplainConstraintsController",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "explainConstraints",
-          "title": "Explain what these constraints are and how you plan to deal with them",
+          "title": "Tell us about the other constraints and how you will mitigate them",
           "hint": "",
           "options": {
             "required": true,
@@ -673,13 +673,13 @@
     },
     {
       "path": "/how-many-jobs-will-this-create",
-      "title": "How many jobs will this site create?",
+      "title": "How many permanent jobs will this site create?",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "jobsCreated",
-          "title": "How many jobs will this site create?",
-          "hint": "State how many permanent jobs the site will create when completed.",
+          "title": "How many permanent jobs will this site create?",
+          "hint": "",
           "options": {
             "required": true,
             "customValidationMessage": "Enter how many jobs will be created"
@@ -764,13 +764,13 @@
     },
     {
       "path": "/any-site-access-issues",
-      "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
+      "title": "Are there any access issues with the site?",
       "components": [
         {
           "type": "YesNoField",
           "name": "anySiteAccessIssues",
-          "title": "Are there any access issues to the site, such as a reliance on land owned by another party?",
-          "hint": "",
+          "title": "Are there any access issues with the site?",
+          "hint": "For example, if there is a reliance on land owned by another party.",
           "options": {
             "required": true,
             "classes": ""
@@ -880,7 +880,7 @@
           "type": "CheckboxesField",
           "name": "anyOfTheseConstraintsApply",
           "title": "Does the site have any of these constraints?",
-          "hint": "",
+          "hint": "Select all that apply",
           "list": "f3cd1116-3d94-463c-92b0-3f6cac3011b0",
           "options": {
             "required": false
@@ -893,12 +893,12 @@
     },
     {
       "path": "/provide-details-of-constraints",
-      "title": "Provide details of the constraints",
+      "title": "Tell us about these constraints",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "provideDetailsOfConstraints",
-          "title": "Provide details of the constraints",
+          "title": "Tell us about these constraints",
           "hint": "",
           "options": {
             "required": true,
@@ -921,7 +921,7 @@
           "type": "YesNoField",
           "name": "hasTheSiteBeenMarketed",
           "title": "Has the site been marketed?",
-          "hint": "",
+          "hint": "For example, if the site is for sale.",
           "options": {
             "required": true,
             "classes": ""
@@ -934,12 +934,12 @@
     },
     {
       "path": "/how-has-the-site-been-marketed",
-      "title": "Provide details of how the site has been marketed",
+      "title": "Tell us how the site has been marketed",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "howHasTheSiteBeenMarketed",
-          "title": "Provide details of how the site has been marketed",
+          "title": "Tell us how the site has been marketed",
           "hint": "",
           "options": {
             "required": true,
@@ -1013,13 +1013,13 @@
     },
     {
       "path": "/additional-comments",
-      "title": "Provide any additional comments you want to make about the site",
+      "title": "Add any other comments about the site",
       "components": [
         {
           "type": "MultilineTextField",
           "name": "additionalComments",
-          "title": "Provide any additional comments you want to make about the site",
-          "hint": "Tell us if there's anything else you'd like us to know about this site, and the use or uses you have suggested for it.",
+          "title": "Add any other comments about the site",
+          "hint": "",
           "options": {
             "required": false
           },
@@ -1044,9 +1044,9 @@
       "type": "string",
       "items": [
         {
-          "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
-          "text": "Private individual",
-          "value": "Private individual"
+          "id": "3fd4a42f-dd9c-4507-b773-ede566448023",
+          "text": "Charity",
+          "value": "Charity"
         },
         {
           "id": "84193154-ead8-4be9-aed2-0309ce1a3360",
@@ -1054,19 +1054,19 @@
           "value": "Company"
         },
         {
-          "id": "3fd4a42f-dd9c-4507-b773-ede566448023",
-          "text": "Charity",
-          "value": "Charity"
+          "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
+          "text": "Parish or community council",
+          "value": "Parish or community council"
+        },
+        {
+          "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
+          "text": "Private individual",
+          "value": "Private individual"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175295",
           "text": "Public sector organisation",
           "value": "Public sector organisation"
-        },
-        {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
-          "text": "Parish or community council",
-          "value": "Parish or community council"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a0"
@@ -1092,6 +1092,11 @@
           "value": "Developer"
         },
         {
+          "id": "852f3c31-66a0-47b5-9351-ee1af8571bc2",
+          "text": "Land agent",
+          "value": "Land agent"
+        },
+        {
           "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
           "text": "Land owner",
           "value": "Land owner"
@@ -1109,8 +1114,7 @@
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
           "text": "Other",
-          "value": "Other",
-          "description": "On the next page you will be given the opportunity to explain your connection"
+          "value": "Other"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a1"
@@ -1153,8 +1157,7 @@
         {
           "id": "b794d07a-8c5b-422d-8fc1-770b8b175227",
           "text": "Other",
-          "value": "Other",
-          "description": "On the next page you will be given the opportunity to explain their connection"
+          "value": "Other"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a2"
@@ -1176,8 +1179,8 @@
         },
         {
           "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
-          "text": "Don't know",
-          "value": "Don't know"
+          "text": "I do not know",
+          "value": "I do not know"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c0"
@@ -1199,8 +1202,8 @@
         },
         {
           "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
-          "text": "Maybe",
-          "value": "Maybe"
+          "text": "I do not know",
+          "value": "I do not know"
         }
       ],
       "id": "f3cd1316-3d74-463c-92b0-3f6cac3011c0"
@@ -1219,11 +1222,6 @@
           "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
           "text": "No",
           "value": "No"
-        },
-        {
-          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
-          "text": "New access will be provided",
-          "value": "New access will be provided"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c1"
@@ -1381,17 +1379,17 @@
       "items": [
         {
           "id": "a0579725-d87d-4da5-9e17-3ce001c0e168",
-          "text": "Is there any noise pollution from neighbouring properties, such as industrial sites, that will affect the site's development?",
+          "text": "Noise pollution from neighbouring properties",
           "value": "noise"
         },
         {
           "id": "81193154-ead8-4be9-aed2-0309ce1a3361",
-          "text": "Are there any legal restrictions, disputes or contractual issues preventing the site's development?",
+          "text": "Legal restriction, disputes or contractual issues",
           "value": "legal"
         },
         {
           "id": "3fd4a32f-dd9c-4507-b773-ede566448022",
-          "text": "The site cannot be connected to existing utilities, for example sewers, electricity, gas and broadband",
+          "text": "Cannot be connected to existing utilities",
           "value": "utility"
         }
       ],
@@ -1403,14 +1401,14 @@
       "type": "string",
       "items": [
         {
-          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820001",
-          "text": "Draw on a map",
-          "value": "Draw on a map"
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820002",
+          "text": "Enter a postcode",
+          "value": "Enter a postcode"
         },
         {
-          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820002",
-          "text": "Find an address",
-          "value": "Find an address"
+          "id": "b1e63a6f-f107-4bb0-8bb1-a64331820001",
+          "text": "Find on a map",
+          "value": "Find on a map"
         }
       ],
       "id": "b1e63a6f-f107-4bb0-8bb1-a64331820000"
@@ -1798,17 +1796,9 @@
           "operator": "is",
           "value": "No",
           "type": "StringValue"
-        },
-        {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318241ff",
-          "componentId": "5315fd9b-1eb9-4cad-8ae2-737f4a761313",
-          "operator": "is",
-          "value": "New access will be provided",
-          "type": "StringValue"
         }
       ],
-      "coordinator": "or",
-      "displayName": "No existing vehicle access or new access to be provided",
+      "displayName": "No existing vehicle access",
       "id": "6696addd-8827-4a71-9241-69679c7bf210"
     }
   ],
