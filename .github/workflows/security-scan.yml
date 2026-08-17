@@ -16,7 +16,6 @@ jobs:
   publish:
     uses: ./.github/workflows/publish.yml
   trivy_scan:
-    name: Scan Published Docker Image
     runs-on: ubuntu-latest
     needs: publish
     steps:
