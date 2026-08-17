@@ -1,0 +1,29 @@
+name: Test
+run-name: Test - ${{ github.head_ref || github.ref_name }} by @${{ github.actor }}
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment'
+        required: true
+        default: 'development'
+  workflow_call:
+
+  jobs:
+    test:
+      name: Test
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout code repository
+          uses: actions/checkout@v4
+        - name: Install app dependencies
+          run: npm ci
+        - name: Build application
+          run: npm run build
+        - name: Run lint
+          run: npm run lint
+        - name: Run tests
+          run: npm test
