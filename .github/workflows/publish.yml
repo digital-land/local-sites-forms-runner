@@ -1,4 +1,5 @@
-name: Check Pull Request
+name: Publish
+run-name: Test - ${{ github.head_ref || github.ref_name }} by @${{ github.actor }}
 
 on:
   workflow_dispatch:
@@ -6,39 +7,21 @@ on:
       environment:
         description: 'Environment'
         required: true
-        default: 'dev'
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-    types:
-      - opened
-      - edited
-      - reopened
-      - synchronize
-      - ready_for_review
+        default: 'development'
+  workflow_call:
 
 permissions:
   contents: read
   id-token: write
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   build:
-    name: Run Pull Request Checks
+    name: Publish
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code repository
-        uses: actions/checkout@v4
-      - name: Install app dependencies
-        run: npm ci
-      - name: Build application
-        run: npm run build
-      - name: Run lint
-        run: npm run lint
-      - name: Run tests
-        run: npm test
       - name: Docker Image Build
         run: |
           set +e
