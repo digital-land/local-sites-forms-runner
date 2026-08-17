@@ -12,18 +12,18 @@ on:
         default: 'development'
   workflow_call:
 
-  jobs:
-    test:
-      name: Test
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout code repository
-          uses: actions/checkout@v4
-        - name: Install app dependencies
-          run: npm ci
-        - name: Build application
-          run: npm run build
-        - name: Run lint
-          run: npm run lint
-        - name: Run tests
-          run: npm test
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code repository
+        uses: actions/checkout@v4
+      - name: Install app dependencies
+        run: npm ci
+      - name: Build application
+        run: npm run build
+      - name: Run lint
+        run: npm run lint
+      - name: Run tests
+        run: npm test
