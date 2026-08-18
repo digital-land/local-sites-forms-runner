@@ -29,7 +29,7 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::062073933793:oidc-provider/token.actions.githubusercontent.com
           role-session-name: GitHub_to_AWS_via_FederatedOIDC
-          aws-region: ${{ env.AWS_REGION }}
+          aws-region: eu-west-2
       # Hello from AWS: WhoAmI
       - name: Sts GetCallerIdentity
         run: |
