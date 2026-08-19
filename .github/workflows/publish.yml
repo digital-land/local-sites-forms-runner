@@ -11,6 +11,10 @@ on:
         required: true
         default: 'development'
   workflow_call:
+    outputs:
+      image-uri:
+        description: Built image URI
+        value: ${{ jobs.publish.outputs.image-uri }}
 
 permissions:
   contents: read
