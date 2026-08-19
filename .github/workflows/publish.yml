@@ -27,7 +27,7 @@ jobs:
       - name: configure aws credentials
         uses: aws-actions/configure-aws-credentials@v1.7.0
         with:
-          role-to-assume: arn:aws:iam::062073933793:oidc-provider/token.actions.githubusercontent.com
+          role-to-assume: arn:aws:iam::062073933793:role/GitHubAction-AssumeRoleWithAction
           role-session-name: GitHub_to_AWS_via_FederatedOIDC
           aws-region: eu-west-2
       # Hello from AWS: WhoAmI
