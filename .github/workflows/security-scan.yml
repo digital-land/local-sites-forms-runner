@@ -12,13 +12,29 @@ on:
         default: 'development'
   workflow_call:
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   publish:
     uses: ./.github/workflows/publish.yml
   trivy_scan:
     runs-on: ubuntu-latest
     needs: [publish]
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-2' }}
     steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::062073933793:role/GitHubAction-AssumeRoleWithAction
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
       - name: Run Trivy scan
         uses: aquasecurity/trivy-action@master
         with:
