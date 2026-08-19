@@ -54,7 +54,7 @@ jobs:
           fi
 
           IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${GITHUB_SHA}"
-          LATEST_IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:latest:${GITHUB_SHA}"
+          LATEST_IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:latest"
 
           docker build --no-cache --tag "$IMAGE_URI" .
           docker tag "$IMAGE_URI" "$LATEST_IMAGE_URI"
