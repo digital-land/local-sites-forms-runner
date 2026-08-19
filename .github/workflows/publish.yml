@@ -53,13 +53,11 @@ jobs:
             exit 1
           fi
 
-          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${GITHUB_SHA}"
-          LATEST_IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:latest"
+          RELEASE_TAG="release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_SHA::7}"
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${RELEASE_TAG}"
 
           docker build --no-cache --tag "$IMAGE_URI" .
-          docker tag "$IMAGE_URI" "$LATEST_IMAGE_URI"
           docker push "$IMAGE_URI"
-          docker push "$LATEST_IMAGE_URI"
 
           echo "image-uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
 
