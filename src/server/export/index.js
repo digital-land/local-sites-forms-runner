@@ -82,8 +82,9 @@ export const exportPlugin = {
       path: '/exports/{id}.csv',
       handler: async (request, h) => {
         const { id } = request.params
+        const referenceId = typeof id === 'string' ? id : String(id)
 
-        const doc = await getUserAnswers(id)
+        const doc = await getUserAnswers(referenceId)
         if (!doc) {
           return h.response('Not found').code(404)
         }
@@ -103,7 +104,7 @@ export const exportPlugin = {
 
         const csv = rows.join('\n')
 
-        const filename = `${id}.csv`
+        const filename = `${referenceId}.csv`
         return h
           .response(csv)
           .type('text/csv')
