@@ -73,6 +73,21 @@ jobs:
           exit-code: '1' # Fails the build if vulnerabilities are found
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+      
+      - name: Generate Trivy summary
+        if: always()
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ steps.build-image.outputs.image-uri }}
+          format: 'template'
+          template: '@/contrib/markdown.tpl'
+          output: 'trivy-summary.md'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+
+      - name: Post summary
+        if: always()
+        run: cat trivy-summary.md >> $GITHUB_STEP_SUMMARY
 
       - name: Push Docker image
         run: |
