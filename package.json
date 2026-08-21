@@ -130,7 +130,7 @@
     "tar": "^7.4.3",
     "sigstore": "^4.0.0",
     "polygon-splitter": {
-      "glob": "10.4.5"
+      "glob": "10.5.0"
     }
   }
 }
