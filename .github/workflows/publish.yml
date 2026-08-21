@@ -87,23 +87,23 @@ jobs:
       - name: Summarize vulnerability counts
         if: always()
         run: |
-          echo "## Trivy Vulnerability Summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## Trivy Vulnerability Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
 
           CRITICAL=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity=="CRITICAL")] | length' trivy-results.json)
           HIGH=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity=="HIGH")] | length' trivy-results.json)
 
-          echo "| Severity | Count |" >> $GITHUB_STEP_SUMMARY
-          echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
-          echo "| CRITICAL | $CRITICAL |" >> $GITHUB_STEP_SUMMARY
-          echo "| HIGH     | $HIGH |" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Severity | Count |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|----------|-------|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| CRITICAL | $CRITICAL |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| HIGH     | $HIGH |" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
 
-          echo "### Breakdown by package" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Package | Severity | CVE | Installed | Fixed |" >> $GITHUB_STEP_SUMMARY
-          echo "|---------|----------|-----|-----------|-------|" >> $GITHUB_STEP_SUMMARY
-          jq -r '.Results[]?.Vulnerabilities[]? | "| \(.PkgName) | \(.Severity) | \(.VulnerabilityID) | \(.InstalledVersion) | \(.FixedVersion // "-") |"' trivy-results.json >> $GITHUB_STEP_SUMMARY
+          echo "### Breakdown by package" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Package | Severity | CVE | Installed | Fixed |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---------|----------|-----|-----------|-------|" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.Results[]?.Vulnerabilities[]? | "| \(.PkgName) | \(.Severity) | \(.VulnerabilityID) | \(.InstalledVersion) | \(.FixedVersion // "-") |"' trivy-results.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Push Docker image
         run: |
