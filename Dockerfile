@@ -35,7 +35,9 @@ ENV TZ="Europe/London"
 # CDP PLATFORM HEALTHCHECK REQUIREMENT
 USER root
 RUN apk upgrade --no-cache \
-    && apk add --no-cache curl
+    && apk add --no-cache curl \
+    && npm install --global npm@11.6.4 \
+    && npm cache clean --force
 
 USER node
 
