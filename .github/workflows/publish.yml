@@ -80,7 +80,7 @@ jobs:
         with:
           image-ref: ${{ steps.build-image.outputs.image-uri }}
           format: 'template'
-          template: '@/contrib/markdown.tpl'
+          template: '@contrib/markdown.tpl'
           output: 'trivy-summary.md'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
