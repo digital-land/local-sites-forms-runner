@@ -123,5 +123,8 @@
     "webpack": "^5.105.4",
     "webpack-assets-manifest": "^5.2.1",
     "webpack-cli": "^5.1.4"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.0.3"
   }
 }
