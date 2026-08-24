@@ -38,7 +38,7 @@
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "^3.1067.0",
     "@babel/runtime": "^7.28.6",
-    "@defra/forms-engine-plugin": "^4.15.0",
+    "@defra/forms-engine-plugin": "^4.23.0",
     "@defra/hapi-tracing": "^1.30.0",
     "@elastic/ecs-pino-format": "^1.5.0",
     "@hapi/boom": "^10.0.1",
@@ -123,14 +123,5 @@
     "webpack": "^5.105.4",
     "webpack-assets-manifest": "^5.2.1",
     "webpack-cli": "^5.1.4"
-  },
-  "overrides": {
-    "serialize-javascript": "^7.0.3",
-    "ip-address": "^10.5.0",
-    "tar": "^7.4.3",
-    "sigstore": "4.1.1",
-    "polygon-splitter": {
-      "glob": "10.5.0"
-    }
   }
 }
