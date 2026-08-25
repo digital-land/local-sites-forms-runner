@@ -124,14 +124,23 @@
     "webpack-assets-manifest": "^5.2.1",
     "webpack-cli": "^7.2.2"
   },
-  "overrides": {
+   "overrides": {
     "tar": "^7.5.22",
-    "minimatch": "^10.2.6",
     "glob": "^13.0.6",
-    "brace-expansion": "^2.0.1",
     "ip-address": "^10.3.1",
     "picomatch": "^4.0.5",
     "serialize-javascript": "^7.0.3",
-    "sigstore": "^4.1.1"
+    "sigstore": "^4.1.1",
+    "image-size": "^2.0.2",
+    "minimatch": "^10.2.6",
+    "brace-expansion": "^2.0.1",
+    "eslint": {
+      "minimatch": "^3.1.2",
+      "brace-expansion": "^1.1.11"
+    },
+    "@eslint/eslintrc": {
+      "minimatch": "^3.1.2",
+      "brace-expansion": "^1.1.11"
+    }
   }
 }
