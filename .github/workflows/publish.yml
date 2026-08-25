@@ -66,7 +66,7 @@ jobs:
           docker build --no-cache --tag "$IMAGE_URI" .
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@latest
         with:
           image-ref: ${{ steps.build-image.outputs.image-uri }}
           format: 'table'
@@ -78,7 +78,7 @@ jobs:
 
       - name: Run Trivy scanner (JSON output)
         if: always()
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@latest
         with:
           image-ref: ${{ steps.build-image.outputs.image-uri }}
           format: 'json'
