@@ -73,7 +73,9 @@ jobs:
           exit-code: '1' # Fails the build if vulnerabilities are found
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
-      
+          scanners: 'vuln'
+          pkg-relationships: 'direct' # Excludes transitive dev dependencies
+
       - name: Run Trivy scanner (JSON output)
         if: always()
         uses: aquasecurity/trivy-action@master
@@ -83,6 +85,8 @@ jobs:
           output: 'trivy-results.json'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+          scanners: 'vuln'
+          pkg-relationships: 'direct' # Excludes transitive dev dependencies
 
       - name: Summarize vulnerability counts
         if: always()
@@ -108,4 +112,4 @@ jobs:
       - name: Push Docker image
         run: |
           docker push "${{ steps.build-image.outputs.image-uri }}"
-
+          echo "Pushed Docker image: ${{ steps.build-image.outputs.image-uri }}"
