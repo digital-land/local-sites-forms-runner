@@ -177,7 +177,7 @@ export async function createServer() {
         // return URL rather than the referer, which is unreliable.
         request.yar.set('saveProgress', {
           state,
-          returnUrl: request.path || '/',
+          returnUrl: request.path ?? '/',
           refNumber: context.state?.$$__referenceNumber ?? null
         })
 

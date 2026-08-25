@@ -11,7 +11,7 @@ export async function buildCsvForReference(reference) {
     return { csv: '', byteLength: 0 }
   }
 
-  const data = doc.usersAnswers || doc
+  const data = doc.usersAnswers ?? doc
 
   function flatten(obj, prefix = '', res = {}) {
     if (obj === null || obj === undefined) {
@@ -89,7 +89,7 @@ export const exportPlugin = {
           return h.response('Not found').code(404)
         }
 
-        const data = doc.usersAnswers || doc
+        const data = doc.usersAnswers ?? doc
         const flat = flatten(data)
 
         // Build CSV: header row
