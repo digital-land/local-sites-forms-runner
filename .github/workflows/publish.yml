@@ -78,3 +78,11 @@ jobs:
       - name: Push Docker image to Amazon ECR
         run: |
           docker push "${{ steps.build-image.outputs.image-uri }}"
+
+  deploy:
+    needs: [publish]
+    if: success()
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: ${{ vars.DEPLOY_ENVIRONMENT || 'development' }}
+      image-uri: ${{ needs.publish.outputs.image-uri }}
