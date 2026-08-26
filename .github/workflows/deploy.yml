@@ -87,35 +87,35 @@ jobs:
         id: task-def
         run: |
           python - <<'PY'
-import json
-from pathlib import Path
+          import json
+          from pathlib import Path
 
-task_def_path = Path('task-definition.json')
-image_uri = '${{ env.IMAGE_URI }}'
-container_name = '${{ env.CONTAINER_NAME }}'
+          task_def_path = Path('task-definition.json')
+          image_uri = '${{ env.IMAGE_URI }}'
+          container_name = '${{ env.CONTAINER_NAME }}'
 
-defaults = json.loads(task_def_path.read_text())
+          defaults = json.loads(task_def_path.read_text())
 
-# Remove fields not accepted in RegisterTaskDefinition payload
-for field in ['compatibilities', 'requiresAttributes', 'status', 'registeredAt', 'registeredBy', 'revision']:
-    defaults.pop(field, None)
+          # Remove fields not accepted in RegisterTaskDefinition payload
+          for field in ['compatibilities', 'requiresAttributes', 'status', 'registeredAt', 'registeredBy', 'revision']:
+              defaults.pop(field, None)
 
-for container in defaults.get('containerDefinitions', []):
-    if container.get('name') == container_name:
-        container['image'] = image_uri
-        break
-else:
-    raise SystemExit(f'Container {container_name!r} not found in task definition {"${{ env.ECS_TASK_DEFINITION }}"}')
+          for container in defaults.get('containerDefinitions', []):
+              if container.get('name') == container_name:
+                  container['image'] = image_uri
+                  break
+          else:
+              raise SystemExit(f'Container {container_name!r} not found in task definition {"${{ env.ECS_TASK_DEFINITION }}"}')
 
-# Ensure task definition is valid for Fargate
-if defaults.get('networkMode') is None:
-    defaults['networkMode'] = 'awsvpc'
+          # Ensure task definition is valid for Fargate
+          if defaults.get('networkMode') is None:
+              defaults['networkMode'] = 'awsvpc'
 
-# Write updated definition
-path = Path('task-definition-updated.json')
-path.write_text(json.dumps(defaults, indent=2))
-print(f'updated-task-definition={path}')
-PY
+          # Write updated definition
+          path = Path('task-definition-updated.json')
+          path.write_text(json.dumps(defaults, indent=2))
+          print(f'updated-task-definition={path}')
+          PY
 
       - name: Register updated task definition
         id: register-task-def
