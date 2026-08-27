@@ -52,39 +52,40 @@ jobs:
       - name: Resolve ECS deployment targets from AWS
         run: |
           set -euo pipefail
+          : > deployment-error.log
 
           if [ -n "${ECS_CLUSTER:-}" ] && [ -n "${ECS_SERVICE:-}" ] && [ -n "${ECS_TASK_DEFINITION:-}" ]; then
             echo "Using ECS values from GitHub Actions variables."
           else
             echo "Trying to discover ECS values from AWS..."
             echo "Available clusters:"
-            aws ecs list-clusters --query 'clusterArns[]' --output text || true
+            aws ecs list-clusters --query 'clusterArns[]' --output text 2>&1 | tee -a deployment-error.log || true
 
             if [ -z "${ECS_CLUSTER:-}" ]; then
-              ECS_CLUSTER=$(aws ecs list-clusters --query 'clusterArns[0]' --output text 2>/dev/null | awk -F'/' '{print $NF}')
+              ECS_CLUSTER=$(aws ecs list-clusters --query 'clusterArns[0]' --output text 2>&1 | tee -a deployment-error.log | awk -F'/' '{print $NF}')
             fi
 
             if [ -n "${ECS_CLUSTER:-}" ]; then
               echo "Available services for ${ECS_CLUSTER}:"
-              aws ecs list-services --cluster "$ECS_CLUSTER" --query 'serviceArns[]' --output text || true
+              aws ecs list-services --cluster "$ECS_CLUSTER" --query 'serviceArns[]' --output text 2>&1 | tee -a deployment-error.log || true
             fi
 
             if [ -z "${ECS_SERVICE:-}" ] && [ -n "${ECS_CLUSTER:-}" ]; then
-              ECS_SERVICE=$(aws ecs list-services --cluster "$ECS_CLUSTER" --query 'serviceArns[0]' --output text 2>/dev/null | awk -F'/' '{print $NF}')
+              ECS_SERVICE=$(aws ecs list-services --cluster "$ECS_CLUSTER" --query 'serviceArns[0]' --output text 2>&1 | tee -a deployment-error.log | awk -F'/' '{print $NF}')
             fi
 
             if [ -z "${ECS_TASK_DEFINITION:-}" ] && [ -n "${ECS_CLUSTER:-}" ] && [ -n "${ECS_SERVICE:-}" ]; then
-              ECS_TASK_DEFINITION=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" --query 'services[0].taskDefinition' --output text 2>/dev/null || true)
+              ECS_TASK_DEFINITION=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" --query 'services[0].taskDefinition' --output text 2>&1 | tee -a deployment-error.log || true)
             fi
           fi
 
           if [ -z "${ECS_CLUSTER:-}" ] || [ -z "${ECS_SERVICE:-}" ] || [ -z "${ECS_TASK_DEFINITION:-}" ] || [ -z "${IMAGE_URI:-}" ]; then
-            echo "Missing required deployment values."
-            echo "Set ECS_CLUSTER, ECS_SERVICE, and ECS_TASK_DEFINITION as GitHub Actions variables or ensure the AWS resources exist."
-            echo "ECS_CLUSTER=${ECS_CLUSTER:-<empty>}"
-            echo "ECS_SERVICE=${ECS_SERVICE:-<empty>}"
-            echo "ECS_TASK_DEFINITION=${ECS_TASK_DEFINITION:-<empty>}"
-            echo "IMAGE_URI=${IMAGE_URI:-<empty>}"
+            echo "Missing required deployment values." | tee -a deployment-error.log
+            echo "Set ECS_CLUSTER, ECS_SERVICE, and ECS_TASK_DEFINITION as GitHub Actions variables or ensure the AWS resources exist." | tee -a deployment-error.log
+            echo "ECS_CLUSTER=${ECS_CLUSTER:-<empty>}" | tee -a deployment-error.log
+            echo "ECS_SERVICE=${ECS_SERVICE:-<empty>}" | tee -a deployment-error.log
+            echo "ECS_TASK_DEFINITION=${ECS_TASK_DEFINITION:-<empty>}" | tee -a deployment-error.log
+            echo "IMAGE_URI=${IMAGE_URI:-<empty>}" | tee -a deployment-error.log
             exit 1
           fi
 
@@ -97,7 +98,7 @@ jobs:
           aws ecs describe-task-definition \
             --task-definition "$ECS_TASK_DEFINITION" \
             --query taskDefinition \
-            --output json > task-definition.json
+            --output json > task-definition.json 2> >(tee -a deployment-error.log >&2)
 
           if [ -z "${CONTAINER_NAME:-}" ]; then
             CONTAINER_NAME=$(jq -r '.containerDefinitions[0].name // empty' task-definition.json)
@@ -125,7 +126,15 @@ jobs:
           defaults = json.loads(task_def_path.read_text())
 
           # Remove fields not accepted in RegisterTaskDefinition payload
-          for field in ['compatibilities', 'requiresAttributes', 'status', 'registeredAt', 'registeredBy', 'revision']:
+          for field in [
+              'compatibilities',
+              'requiresAttributes',
+              'status',
+              'registeredAt',
+              'registeredBy',
+              'revision',
+              'taskDefinitionArn',
+          ]:
               defaults.pop(field, None)
 
           for container in defaults.get('containerDefinitions', []):
@@ -143,6 +152,8 @@ jobs:
           path = Path('task-definition-updated.json')
           path.write_text(json.dumps(defaults, indent=2))
           print(f'updated-task-definition={path}')
+          print('\n--- FINAL TASK DEFINITION PAYLOAD ---')
+          print(path.read_text())
           PY
 
       - name: Register updated task definition
@@ -175,3 +186,33 @@ jobs:
             --services "$ECS_SERVICE" \
             --query 'services[0].{status:status,desiredCount:desiredCount,runningCount:runningCount,deployments:deployments[*].{status:status,taskDefinition:taskDefinition,desiredCount:desiredCount,runningCount:runningCount}}' \
             --output json
+
+      - name: Deployment failure summary
+        if: failure()
+        run: |
+          cat <<'EOF'
+          ## Deployment failed
+
+          - Region: `${{ env.AWS_REGION }}`
+          - Cluster: `${{ env.ECS_CLUSTER }}`
+          - Service: `${{ env.ECS_SERVICE }}`
+          - Task definition: `${{ env.ECS_TASK_DEFINITION }}`
+          - Container: `${{ env.CONTAINER_NAME }}`
+          - Image: `${{ env.IMAGE_URI }}`
+
+          ### Exact AWS / deployment error
+
+          ```text
+          EOF
+
+          if [ -f deployment-error.log ] && [ -s deployment-error.log ]; then
+            cat deployment-error.log
+          else
+            echo "No AWS CLI error output was captured for this failed deployment."
+          fi
+
+          cat <<'EOF'
+          ```
+
+          The workflow stopped before the ECS service became stable.
+          EOF
