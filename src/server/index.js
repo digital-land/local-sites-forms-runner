@@ -35,6 +35,7 @@ export async function createServer() {
   setupProxy()
   const server = hapi.server({
     port: config.get('port'),
+    host: config.get('host'),
     routes: {
       validate: {
         options: {
