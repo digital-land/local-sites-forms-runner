@@ -14,7 +14,7 @@ import { sessionCache } from '~/src/server/common/helpers/session-cache/session-
 import { getCacheEngine } from '~/src/server/common/helpers/session-cache/cache-engine.js'
 import { pulse } from '~/src/server/common/helpers/pulse.js'
 import { requestTracing } from '~/src/server/common/helpers/request-tracing.js'
-import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
+// import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
 import services from '~/src/server/forms-service.js'
 import { context as viewContext } from '~/src/config/nunjucks/context/context.js'
 import { ConstraintsPageController } from '~/src/server/constraints/controller.js'
@@ -32,7 +32,7 @@ import { CheckYourAnswersController } from '~/src/server/summary/controller.js'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export async function createServer() {
-  setupProxy()
+  // setupProxy()
   const server = hapi.server({
     port: config.get('port'),
     host: config.get('host'),
