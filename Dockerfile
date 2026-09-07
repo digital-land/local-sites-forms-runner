@@ -20,6 +20,7 @@ EXPOSE ${PORT} ${PORT_DEBUG}
 
 # Force Alpine upgrade in development layer
 USER root
+# trivy:ignore:AVD-DS-0017 upgrade-only pass to patch existing packages; nothing new to install here
 RUN apk update && apk upgrade --no-cache
 USER node
 

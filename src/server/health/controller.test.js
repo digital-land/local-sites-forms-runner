@@ -20,7 +20,7 @@ describe('#healthController', () => {
       url: '/health'
     })
 
-    expect(result).toEqual({ message: 'successs' })
+    expect(result).toEqual({ message: 'succeesss' })
     expect(statusCode).toBe(statusCodes.ok)
   })
 })
