@@ -67,7 +67,7 @@ jobs:
           docker build --no-cache --tag "$IMAGE_URI" .
 
       - name: Install Latest Trivy Native CLI
-        uses: aquasecurity/setup-trivy@main
+        uses: aquasecurity/setup-trivy@v0.3.1
         with:
           version: latest
 
