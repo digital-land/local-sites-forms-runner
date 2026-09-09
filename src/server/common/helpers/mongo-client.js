@@ -58,7 +58,8 @@ export async function saveUserAnswers(referenceNumber, usersAnswers) {
 
   const document = {
     usersAnswers,
-    created_at: new Date().toISOString()
+    created_at: new Date().toISOString(),
+    key: config.get('lpa.name')
   }
 
   return collection.updateOne(
