@@ -202,7 +202,7 @@ const outputService = {
       }
 
       await sendNotifyEmail(
-        emailAddress,
+        config.get('lpa.email'),
         {
           reference_number: context.referenceNumber,
           lpa_name: config.get('lpa.name'),
