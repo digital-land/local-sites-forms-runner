@@ -144,6 +144,12 @@ export const config = convict({
       default: '',
       env: 'NOTIFY_SITE_SUBMISSION_LPA_NAME'
     },
+    email: {
+      doc: 'Local Planning Authority email address',
+      format: String,
+      default: '',
+      env: 'LPA_EMAIL_ADDRESS'
+    },
     phone: {
       doc: 'Local Planning Authority contact number',
       format: String,
