@@ -4,7 +4,7 @@ import callForSitesDefinition from './forms/call-for-sites.json' with { type: 'j
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
 import { saveUserAnswers } from './common/helpers/mongo-client.js'
-import { buildCsvForReference } from './export/index.js'
+import { buildCsvForReference, createSignedExportUrl } from './export/index.js'
 
 const logger = createLogger()
 /**
@@ -181,7 +181,7 @@ const outputService = {
     // send email to LPA
     try {
       const baseUrl = `${request.server.info.protocol}://${request.info.host}`
-      const csvLink = `${baseUrl}/exports/${context.referenceNumber}.csv`
+      const csvLink = createSignedExportUrl(baseUrl, context.referenceNumber)
 
       let fileSizeLabel = 'N/A'
       try {
