@@ -36,6 +36,12 @@ export const config = convict({
     default: 3000,
     env: 'PORT'
   },
+  host: {
+    doc: 'Host to bind to',
+    format: String,
+    default: '0.0.0.0',
+    env: 'HOST'
+  },
   staticCacheTimeout: {
     doc: 'Static cache timeout in milliseconds',
     format: Number,

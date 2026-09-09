@@ -76,7 +76,6 @@ function currentCallForSitesMetadata() {
 
 const formsService = {
   getFormMetadata: function (slug) {
-    console.log('Getting form metadata for slug:', slug)
     switch (slug) {
       case callForSitesMetadata.slug:
         return Promise.resolve(currentCallForSitesMetadata())
@@ -85,7 +84,6 @@ const formsService = {
     }
   },
   getFormMetadataById: function (id) {
-    console.log('Getting form metadata for id:', id)
     switch (id) {
       case callForSitesMetadata.id:
         return Promise.resolve(currentCallForSitesMetadata())

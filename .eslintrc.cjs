@@ -66,9 +66,10 @@ module.exports = {
         'jsdoc/require-returns-type': 'off',
         'jsdoc/require-returns': 'off',
 
-        // Check for mandatory file extensions
-        // https://nodejs.org/api/esm.html#mandatory-file-extensions
-        'import/extensions': ['error', 'always', { ignorePackages: true }],
+        // The repo mixes TypeScript source files and Babel-transpiled JS output.
+        // Enforcing ESM extension rules here causes false positives and conflicts
+        // with the build/runtime model, so disable the check project-wide.
+        'import/extensions': 'off',
 
         // Allow devDependencies used by build tooling and tests
         'n/no-unpublished-import': [

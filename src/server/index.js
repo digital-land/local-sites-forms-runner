@@ -17,7 +17,7 @@ import { requestTracing } from '~/src/server/common/helpers/request-tracing.js'
 import { setupProxy } from '~/src/server/common/helpers/proxy/setup-proxy.js'
 import services from '~/src/server/forms-service.js'
 import { context as viewContext } from '~/src/config/nunjucks/context/context.js'
-import { ConstraintsPageController } from '~/src/server/constraints/controller.ts'
+import { ConstraintsPageController } from '~/src/server/constraints/controller.js'
 import { ConstraintQuestionController } from '~/src/server/constraints/question-controller.js'
 import { ConstraintMitigationController } from '~/src/server/constraints/mitigation-controller.js'
 import { NoConstraintsController } from '~/src/server/no-constraints/controller.js'
@@ -35,6 +35,7 @@ export async function createServer() {
   setupProxy()
   const server = hapi.server({
     port: config.get('port'),
+    host: config.get('host'),
     routes: {
       validate: {
         options: {
@@ -177,7 +178,7 @@ export async function createServer() {
         // return URL rather than the referer, which is unreliable.
         request.yar.set('saveProgress', {
           state,
-          returnUrl: request.path || '/',
+          returnUrl: request.path ?? '/',
           refNumber: context.state?.$$__referenceNumber ?? null
         })
 

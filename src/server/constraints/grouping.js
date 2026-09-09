@@ -22,7 +22,7 @@ export function groupByDataset(featureCollection) {
 
     const meta = getConstraintMeta(slug)
     const value =
-      props[meta.valueField] || props.name || props.reference || slug
+      props[meta.valueField] ?? props.name ?? props.reference ?? slug
 
     const level = meta.groupBy ? props[meta.groupBy] : undefined
     const groupKey = level ? `${slug}:${level}` : slug
