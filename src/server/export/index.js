@@ -1,4 +1,33 @@
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+import { config } from '~/src/config/config.js'
 import { getUserAnswers } from '~/src/server/common/helpers/mongo-client.js'
+
+function getSignaturePayload(reference, expires) {
+  return `${reference}.${expires}`
+}
+
+function signExport(reference, expires) {
+  return createHmac('sha256', config.get('session.cookie.password'))
+    .update(getSignaturePayload(reference, expires))
+    .digest('base64url')
+}
+
+export function createSignedExportUrl(baseUrl, reference, now = Date.now()) {
+  const expires = now + config.get('exportLinkLifetimeMs')
+  const signature = signExport(reference, expires)
+  return `${baseUrl}/exports/${encodeURIComponent(reference)}.csv?expires=${expires}&signature=${signature}`
+}
+
+function isValidSignature(reference, expires, signature) {
+  if (!/^\d+$/.test(expires) || Number(expires) <= Date.now()) {
+    return false
+  }
+
+  const expected = Buffer.from(signExport(reference, expires))
+  const actual = Buffer.from(signature)
+  return expected.length === actual.length && timingSafeEqual(expected, actual)
+}
 
 /**
  * Build CSV string and return byte length for a given reference id
@@ -82,8 +111,18 @@ export const exportPlugin = {
       path: '/exports/{id}.csv',
       handler: async (request, h) => {
         const { id } = request.params
+        const referenceId = typeof id === 'string' ? id : String(id)
+        const { expires, signature } = request.query
 
-        const doc = await getUserAnswers(id)
+        if (
+          typeof expires !== 'string' ||
+          typeof signature !== 'string' ||
+          !isValidSignature(referenceId, expires, signature)
+        ) {
+          return h.response('Forbidden').code(403)
+        }
+
+        const doc = await getUserAnswers(referenceId)
         if (!doc) {
           return h.response('Not found').code(404)
         }
@@ -103,7 +142,7 @@ export const exportPlugin = {
 
         const csv = rows.join('\n')
 
-        const filename = `${id}.csv`
+        const filename = `${referenceId}.csv`
         return h
           .response(csv)
           .type('text/csv')
