@@ -50,14 +50,14 @@ export function makeAgent(server) {
 }
 
 export const crumbOf = (body) =>
-  (String(body).match(/name="crumb"\s+value="([^"]+)"/) ?? [])[1]
+  (/name="crumb"\s+value="([^"]+)"/.exec(String(body)) ?? [])[1]
 
 export const titleOf = (body) =>
-  (String(body).match(/<h1[^>]*>([^<]+)<\/h1>/) ?? [])[1]?.trim()
+  (/<h1[^>]*>([^<]+)<\/h1>/.exec(String(body)) ?? [])[1]?.trim()
 
 export const backLinkOf = (body) =>
-  (String(body).match(/class="govuk-back-link"\s+href="([^"]+)"/) ??
-    String(body).match(/href="([^"]+)"\s+class="govuk-back-link"/) ??
+  (/class="govuk-back-link"\s+href="([^"]+)"/.exec(String(body)) ??
+    /href="([^"]+)"\s+class="govuk-back-link"/.exec(String(body)) ??
     [])[1]
 
 /** GET a page then POST it with its crumb + fields. */
