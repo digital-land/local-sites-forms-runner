@@ -28,13 +28,12 @@ export function buildRedisClient(redisConfig) {
   const host = redisConfig.host
   let redisClient
 
-  const credentials =
-    redisConfig.username === ''
-      ? {}
-      : {
-          username: redisConfig.username,
-          password: redisConfig.password
-        }
+  const credentials = redisConfig.password
+    ? {
+        ...(redisConfig.username ? { username: redisConfig.username } : {}),
+        password: redisConfig.password
+      }
+    : {}
   const tls = redisConfig.useTLS ? { tls: {} } : {}
 
   if (redisConfig.useSingleInstanceCache) {

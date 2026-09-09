@@ -209,7 +209,7 @@ export class ConstraintsPageController extends QuestionPageController {
    * Continue re-render. `extraError` is shown above the list (e.g. gating).
    * Returns either an h.view or an h.redirect.
    */
-  async renderList(request, context, h, extraError?) {
+  async renderList(request, context, h, extraError) {
     const features = context.state?.DzYjCS
     const mapInitialCenter = mapCenterFromState(context.state)
     const { featureCollection, groups, error } = await fetchConstraints(

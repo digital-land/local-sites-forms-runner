@@ -10,9 +10,7 @@ let secretsManagerClient
  * @returns {SecretsManagerClient}
  */
 function getSecretsManagerClient() {
-  if (!secretsManagerClient) {
-    secretsManagerClient = new SecretsManagerClient()
-  }
+  secretsManagerClient ??= new SecretsManagerClient()
   return secretsManagerClient
 }
 
@@ -88,9 +86,7 @@ export async function loadSecretsFromManager(secretName) {
     // Merge secrets into process.env, but don't override existing env vars
     // This allows environment variables to take precedence
     Object.entries(secrets).forEach(([key, value]) => {
-      if (!process.env[key]) {
-        process.env[key] = value
-      }
+      process.env[key] ??= value
     })
 
     console.log(
