@@ -48,6 +48,12 @@ export const config = convict({
     default: oneWeekMs,
     env: 'STATIC_CACHE_TIMEOUT'
   },
+  exportLinkLifetimeMs: {
+    doc: 'CSV export link lifetime in milliseconds',
+    format: Number,
+    default: 24 * 60 * 60 * 1000,
+    env: 'EXPORT_LINK_LIFETIME_MS'
+  },
   serviceName: {
     doc: 'Applications Service Name',
     format: String,
