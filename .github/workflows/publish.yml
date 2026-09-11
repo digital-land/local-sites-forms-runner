@@ -3,7 +3,7 @@ run-name: Publish - ${{ github.head_ref || github.ref_name }} by @${{ github.act
 
 on:
   push:
-    branches-ignore: [main]
+    branches: [main]
   workflow_dispatch:
     inputs:
       environment:
