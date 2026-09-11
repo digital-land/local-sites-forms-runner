@@ -19,8 +19,10 @@ describe('#healthController', () => {
       method: 'GET',
       url: '/health'
     })
-
-    expect(result).toEqual({ message: 'succeesss' })
+    expect(result).toEqual({
+      message: 'success',
+      tenant: 'Borchester District Council'
+    })
     expect(statusCode).toBe(statusCodes.ok)
   })
 })

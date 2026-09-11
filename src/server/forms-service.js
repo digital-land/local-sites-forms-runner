@@ -126,6 +126,8 @@ const outputService = {
     const emailAddress = emailComponent.getFormValueFromState(state)
     logger.info(`Submitting form data for reference ${context.referenceNumber}`)
 
+    const tenant = request.app.tenant
+
     if (!context.referenceNumber) {
       logger.error(
         `Unable to save usersAnswers: referenceNumber not found in context.state`
@@ -143,10 +145,14 @@ const outputService = {
               constraintMitigation: state.constraintMitigation ?? {}
             }
           : {}
-        await saveUserAnswers(context.referenceNumber, {
-          ...relevantState,
-          ...constraintState
-        })
+        await saveUserAnswers(
+          context.referenceNumber,
+          {
+            ...relevantState,
+            ...constraintState
+          },
+          tenant.lpa.name
+        )
         logger.info(
           `Saved usersAnswers to MongoDB document _id=${context.referenceNumber}`
         )
@@ -163,12 +169,12 @@ const outputService = {
           first_name: userFirstNameAnswer,
           last_name: userLastNameAnswer,
           date_submitted: new Date().toLocaleDateString(),
-          lpa_name: config.get('lpa.name'),
-          lpa_phone_number: config.get('lpa.phone'),
-          lpa_opening_hours: config.get('lpa.openingHours'),
-          lpa_call_charges: config.get('lpa.callCharges')
+          lpa_name: tenant.lpa.name,
+          lpa_phone_number: tenant.lpa.phone,
+          lpa_opening_hours: tenant.lpa.openingHours,
+          lpa_call_charges: tenant.lpa.callCharges
         },
-        config.get('notify.localSites.applicationReceivedTemplateId')
+        tenant.notify.applicationReceivedTemplateId
       )
     } catch (error) {
       request.logger.error(
@@ -200,15 +206,15 @@ const outputService = {
       }
 
       await sendNotifyEmail(
-        config.get('lpa.email'),
+        tenant.lpa.email,
         {
           reference_number: context.referenceNumber,
-          lpa_name: config.get('lpa.name'),
+          lpa_name: tenant.lpa.name,
           download_link: csvLink,
           file_type: 'CSV',
           file_size: fileSizeLabel
         },
-        config.get('notify.localSites.applicationReceivedLpaTemplateId')
+        tenant.notify.applicationReceivedLpaTemplateId
       )
     } catch (error) {
       request.logger.error(
