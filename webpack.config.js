@@ -8,7 +8,7 @@ import WebpackAssetsManifest from 'webpack-assets-manifest'
 
 const { NODE_ENV = 'development' } = process.env
 
-const withDefault = (value, fallback) => value || fallback
+const withDefault = (value, fallback) => value ?? fallback
 
 const brandColourVariables =
   `$brand-primary: ${withDefault(process.env.BRAND_COLOUR_PRIMARY, '#044918')};\n` +
