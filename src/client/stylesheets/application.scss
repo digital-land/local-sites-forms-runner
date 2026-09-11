@@ -1,27 +1,24 @@
 @use "pkg:@defra/forms-engine-plugin";
 @use "pkg:govuk-frontend";
 
-
-// Colour palette
-$borchester-green: #044918;
-$borchester-yellow: #ECA93E;
-$borchester-off-white: #FAF1E6;
+// Colour palette ($brand-primary, $brand-secondary, $brand-background)
+// is injected from the BRAND_COLOUR_* env vars, see webpack.config.js
 
 .govuk-template {
-  background-color: $borchester-off-white;
+  background-color: $brand-background;
 }
 
 .borchester-template__body {
-  background-color: $borchester-off-white;
+  background-color: $brand-background;
 }
 
 .borchester-header {
-  background-color: $borchester-green;
-  border-color: $borchester-off-white;
+  background-color: $brand-primary;
+  border-color: $brand-background;
 }
 
 .borchester-header__container {
-  border-color: $borchester-yellow;
+  border-color: $brand-secondary;
 }
 
 .borchester-header__logo {
@@ -29,13 +26,13 @@ $borchester-off-white: #FAF1E6;
 }
 
 .govuk-header {
-    background: #044918;
+    background: $brand-primary;
 }
 
 .govuk-footer,
 .govuk-template--rebranded .govuk-footer {
-  background: $borchester-off-white;
-  border-top-color: $borchester-green;
+  background: $brand-background;
+  border-top-color: $brand-primary;
   color: #000000;
 }
 
@@ -46,11 +43,11 @@ $borchester-off-white: #FAF1E6;
 }
 
 .govuk-footer__link:hover {
-  color: $borchester-green;
+  color: $brand-primary;
 }
 
 .govuk-footer__section-break {
-  border-bottom-color: $borchester-green;
+  border-bottom-color: $brand-primary;
 }
 
 .govuk-footer__copyright-logo::before {

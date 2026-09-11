@@ -295,6 +295,18 @@ export const config = convict({
     default: 'feedback@example.gov.uk',
     env: 'FEEDBACK_EMAIL'
   },
+  logoFilename: {
+    doc: 'Filename of the header logo, relative to the assets images directory',
+    format: String,
+    default: 'images/borchester-logo-yellow.svg',
+    env: 'LOGO_FILENAME'
+  },
+  logoAltText: {
+    doc: 'Alt text for the header logo',
+    format: String,
+    default: 'Borchester District Council',
+    env: 'LOGO_ALT_TEXT'
+  },
   saveAndExit: {
     expiryDays: {
       doc: 'Number of days a save-and-exit link remains valid',
