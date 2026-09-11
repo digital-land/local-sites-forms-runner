@@ -1,24 +1,30 @@
 @use "pkg:@defra/forms-engine-plugin";
 @use "pkg:govuk-frontend";
 
-// Colour palette ($brand-primary, $brand-secondary, $brand-background)
-// is injected from the BRAND_COLOUR_* env vars, see webpack.config.js
+// Colour palette: build-time SCSS vars ($brand-primary, $brand-secondary,
+// $brand-background — injected from the BRAND_COLOUR_* env vars, see
+// webpack.config.js) act as the fallback for the CSS custom properties the
+// tenant middleware sets per-request in page.njk, so a Host header match
+// re-themes the page without a rebuild.
+$brand-primary-var: var(--brand-colour-primary, $brand-primary);
+$brand-secondary-var: var(--brand-colour-secondary, $brand-secondary);
+$brand-background-var: var(--brand-colour-background, $brand-background);
 
 .govuk-template {
-  background-color: $brand-background;
+  background-color: $brand-background-var;
 }
 
 .borchester-template__body {
-  background-color: $brand-background;
+  background-color: $brand-background-var;
 }
 
 .borchester-header {
-  background-color: $brand-primary;
-  border-color: $brand-background;
+  background-color: $brand-primary-var;
+  border-color: $brand-background-var;
 }
 
 .borchester-header__container {
-  border-color: $brand-secondary;
+  border-color: $brand-secondary-var;
 }
 
 .borchester-header__logo {
@@ -26,13 +32,13 @@
 }
 
 .govuk-header {
-    background: $brand-primary;
+    background: $brand-primary-var;
 }
 
 .govuk-footer,
 .govuk-template--rebranded .govuk-footer {
-  background: $brand-background;
-  border-top-color: $brand-primary;
+  background: $brand-background-var;
+  border-top-color: $brand-primary-var;
   color: #000000;
 }
 
@@ -43,11 +49,11 @@
 }
 
 .govuk-footer__link:hover {
-  color: $brand-primary;
+  color: $brand-primary-var;
 }
 
 .govuk-footer__section-break {
-  border-bottom-color: $brand-primary;
+  border-bottom-color: $brand-primary-var;
 }
 
 .govuk-footer__copyright-logo::before {

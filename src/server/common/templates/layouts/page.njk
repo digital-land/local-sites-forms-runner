@@ -11,6 +11,13 @@
 
 {% block head %}
   <link href="{{ getAssetPath('stylesheets/application.scss') }}" rel="stylesheet">
+  <style nonce="{{ cspNonce }}">
+    :root {
+      --brand-colour-primary: {{ brandColourPrimary }};
+      --brand-colour-secondary: {{ brandColourSecondary }};
+      --brand-colour-background: {{ brandColourBackground }};
+    }
+  </style>
 {% endblock %}
 
 {% set bodyClasses = "borchester-template__body" %}

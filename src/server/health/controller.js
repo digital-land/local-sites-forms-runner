@@ -5,8 +5,13 @@ import { statusCodes } from '~/src/server/common/constants/status-codes.js'
  * @satisfies {Partial<ServerRoute>}
  */
 export const healthController = {
-  handler(_request, h) {
-    return h.response({ message: 'success' }).code(statusCodes.ok)
+  handler(request, h) {
+    return h
+      .response({
+        message: 'success',
+        tenant: request.app.tenant?.logoAltText ?? null
+      })
+      .code(statusCodes.ok)
   }
 }
 
