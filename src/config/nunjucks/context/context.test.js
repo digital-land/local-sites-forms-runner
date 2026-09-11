@@ -39,7 +39,9 @@ describe('#context', () => {
         serviceName: 'Local Sites',
         serviceUrl: '/',
         phase: 'alpha',
-        feedbackEmail: 'feedback@example.gov.uk'
+        feedbackEmail: 'feedback@example.gov.uk',
+        logoFilename: 'images/borchester-logo-yellow.svg',
+        logoAltText: 'Borchester District Council'
       })
     })
 
@@ -119,7 +121,9 @@ describe('#context cache', () => {
         serviceName: 'Local Sites',
         serviceUrl: '/',
         phase: 'alpha',
-        feedbackEmail: 'feedback@example.gov.uk'
+        feedbackEmail: 'feedback@example.gov.uk',
+        logoFilename: 'images/borchester-logo-yellow.svg',
+        logoAltText: 'Borchester District Council'
       })
     })
   })

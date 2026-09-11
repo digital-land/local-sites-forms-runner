@@ -32,6 +32,8 @@ export function context() {
     serviceUrl: '/',
     phase: config.get('phase'),
     feedbackEmail: config.get('feedbackEmail'),
+    logoFilename: config.get('logoFilename'),
+    logoAltText: config.get('logoAltText'),
     breadcrumbs: [],
     navigation: [],
 
