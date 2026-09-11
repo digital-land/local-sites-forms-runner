@@ -48,7 +48,7 @@ export async function updateSaveAndExitRecord(token, fields) {
   return collection.updateOne({ _id: token }, { $set: fields })
 }
 
-export async function saveUserAnswers(referenceNumber, usersAnswers) {
+export async function saveUserAnswers(referenceNumber, usersAnswers, lpaName) {
   if (!referenceNumber) {
     throw new Error('Missing $$__referenceNumber in context.state')
   }
@@ -59,7 +59,7 @@ export async function saveUserAnswers(referenceNumber, usersAnswers) {
   const document = {
     usersAnswers,
     created_at: new Date().toISOString(),
-    key: config.get('lpa.name')
+    key: lpaName ?? ''
   }
 
   return collection.updateOne(

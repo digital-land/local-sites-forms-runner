@@ -119,7 +119,11 @@ export const saveProgressSubmitController = {
       )
     } else {
       try {
-        await saveUserAnswers(referenceNumber, usersAnswers)
+        await saveUserAnswers(
+          referenceNumber,
+          usersAnswers,
+          request.app.tenant.lpa.name
+        )
         request.logger.info(
           `Saved usersAnswers to MongoDB document _id=${referenceNumber}`
         )

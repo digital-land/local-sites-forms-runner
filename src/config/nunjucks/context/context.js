@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 
 import { config } from '~/src/config/config.js'
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
+import { resolveTenant } from '~/src/server/common/helpers/tenancy/tenants.js'
 
 const logger = createLogger()
 const assetPath = config.get('assetPath')
@@ -15,9 +16,9 @@ const manifestPath = path.join(
 let webpackManifest
 
 /**
- *
+ * @param {Request} [request]
  */
-export function context() {
+export function context(request) {
   if (!webpackManifest) {
     try {
       webpackManifest = JSON.parse(readFileSync(manifestPath, 'utf-8'))
@@ -26,14 +27,19 @@ export function context() {
     }
   }
 
+  const tenant = request?.app?.tenant ?? resolveTenant(undefined)
+
   return {
     assetPath: `${assetPath}/assets`,
-    serviceName: config.get('serviceName'),
+    serviceName: tenant.serviceName,
     serviceUrl: '/',
-    phase: config.get('phase'),
-    feedbackEmail: config.get('feedbackEmail'),
-    logoFilename: config.get('logoFilename'),
-    logoAltText: config.get('logoAltText'),
+    phase: tenant.phase,
+    feedbackEmail: tenant.feedbackEmail,
+    logoFilename: tenant.logoFilename,
+    logoAltText: tenant.logoAltText,
+    brandColourPrimary: tenant.brandColourPrimary,
+    brandColourSecondary: tenant.brandColourSecondary,
+    brandColourBackground: tenant.brandColourBackground,
     breadcrumbs: [],
     navigation: [],
 

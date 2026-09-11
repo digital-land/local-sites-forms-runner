@@ -10,7 +10,7 @@ const logger = createLogger()
  * @param {object} personalisation
  */
 export async function sendNotifyEmail(email, personalisation, templateId) {
-  const apiKey = config.get('notify.localSites.apiKey')
+  const apiKey = config.get('notify.apiKey')
 
   if (!apiKey || !templateId) {
     logger.warn('GOV.UK Notify not configured — skipping email send')
