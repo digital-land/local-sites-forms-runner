@@ -8,6 +8,13 @@ import WebpackAssetsManifest from 'webpack-assets-manifest'
 
 const { NODE_ENV = 'development' } = process.env
 
+const withDefault = (value, fallback) => value ?? fallback
+
+const brandColourVariables =
+  `$brand-primary: ${withDefault(process.env.BRAND_COLOUR_PRIMARY, '#044918')};\n` +
+  `$brand-secondary: ${withDefault(process.env.BRAND_COLOUR_SECONDARY, '#ECA93E')};\n` +
+  `$brand-background: ${withDefault(process.env.BRAND_COLOUR_BACKGROUND, '#FAF1E6')};\n`
+
 const require = createRequire(import.meta.url)
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -121,6 +128,12 @@ export default {
           {
             loader: 'sass-loader',
             options: {
+              // Inserted after any leading `@use` rules, which must stay first in the file
+              additionalData: (content) =>
+                content.replace(
+                  /^((?:@use\s+.*;\s*\n)*)/,
+                  `$1${brandColourVariables}`
+                ),
               sassOptions: {
                 loadPaths: [
                   path.join(dirname, 'src/client/stylesheets'),

@@ -11,6 +11,13 @@
 
 {% block head %}
   <link href="{{ getAssetPath('stylesheets/application.scss') }}" rel="stylesheet">
+  <style nonce="{{ cspNonce }}">
+    :root {
+      --brand-colour-primary: {{ brandColourPrimary }};
+      --brand-colour-secondary: {{ brandColourSecondary }};
+      --brand-colour-background: {{ brandColourBackground }};
+    }
+  </style>
 {% endblock %}
 
 {% set bodyClasses = "borchester-template__body" %}
@@ -18,7 +25,7 @@
 <header class="borchester-header" role="banner">
   <div class="borchester-header__container govuk-width-container">
     <div class="borchester-header__logo">
-      <a href="/"><img src="{{ assetPath }}/images/borchester-logo-yellow.svg" alt="Borchester District Council" /></a>
+      <a href="/"><img src="{{ assetPath }}/{{ logoFilename }}" alt="{{ logoAltText }}" /></a>
     </div>
   </div>
 </header>

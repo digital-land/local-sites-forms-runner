@@ -137,19 +137,21 @@ export const saveAndExitSubmitController = {
 
     request.logger.info(`[DEV] Magic link for ${email}: ${magicLinkUrl}`)
 
+    const tenant = request.app.tenant
+
     try {
       await sendNotifyEmail(
         email,
         {
           ref_number: saveProgress.refNumber ?? '',
-          lpa_name: config.get('lpa.name'),
+          lpa_name: tenant.lpa.name,
           magic_link_url: magicLinkUrl,
           expiry_days: String(expiryDays),
-          lpa_phone_number: config.get('lpa.phone'),
-          lpa_opening_hours: config.get('lpa.openingHours'),
-          lpa_call_charges: config.get('lpa.callCharges')
+          lpa_phone_number: tenant.lpa.phone,
+          lpa_opening_hours: tenant.lpa.openingHours,
+          lpa_call_charges: tenant.lpa.callCharges
         },
-        config.get('notify.localSites.saveAndExitTemplateId')
+        tenant.notify.saveAndExitTemplateId
       )
     } catch (error) {
       request.logger.error(

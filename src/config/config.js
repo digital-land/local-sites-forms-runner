@@ -149,38 +149,20 @@ export const config = convict({
     default: 'ORDNANCE_SURVEY_API_SECRET',
     env: 'ORDNANCE_SURVEY_API_SECRET'
   },
-  lpa: {
-    name: {
-      doc: 'Local Planning Authority name',
-      format: String,
-      default: '',
-      env: 'NOTIFY_SITE_SUBMISSION_LPA_NAME'
-    },
-    email: {
-      doc: 'Local Planning Authority email address',
-      format: String,
-      default: '',
-      env: 'LPA_EMAIL_ADDRESS'
-    },
-    phone: {
-      doc: 'Local Planning Authority contact number',
-      format: String,
-      default: '',
-      env: 'NOTIFY_SITE_SUBMISSION_LPA_PHONE_NUMBER'
-    },
-    openingHours: {
-      doc: 'Local Planning Authority opening hours',
-      format: String,
-      default: '',
-      env: 'NOTIFY_SITE_SUBMISSION_LPA_OPENING_HOURS'
-    },
-    callCharges: {
-      doc: 'Local Planning Authority calling charges',
-      format: String,
-      default: '',
-      env: 'NOTIFY_SITE_SUBMISSION_LPA_CALL_CHARGES'
-    }
+  tenants: {
+    doc: 'JSON object mapping request Host header values to tenant-specific styling, service identity, and email configuration (see src/server/common/helpers/tenancy/tenants.js). Loaded from AWS Secrets Manager in production.',
+    format: String,
+    default: '{}',
+    env: 'TENANTS',
+    sensitive: true
   },
+  defaultTenantHost: /** @type {SchemaObj<string | null>} */ ({
+    doc: 'Host key in `tenants` used when the request Host header does not match any configured tenant.',
+    format: String,
+    nullable: true,
+    default: null,
+    env: 'DEFAULT_TENANT_HOST'
+  }),
   session: {
     cache: {
       engine: {
@@ -283,18 +265,6 @@ export const config = convict({
       env: 'TRACING_HEADER'
     }
   },
-  phase: {
-    doc: 'The current phase of the application.',
-    format: String,
-    default: 'alpha',
-    env: 'PHASE'
-  },
-  feedbackEmail: {
-    doc: 'Email address used for the phase banner feedback link.',
-    format: String,
-    default: 'feedback@example.gov.uk',
-    env: 'FEEDBACK_EMAIL'
-  },
   saveAndExit: {
     expiryDays: {
       doc: 'Number of days a save-and-exit link remains valid',
@@ -310,31 +280,11 @@ export const config = convict({
     }
   },
   notify: {
-    localSites: {
-      apiKey: {
-        doc: 'API key for sending emails to site submitters',
-        format: String,
-        default: '',
-        env: 'NOTIFY_API_KEY'
-      },
-      applicationReceivedTemplateId: {
-        doc: 'Notify template id for sending emails to site submitters',
-        format: String,
-        default: '',
-        env: 'NOTIFY_SITE_SUBMISSION_TEMPLATE_ID'
-      },
-      applicationReceivedLpaTemplateId: {
-        doc: 'Notify template id for sending emails to LPA',
-        format: String,
-        default: '',
-        env: 'NOTIFY_SITE_SUBMISSION_LPA_TEMPLATE_ID'
-      },
-      saveAndExitTemplateId: {
-        doc: 'GOV.UK Notify template ID for save-and-exit magic link email',
-        format: String,
-        default: '',
-        env: 'NOTIFY_SAVE_AND_EXIT_TEMPLATE_ID'
-      }
+    apiKey: {
+      doc: 'GOV.UK Notify API key, shared across all tenants. Per-tenant template IDs live in `tenants`.',
+      format: String,
+      default: '',
+      env: 'NOTIFY_API_KEY'
     }
   },
   mongo: {
