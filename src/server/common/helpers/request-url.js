@@ -10,7 +10,7 @@
  */
 export function getRequestBaseUrl(request) {
   const forwardedProto = request.headers['x-forwarded-proto']?.split(',')[0]
-  const protocol = forwardedProto || request.server.info.protocol
+  const protocol = forwardedProto ?? request.server.info.protocol
   return `${protocol}://${request.info.host}`
 }
 
