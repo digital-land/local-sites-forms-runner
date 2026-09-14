@@ -3,6 +3,7 @@ import { config } from '~/src/config/config.js'
 import callForSitesDefinition from './forms/call-for-sites.json' with { type: 'json' }
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
+import { getRequestBaseUrl } from '~/src/server/common/helpers/request-url.js'
 import { saveUserAnswers } from './common/helpers/mongo-client.js'
 import { buildCsvForReference, createSignedExportUrl } from './export/index.js'
 
@@ -185,7 +186,7 @@ const outputService = {
     }
     // send email to LPA
     try {
-      const baseUrl = `${request.server.info.protocol}://${request.info.host}`
+      const baseUrl = getRequestBaseUrl(request)
       const csvLink = createSignedExportUrl(baseUrl, context.referenceNumber)
 
       let fileSizeLabel = 'N/A'
