@@ -151,7 +151,8 @@ export const saveAndExitSubmitController = {
           lpa_opening_hours: tenant.lpa.openingHours,
           lpa_call_charges: tenant.lpa.callCharges
         },
-        tenant.notify.saveAndExitTemplateId
+        tenant.notify.saveAndExitTemplateId,
+        tenant.notify.apiKey
       )
     } catch (error) {
       request.logger.error(
