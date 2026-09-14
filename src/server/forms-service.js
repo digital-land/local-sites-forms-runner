@@ -174,7 +174,8 @@ const outputService = {
           lpa_opening_hours: tenant.lpa.openingHours,
           lpa_call_charges: tenant.lpa.callCharges
         },
-        tenant.notify.applicationReceivedTemplateId
+        tenant.notify.applicationReceivedTemplateId,
+        tenant.notify.apiKey
       )
     } catch (error) {
       request.logger.error(
@@ -214,7 +215,8 @@ const outputService = {
           file_type: 'CSV',
           file_size: fileSizeLabel
         },
-        tenant.notify.applicationReceivedLpaTemplateId
+        tenant.notify.applicationReceivedLpaTemplateId,
+        tenant.notify.apiKey
       )
     } catch (error) {
       request.logger.error(

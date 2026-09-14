@@ -279,14 +279,6 @@ export const config = convict({
       env: 'SAVE_AND_EXIT_MAX_INVALID_ATTEMPTS'
     }
   },
-  notify: {
-    apiKey: {
-      doc: 'GOV.UK Notify API key, shared across all tenants. Per-tenant template IDs live in `tenants`.',
-      format: String,
-      default: '',
-      env: 'NOTIFY_API_KEY'
-    }
-  },
   mongo: {
     uri: {
       doc: 'MongoDB connection URI',

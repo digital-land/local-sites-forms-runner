@@ -25,6 +25,7 @@ const DEFAULT_TENANT = {
     callCharges: ''
   },
   notify: {
+    apiKey: '',
     applicationReceivedTemplateId: '',
     applicationReceivedLpaTemplateId: '',
     saveAndExitTemplateId: ''
@@ -137,6 +138,7 @@ export function resolveTenant(hostHeader) {
  * @property {string} lpa.openingHours
  * @property {string} lpa.callCharges
  * @property {object} notify
+ * @property {string} notify.apiKey
  * @property {string} notify.applicationReceivedTemplateId
  * @property {string} notify.applicationReceivedLpaTemplateId
  * @property {string} notify.saveAndExitTemplateId
