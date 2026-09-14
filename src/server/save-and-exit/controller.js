@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 
 import { createSaveAndExitRecord } from '~/src/server/common/helpers/mongo-client.js'
 import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
+import { getRequestBaseUrl } from '~/src/server/common/helpers/request-url.js'
 import { config } from '~/src/config/config.js'
 
 const expiryDays = config.get('saveAndExit.expiryDays')
@@ -132,7 +133,7 @@ export const saveAndExitSubmitController = {
       request.logger.error(error, 'Failed to create save_and_exit record')
     }
 
-    const baseUrl = `${request.server.info.protocol}://${request.info.host}`
+    const baseUrl = getRequestBaseUrl(request)
     const magicLinkUrl = `${baseUrl}/call-for-sites/resume?token=${token}`
 
     request.logger.info(`[DEV] Magic link for ${email}: ${magicLinkUrl}`)
