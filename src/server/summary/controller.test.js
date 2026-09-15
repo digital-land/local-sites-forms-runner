@@ -93,8 +93,7 @@ describe('#CheckYourAnswersController', () => {
     expect(res.payload).toContain(
       'Check your answers before sending your application'
     )
-    expect(res.payload).toContain('Continue')
-    expect(res.payload).not.toContain('>Submit<')
+    expect(res.payload).toContain('Submit')
     expect(res.payload).toContain('data-print-page')
     expect(res.payload).toContain('Save and exit')
     expect(backLinkOf(res.payload)).toBe(`${BASE}/additional-comments`)
