@@ -393,12 +393,12 @@
     },
     {
       "path": "/find-the-new-site",
-      "title": "Find the new site",
+      "title": "Select the site boundary",
       "controller": "FindTheNewSiteController",
       "components": [
         {
           "type": "GeospatialField",
-          "title": "Find the new site",
+          "title": "Select the site boundary",
           "name": "DzYjCS",
           "shortDescription": "Site location",
           "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
@@ -733,7 +733,7 @@
     },
     {
       "path": "/site-multiple-owners-name-and-address",
-      "title": "Name and address of the site owners",
+      "title": "Enter the names and addresses of the site owners",
       "components": [
         {
           "type": "Html",
@@ -747,7 +747,7 @@
         {
           "type": "MultilineTextField",
           "name": "siteMultipleOwnersAddress",
-          "title": "Name and address of the site owners",
+          "title": "Enter the names and addresses of the site owners",
           "hint": "",
           "options": {
             "required": true,
@@ -962,7 +962,6 @@
           "type": "MonthYearField",
           "name": "siteReadyForDevelopment",
           "title": "When do you expect the site to be ready for development?",
-          "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
             "earliestMonthYear": 2026
@@ -981,7 +980,6 @@
           "type": "MonthYearField",
           "name": "firstUnitsReadyOnSite",
           "title": "When do you expect the first units to be ready on site?",
-          "hint": "If you do not know the day of completion, enter 01.",
           "options": {
             "required": false,
             "earliestMonthYear": 2026
@@ -994,13 +992,12 @@
     },
     {
       "path": "/site-development-complete",
-      "title": "When do you expect the development to be finished?",
+      "title": "When do you expect the development to be complete?",
       "components": [
         {
           "type": "MonthYearField",
           "name": "siteDevelopmentComplete",
-          "title": "When do you expect the development to be finished?",
-          "hint": "If you do not know the day of completion, enter 01.",
+          "title": "When do you expect the development to be complete?",
           "options": {
             "required": false,
             "earliestMonthYear": 2026

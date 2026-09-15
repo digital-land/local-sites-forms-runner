@@ -12,7 +12,7 @@ const COMPONENT = 'DzfjCS'
 export const CONSTRAINTS_RETURN_KEY = 'constraintsReturnUrl'
 
 /**
- * The "Find the new site" map page. Default rendering, but its Back link
+ * The "Select the site boundary" map page. Default rendering, but its Back link
  * returns to the exact address-lookup sub-step the user came through
  * (?step=select|confirm|manual). When the user reached the map via
  * "Draw on a map" there is no journey step, so the engine's default
