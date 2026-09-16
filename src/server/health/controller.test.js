@@ -21,7 +21,7 @@ describe('#healthController', () => {
     })
     expect(result).toEqual({
       message: 'success',
-      tenant: 'Borchester District Council'
+      tenant: 'Planhamshire District Council'
     })
     expect(statusCode).toBe(statusCodes.ok)
   })
