@@ -57,7 +57,7 @@ export const config = convict({
   serviceName: {
     doc: 'Applications Service Name',
     format: String,
-    default: 'Local Sites'
+    default: 'Submit a site for the local plan'
   },
   root: {
     doc: 'Project root',
