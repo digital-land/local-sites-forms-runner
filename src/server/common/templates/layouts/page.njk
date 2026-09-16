@@ -20,15 +20,27 @@
   </style>
 {% endblock %}
 
-{% set bodyClasses = "borchester-template__body" %}
+{% set bodyClasses = "lpa-branded-layout-template__body" %}
+
 {% block header %}
-<header class="borchester-header" role="banner">
-  <div class="borchester-header__container govuk-width-container">
-    <div class="borchester-header__logo">
-      <a href="/"><img src="{{ assetPath }}/{{ logoFilename }}" alt="{{ logoAltText }}" /></a>
+<div class="govuk-generic-header lpa-branded-layout__header">
+  <div class="govuk-generic-header__container lpa-branded-layout__header-container">
+    <div class="govuk-generic-header__logo">
+      <a href="/" class="govuk-generic-header__homepage-link">
+        
+        <div class="lpa-branded-layout__header-logo-container">
+          {% if logoFilename %}
+          <img src="{{ assetPath }}/{{ logoFilename }}" alt="{{ logoAltText }}" class="lpa-branded-layout__header-logo"/>
+          {% else %}
+          {{ lpaName }} — 
+          {% endif %}
+          {{ serviceName}}
+        </div>
+        
+      </a>
     </div>
   </div>
-</header>
+</div>
 {% endblock %}
 
 {% block pageTitle %}
