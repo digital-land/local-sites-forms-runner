@@ -9,17 +9,17 @@ const logger = createLogger()
  * @type {TenantConfig}
  */
 const DEFAULT_TENANT = {
-  serviceName: 'Local Sites',
-  phase: 'alpha',
+  serviceName: 'Submit a site for the local plan',
+  phase: 'beta',
   feedbackEmail: 'feedback@example.gov.uk',
-  logoFilename: 'images/borchester-logo-yellow.svg',
-  logoAltText: 'Borchester District Council',
-  brandColourPrimary: '#044918',
-  brandColourSecondary: '#ECA93E',
-  brandColourBackground: '#FAF1E6',
+  logoFilename: '',
+  logoAltText: 'Planhamshire District Council',
+  brandColourPrimary: '#0c0c0c',
+  brandColourSecondary: '',
+  brandColourBackground: '',
   lpa: {
-    name: '',
-    email: '',
+    name: 'Planhamshire District Council',
+    email: 'planning@planhamshire.gov.uk',
     phone: '',
     openingHours: '',
     callCharges: ''
