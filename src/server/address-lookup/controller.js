@@ -185,7 +185,7 @@ export class AddressLookupController extends QuestionPageController {
   async handleSelect(request, context, h, payload, journey) {
     const uprn = (payload.uprn ?? '').trim()
     if (!uprn) {
-      const message = 'Select an address'
+      const message = 'Select an address from the list'
       return h.view(
         VIEW,
         this.viewModel(STEPS.select, journey, {
