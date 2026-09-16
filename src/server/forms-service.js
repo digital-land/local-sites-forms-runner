@@ -25,7 +25,8 @@ let monthYearDefinitionCache = null
 function resolveForCurrentMonth() {
   const now = new Date()
   const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const monthIndex = now.getMonth()
+  const month = String(monthIndex + 1).padStart(2, '0')
   const monthYear = `${year}-${month}`
 
   if (monthYearDefinitionCache?.monthYear !== monthYear) {
@@ -42,7 +43,7 @@ function resolveForCurrentMonth() {
     monthYearDefinitionCache = {
       monthYear,
       definition,
-      updatedAt: new Date(year, now.getMonth(), 1)
+      updatedAt: new Date(year, monthIndex, 1)
     }
   }
 

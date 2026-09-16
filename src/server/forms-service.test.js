@@ -74,7 +74,7 @@ describe('formsService', () => {
 
     test('earliestMonthYear is set to the current month and year', async () => {
       jest.useFakeTimers({ doNotFake: ['nextTick'] })
-      jest.setSystemTime(new Date('2030-09-15T12:00:00Z'))
+      jest.setSystemTime(new Date(2030, 8, 15, 12))
 
       const definition = await formsService.getFormDefinition(VALID_ID)
       const components = monthYearComponents(definition)
@@ -89,14 +89,14 @@ describe('formsService', () => {
     test('definition is rebuilt when the month rolls over', async () => {
       jest.useFakeTimers({ doNotFake: ['nextTick'] })
 
-      jest.setSystemTime(new Date('2030-09-30T23:00:00Z'))
+      jest.setSystemTime(new Date(2030, 8, 30, 23))
       const before = await formsService.getFormDefinition(VALID_ID)
 
       for (const component of monthYearComponents(before)) {
-        expect(component.options.earliestMonthYear).toBe('2030-10')
+        expect(component.options.earliestMonthYear).toBe('2030-09')
       }
 
-      jest.setSystemTime(new Date('2030-10-01T01:00:00Z'))
+      jest.setSystemTime(new Date(2030, 9, 1, 1))
       const after = await formsService.getFormDefinition(VALID_ID)
 
       for (const component of monthYearComponents(after)) {
@@ -107,14 +107,14 @@ describe('formsService', () => {
     test('definition is rebuilt when the year rolls over', async () => {
       jest.useFakeTimers({ doNotFake: ['nextTick'] })
 
-      jest.setSystemTime(new Date('2030-12-31T23:00:00Z'))
+      jest.setSystemTime(new Date(2030, 11, 31, 23))
       const before = await formsService.getFormDefinition(VALID_ID)
 
       for (const component of monthYearComponents(before)) {
         expect(component.options.earliestMonthYear).toBe('2030-12')
       }
 
-      jest.setSystemTime(new Date('2031-01-01T01:00:00Z'))
+      jest.setSystemTime(new Date(2031, 0, 1, 1))
       const after = await formsService.getFormDefinition(VALID_ID)
 
       for (const component of monthYearComponents(after)) {
@@ -125,10 +125,10 @@ describe('formsService', () => {
     test('metadata updatedAt changes when the month rolls over', async () => {
       jest.useFakeTimers({ doNotFake: ['nextTick'] })
 
-      jest.setSystemTime(new Date('2030-06-15T12:00:00Z'))
+      jest.setSystemTime(new Date(2030, 5, 15, 12))
       const before = await formsService.getFormMetadata(VALID_SLUG)
 
-      jest.setSystemTime(new Date('2030-07-01T01:00:00Z'))
+      jest.setSystemTime(new Date(2030, 6, 1, 1))
       const after = await formsService.getFormMetadata(VALID_SLUG)
 
       expect(after.live.updatedAt).not.toEqual(before.live.updatedAt)
