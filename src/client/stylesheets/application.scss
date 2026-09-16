@@ -14,7 +14,8 @@ $brand-background-var: var(--brand-colour-background, $brand-background);
 // Override the default GOV.UK font stack. The !important is needed to override the GOV.UK font stack as the govuk-frontend variables can't be overridden in the application.scss file.
 
 * {
-  font-family: "HelveticaNeue", "Helvetica Neue", "Arial", "Helvetica", sans-serif !important;
+  // stylelint-disable-next-line declaration-no-important
+  font-family: HelveticaNeue, "Helvetica Neue", Arial, Helvetica, sans-serif !important;
 }
 
 .lpa-branded-layout-template__body {
