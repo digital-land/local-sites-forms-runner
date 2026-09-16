@@ -20,26 +20,34 @@ const callForSitesResolvedDefinition = JSON.parse(
   )
 )
 
-let yearlyDefinitionCache = null
+let monthYearDefinitionCache = null
 
-function resolveForCurrentYear() {
-  const year = new Date().getFullYear()
-  if (yearlyDefinitionCache?.year !== year) {
+function resolveForCurrentMonth() {
+  const now = new Date()
+  const year = now.getFullYear()
+  const monthIndex = now.getMonth()
+  const month = String(monthIndex + 1).padStart(2, '0')
+  const monthYear = `${year}-${month}`
+
+  if (monthYearDefinitionCache?.monthYear !== monthYear) {
     const definition = structuredClone(callForSitesResolvedDefinition)
+
     for (const page of definition.pages) {
       for (const component of page.components ?? []) {
         if (component.options?.earliestMonthYear !== undefined) {
-          component.options.earliestMonthYear = year
+          component.options.earliestMonthYear = monthYear
         }
       }
     }
-    yearlyDefinitionCache = {
-      year,
+
+    monthYearDefinitionCache = {
+      monthYear,
       definition,
-      updatedAt: new Date(year, 0, 1)
+      updatedAt: new Date(year, monthIndex, 1)
     }
   }
-  return yearlyDefinitionCache
+
+  return monthYearDefinitionCache
 }
 
 // Form metadata
@@ -68,7 +76,7 @@ const callForSitesMetadata = {
 }
 
 function currentCallForSitesMetadata() {
-  const { updatedAt } = resolveForCurrentYear()
+  const { updatedAt } = resolveForCurrentMonth()
   return {
     ...callForSitesMetadata,
     live: { ...author, updatedAt }
@@ -96,7 +104,7 @@ const formsService = {
   getFormDefinition: function (id, /** @type {FormStatus} */ _state) {
     switch (id) {
       case callForSitesMetadata.id:
-        return Promise.resolve(resolveForCurrentYear().definition)
+        return Promise.resolve(resolveForCurrentMonth().definition)
       default:
         return Promise.reject(Boom.notFound())
     }

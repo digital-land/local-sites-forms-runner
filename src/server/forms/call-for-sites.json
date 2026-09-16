@@ -361,7 +361,8 @@
           "shortDescription": "Site boundary selection method",
           "hint": "If the site does not have an address, you can find it on a map.",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select how you want to find the site"
           },
           "schema": {},
           "list": "b1e63a6f-f107-4bb0-8bb1-a64331820000",
@@ -735,15 +736,6 @@
       "path": "/site-multiple-owners-name-and-address",
       "title": "Enter the names and addresses of the site owners",
       "components": [
-        {
-          "type": "Html",
-          "name": "landRegistryGuidance",
-          "title": "Land Registry guidance",
-          "content": "<p class=\"govuk-body\"><a class=\"govuk-link\" href=\"https://www.gov.uk/search-property-information-land-registry\" target=\"_blank\" rel=\"noreferrer noopener\">Search for property information from HM Land Registry (opens in new tab)</a></p>",
-          "options": {},
-          "schema": {},
-          "id": "5325fd9b-1eb1-4cdd-8ae2-737f4a761313"
-        },
         {
           "type": "MultilineTextField",
           "name": "siteMultipleOwnersAddress",

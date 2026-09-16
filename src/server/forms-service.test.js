@@ -64,6 +64,7 @@ describe('formsService', () => {
   describe('earliestMonthYear tracking', () => {
     afterEach(() => {
       jest.useRealTimers()
+      formsService.monthYearDefinitionCache = null
     })
 
     const monthYearComponents = (definition) =>
@@ -71,40 +72,63 @@ describe('formsService', () => {
         .flatMap((p) => p.components ?? [])
         .filter((c) => c.options?.earliestMonthYear !== undefined)
 
-    test('earliestMonthYear is set to the current year', async () => {
+    test('earliestMonthYear is set to the current month and year', async () => {
+      jest.useFakeTimers({ doNotFake: ['nextTick'] })
+      jest.setSystemTime(new Date(2030, 8, 15, 12))
+
       const definition = await formsService.getFormDefinition(VALID_ID)
       const components = monthYearComponents(definition)
+
       expect(components.length).toBeGreaterThan(0)
+
       for (const component of components) {
-        expect(component.options.earliestMonthYear).toBe(
-          new Date().getFullYear()
-        )
+        expect(component.options.earliestMonthYear).toBe('2030-09')
+      }
+    })
+
+    test('definition is rebuilt when the month rolls over', async () => {
+      jest.useFakeTimers({ doNotFake: ['nextTick'] })
+
+      jest.setSystemTime(new Date(2030, 8, 30, 23))
+      const before = await formsService.getFormDefinition(VALID_ID)
+
+      for (const component of monthYearComponents(before)) {
+        expect(component.options.earliestMonthYear).toBe('2030-09')
+      }
+
+      jest.setSystemTime(new Date(2030, 9, 1, 1))
+      const after = await formsService.getFormDefinition(VALID_ID)
+
+      for (const component of monthYearComponents(after)) {
+        expect(component.options.earliestMonthYear).toBe('2030-10')
       }
     })
 
     test('definition is rebuilt when the year rolls over', async () => {
       jest.useFakeTimers({ doNotFake: ['nextTick'] })
 
-      jest.setSystemTime(new Date('2030-12-31T23:00:00Z'))
+      jest.setSystemTime(new Date(2030, 11, 31, 23))
       const before = await formsService.getFormDefinition(VALID_ID)
+
       for (const component of monthYearComponents(before)) {
-        expect(component.options.earliestMonthYear).toBe(2030)
+        expect(component.options.earliestMonthYear).toBe('2030-12')
       }
 
-      jest.setSystemTime(new Date('2031-01-01T01:00:00Z'))
+      jest.setSystemTime(new Date(2031, 0, 1, 1))
       const after = await formsService.getFormDefinition(VALID_ID)
+
       for (const component of monthYearComponents(after)) {
-        expect(component.options.earliestMonthYear).toBe(2031)
+        expect(component.options.earliestMonthYear).toBe('2031-01')
       }
     })
 
-    test('metadata updatedAt changes with the year so the engine model cache invalidates', async () => {
+    test('metadata updatedAt changes when the month rolls over', async () => {
       jest.useFakeTimers({ doNotFake: ['nextTick'] })
 
-      jest.setSystemTime(new Date('2030-06-01T00:00:00Z'))
+      jest.setSystemTime(new Date(2030, 5, 15, 12))
       const before = await formsService.getFormMetadata(VALID_SLUG)
 
-      jest.setSystemTime(new Date('2031-06-01T00:00:00Z'))
+      jest.setSystemTime(new Date(2030, 6, 1, 1))
       const after = await formsService.getFormMetadata(VALID_SLUG)
 
       expect(after.live.updatedAt).not.toEqual(before.live.updatedAt)
