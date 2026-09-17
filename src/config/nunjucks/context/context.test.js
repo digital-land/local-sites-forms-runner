@@ -36,15 +36,16 @@ describe('#context', () => {
         breadcrumbs: [],
         getAssetPath: expect.any(Function),
         navigation: [],
-        serviceName: 'Local Sites',
+        serviceName: 'Submit a site for the local plan',
         serviceUrl: '/',
-        phase: 'alpha',
+        phase: 'beta',
         feedbackEmail: 'feedback@example.gov.uk',
-        logoFilename: 'images/borchester-logo-yellow.svg',
-        logoAltText: 'Borchester District Council',
-        brandColourPrimary: '#044918',
-        brandColourSecondary: '#ECA93E',
-        brandColourBackground: '#FAF1E6'
+        logoFilename: '',
+        logoAltText: 'Planhamshire District Council',
+        lpaName: 'Planhamshire District Council',
+        brandColourPrimary: '#0c0c0c',
+        brandColourSecondary: '',
+        brandColourBackground: ''
       })
     })
 
@@ -121,15 +122,16 @@ describe('#context cache', () => {
         breadcrumbs: [],
         getAssetPath: expect.any(Function),
         navigation: [],
-        serviceName: 'Local Sites',
+        serviceName: 'Submit a site for the local plan',
         serviceUrl: '/',
-        phase: 'alpha',
+        phase: 'beta',
         feedbackEmail: 'feedback@example.gov.uk',
-        logoFilename: 'images/borchester-logo-yellow.svg',
-        logoAltText: 'Borchester District Council',
-        brandColourPrimary: '#044918',
-        brandColourSecondary: '#ECA93E',
-        brandColourBackground: '#FAF1E6'
+        logoFilename: '',
+        logoAltText: 'Planhamshire District Council',
+        lpaName: 'Planhamshire District Council',
+        brandColourPrimary: '#0c0c0c',
+        brandColourSecondary: '',
+        brandColourBackground: ''
       })
     })
   })

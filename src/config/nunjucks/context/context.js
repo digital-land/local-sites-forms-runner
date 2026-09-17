@@ -37,6 +37,7 @@ export function context(request) {
     feedbackEmail: tenant.feedbackEmail,
     logoFilename: tenant.logoFilename,
     logoAltText: tenant.logoAltText,
+    lpaName: tenant.lpa.name,
     brandColourPrimary: tenant.brandColourPrimary,
     brandColourSecondary: tenant.brandColourSecondary,
     brandColourBackground: tenant.brandColourBackground,
