@@ -1,5 +1,6 @@
 @use "pkg:@defra/forms-engine-plugin";
-@use "pkg:govuk-frontend";
+@use "pkg:govuk-frontend" as govuk;
+@use "generic-header";
 
 // Colour palette: build-time SCSS vars ($brand-primary, $brand-secondary,
 // $brand-background — injected from the BRAND_COLOUR_* env vars, see
@@ -10,55 +11,61 @@ $brand-primary-var: var(--brand-colour-primary, $brand-primary);
 $brand-secondary-var: var(--brand-colour-secondary, $brand-secondary);
 $brand-background-var: var(--brand-colour-background, $brand-background);
 
-.govuk-template {
-  background-color: $brand-background-var;
+// Override the default GOV.UK font stack. The !important is needed to override the GOV.UK font stack as the govuk-frontend variables can't be overridden in the application.scss file.
+
+* {
+  // stylelint-disable-next-line declaration-no-important
+  font-family: HelveticaNeue, "Helvetica Neue", Arial, Helvetica, sans-serif !important;
 }
 
-.borchester-template__body {
-  background-color: $brand-background-var;
+.lpa-branded-layout-template__body {
+  background-color: govuk.govuk-colour('white');
 }
 
-.borchester-header {
+.lpa-branded-layout__header {
   background-color: $brand-primary-var;
-  border-color: $brand-background-var;
 }
 
-.borchester-header__container {
-  border-color: $brand-secondary-var;
+.lpa-branded-layout__header-container {
+  max-width: govuk.$govuk-page-width;
+  margin: 0 auto;
+  padding: 0 govuk.govuk-spacing(3);
+  @media #{govuk.govuk-from-breakpoint('tablet')} {
+    padding: 0 govuk.govuk-spacing(6);
+  }
 }
 
-.borchester-header__logo {
-  padding: 10px 0;
+.lpa-branded-layout__header-logo-container {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: flex-start;
+  @media #{govuk.govuk-from-breakpoint('tablet')} {
+    flex-flow: row wrap;
+    align-items: center;
+    height: 100%;
+  }
+  gap: govuk.govuk-spacing(3);
+  @include govuk.govuk-font-size(24);
 }
 
-.govuk-header {
-    background: $brand-primary-var;
+.lpa-branded-layout__header-logo {
+  max-height: 60px;
+  max-width: 100%;
+
+  @media #{govuk.govuk-from-breakpoint('tablet')} {
+    max-width: 25vw;
+    font-size: 1.5rem;
+  }
 }
 
-.govuk-footer,
-.govuk-template--rebranded .govuk-footer {
-  background: $brand-background-var;
-  border-top-color: $brand-primary-var;
-  color: #000000;
+.govuk-generic-header__homepage-link {
+  margin-right: 0;
 }
 
-.govuk-footer__link,
-.govuk-footer__link:link,
-.govuk-footer__link:visited {
-  color: #000000;
+.govuk-footer {
+  border-color: $brand-primary-var;
 }
 
-.govuk-footer__link:hover {
-  color: $brand-primary-var;
-}
-
-.govuk-footer__section-break {
-  border-bottom-color: $brand-primary-var;
-}
-
-.govuk-footer__copyright-logo::before {
-  display: none;
-}
 // Mini map on the check-your-answers page: a non-interactive thumbnail of the
 // drawn site boundary. Library controls/panels are hidden (the OS attribution
 // and logo are kept — required by the OS licence); a PNG snapshot stands in

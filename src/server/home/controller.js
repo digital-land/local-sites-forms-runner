@@ -6,8 +6,8 @@
 export const homeController = {
   handler(_request, h) {
     return h.view('home/index', {
-      pageTitle: 'Suggest a site for the local plan',
-      heading: 'Suggest a site for the local plan'
+      pageTitle: 'Submit a site for the local plan',
+      heading: 'Submit a site for the local plan'
     })
   }
 }

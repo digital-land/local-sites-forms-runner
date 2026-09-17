@@ -21,7 +21,7 @@ describe('#homeController', () => {
     })
 
     expect(result).toEqual(
-      expect.stringContaining('Suggest a site for the local plan |')
+      expect.stringContaining('Submit a site for the local plan |')
     )
     expect(statusCode).toBe(statusCodes.ok)
   })
