@@ -55,6 +55,12 @@ RUN apk update && apk upgrade --no-cache \
     && npm install --global npm@${NPM_VERSION} \
     && npm cache clean --force
 
+# AWS CA bundle for validating DocumentDB's TLS certificate — see
+# MONGO_TLS_CA_FILE in mongo-client.js. Public, not a secret.
+RUN mkdir -p /home/node/certs \
+    && curl -sSf -o /home/node/certs/global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem \
+    && chown -R node:node /home/node/certs
+
 USER node
 WORKDIR /home/node
 
