@@ -152,9 +152,7 @@ export class AddressLookupController extends QuestionPageController {
     const building = (payload.building ?? '').trim()
 
     if (!postcode || !UK_POSTCODE.test(postcode)) {
-      const message = !postcode
-        ? 'Enter a postcode'
-        : 'Enter a valid postcode or enter an address manually'
+      const message = !postcode ? 'Enter postcode' : 'Enter a full UK postcode'
       return h.view(
         VIEW,
         this.viewModel(
