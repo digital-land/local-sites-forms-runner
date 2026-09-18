@@ -75,7 +75,10 @@ jobs:
             fi
 
             if [ -z "${ECS_TASK_DEFINITION:-}" ] && [ -n "${ECS_CLUSTER:-}" ] && [ -n "${ECS_SERVICE:-}" ]; then
-              ECS_TASK_DEFINITION=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" --query 'services[0].taskDefinition' --output text 2>&1 | tee -a deployment-error.log || true)
+              CURRENT_TASK_DEFINITION=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" --query 'services[0].taskDefinition' --output text 2>&1 | tee -a deployment-error.log || true)
+              if [ -n "${CURRENT_TASK_DEFINITION:-}" ]; then
+                ECS_TASK_DEFINITION=$(aws ecs describe-task-definition --task-definition "$CURRENT_TASK_DEFINITION" --query 'taskDefinition.family' --output text 2>&1 | tee -a deployment-error.log || true)
+              fi
             fi
           fi
 
