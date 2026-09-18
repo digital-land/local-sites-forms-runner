@@ -305,6 +305,13 @@ export const config = convict({
       format: String,
       default: 'save_and_exit',
       env: 'MONGO_SAVE_AND_EXIT_COLLECTION'
+    },
+    tlsCaFile: {
+      doc: 'Path to a CA bundle file for validating the MongoDB server TLS certificate. Required for AWS DocumentDB (which uses AWS-issued certs, not a public CA); leave unset for MongoDB Atlas or a local/unencrypted MongoDB.',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'MONGO_TLS_CA_FILE'
     }
   },
   devAuth: {
