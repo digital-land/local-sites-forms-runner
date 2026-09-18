@@ -32,6 +32,10 @@ export const loggerOptions = {
   level: logConfig.level,
   ...formatters[logConfig.format],
   nesting: true,
+  // Requires tenantContext to run beforehand so request.app.tenant is set.
+  getChildBindings(request) {
+    return { req: request, tenant: request.app.tenant?.lpa?.name }
+  },
   mixin() {
     const mixinValues = {}
     const traceId = getTraceId()
