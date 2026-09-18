@@ -228,7 +228,9 @@ export class AddressLookupController extends QuestionPageController {
 
     const fieldErrors = {}
     if (!values.addressLine1) {
-      fieldErrors.addressLine1 = { text: 'Enter address line 1' }
+      fieldErrors.addressLine1 = {
+        text: 'Enter address line 1, typically the building and street'
+      }
     }
     if (!values.town) {
       fieldErrors.town = { text: 'Enter town or city' }
@@ -236,7 +238,7 @@ export class AddressLookupController extends QuestionPageController {
     if (!values.postcode) {
       fieldErrors.postcode = { text: 'Enter postcode' }
     } else if (!UK_POSTCODE.test(values.postcode)) {
-      fieldErrors.postcode = { text: 'Enter a valid postcode' }
+      fieldErrors.postcode = { text: 'Enter a full UK postcode' }
     }
 
     if (Object.keys(fieldErrors).length) {
