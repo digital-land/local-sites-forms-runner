@@ -11,6 +11,7 @@ async function getMongoDb() {
 
   const uri = config.get('mongo.uri')
   const dbName = config.get('mongo.db')
+  const tlsCaFile = config.get('mongo.tlsCaFile')
 
   if (!uri) {
     throw new Error(
@@ -18,7 +19,12 @@ async function getMongoDb() {
     )
   }
 
-  mongoClient = new MongoClient(uri)
+  // tlsCaFile is only set for AWS DocumentDB, which presents an AWS-issued
+  // certificate that isn't in the default trust store (unlike Atlas, which
+  // uses a public CA and needs no extra options).
+  const options = tlsCaFile ? { tls: true, tlsCAFile: tlsCaFile } : {}
+
+  mongoClient = new MongoClient(uri, options)
   await mongoClient.connect()
   mongoDb = mongoClient.db(dbName)
   return mongoDb
