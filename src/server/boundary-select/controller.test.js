@@ -1,6 +1,7 @@
 import { createServer } from '~/src/server/index.js'
 import {
   makeAgent,
+  submit,
   walkToChoice
 } from '~/src/server/common/test-helpers/cfs-journey.js'
 
@@ -31,5 +32,19 @@ describe('#BoundarySelectController', () => {
 
     expect(res.statusCode).toBe(200)
     expect(res.payload).toMatch(/<button[^>]*>\s*Find address/)
+  })
+
+  test('shows an error when no option is selected', async () => {
+    const agent = makeAgent(server)
+    await walkToChoice(agent)
+
+    const res = await submit(
+      agent,
+      '/how-do-you-want-to-select-your-site-boundary',
+      {}
+    )
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toMatch(/Select how you want to find the site/)
   })
 })
