@@ -362,7 +362,9 @@
           "hint": "If the site does not have an address, you can find it on a map.",
           "options": {
             "required": true,
-            "customValidationMessage": "Select how you want to find the site"
+            "customValidationMessages": {
+              "any.required": "Select how you want to find the site"
+            }
           },
           "schema": {},
           "list": "b1e63a6f-f107-4bb0-8bb1-a64331820000",
