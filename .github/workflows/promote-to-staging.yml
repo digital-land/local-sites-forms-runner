@@ -1,0 +1,86 @@
+name: Promote to staging
+run-name: Promote to staging - run #${{ inputs.run_id }} by @${{ github.actor }}
+
+# Manual gate between dev and staging. Trigger this from the Actions tab
+# once a "Publish" run's dev build/deploy looks good.
+#
+# run_id is the "Publish" workflow run to promote — open that run in the
+# Actions tab and copy the number from its URL
+# (.../actions/runs/<run_id>). This downloads the exact image artifact
+# build-and-push-dev produced there (never rebuilt) and re-pushes it,
+# retagged, to staging's ECR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Publish workflow run ID to promote (from its Actions tab URL)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+
+jobs:
+  promote-to-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-2' }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+    outputs:
+      image-uri: ${{ steps.push-image.outputs.image-uri }}
+    steps:
+      - name: Download image artifact from the chosen Publish run
+        uses: actions/download-artifact@v4
+        with:
+          name: app-image
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.run_id }}
+
+      - name: Load Docker image
+        id: load-image
+        run: |
+          LOADED_TAG="$(docker load -i app-image.tar | sed -n 's/^Loaded image: //p')"
+          if [ -z "$LOADED_TAG" ]; then
+            echo "Could not determine the loaded image tag from 'docker load' output"
+            exit 1
+          fi
+          echo "loaded-tag=$LOADED_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Retag and push to staging ECR
+        id: push-image
+        run: |
+          if [ -z "$ECR_REPOSITORY" ]; then
+            echo "ECR_REPOSITORY is not set"
+            exit 1
+          fi
+
+          LOADED_TAG="${{ steps.load-image.outputs.loaded-tag }}"
+          RELEASE_TAG="${LOADED_TAG##*:}"
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${RELEASE_TAG}"
+
+          docker tag "$LOADED_TAG" "$IMAGE_URI"
+          docker push "$IMAGE_URI"
+
+          echo "image-uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+
+  deploy-staging:
+    needs: [promote-to-staging]
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      image-uri: ${{ needs.promote-to-staging.outputs.image-uri }}
