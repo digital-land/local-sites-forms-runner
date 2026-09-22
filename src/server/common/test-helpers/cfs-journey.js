@@ -76,7 +76,9 @@ export async function walkToChoice(agent) {
     behalfOfSomeoneElse: 'false'
   })
   await submit(agent, '/describes-you', { describesYou: 'Private individual' })
-  await submit(agent, '/connection-to-site', { DyfjCS: 'Land owner' })
+  await submit(agent, '/connection-to-site', {
+    yourMainConnectionToTheSite: 'Land owner'
+  })
   await submit(agent, '/your-contact-details', {
     title: 'Mr',
     firstName: 'John',
@@ -96,7 +98,7 @@ export async function walkToFindAnAddress(agent) {
 }
 
 /**
- * A minimal valid GeospatialField (DzYjCS) value: a single closed Polygon. Pass a
+ * A minimal valid GeospatialField (geoSpatialCoordinates) value: a single closed Polygon. Pass a
  * different set of coordinates (see `boundaryAt`) to simulate redrawing the site.
  */
 export const SITE_BOUNDARY = [
@@ -148,7 +150,7 @@ export function boundaryAt(d) {
 /** POST a drawn boundary to /find-the-new-site (redraw or first draw). */
 export function drawBoundary(agent, features) {
   return submit(agent, '/find-the-new-site', {
-    DzYjCS: JSON.stringify(features)
+    geoSpatialCoordinates: JSON.stringify(features)
   })
 }
 
@@ -195,24 +197,41 @@ export async function walkUsageToSummary(agent) {
   await submit(agent, '/has-the-site-been-marketed', {
     hasTheSiteBeenMarketed: 'false'
   })
-  const emptyDate = (name) => ({
-    [`${name}__month`]: '',
-    [`${name}__year`]: ''
-  })
+  // earliestMonthYear is rewritten to the current month at request time (see
+  // resolveForCurrentMonth in forms-service.js), so these must stay relative
+  // to today rather than a fixed date. Start at least 1 month out — the
+  // engine's date comparison mixes a local-time parse against a UTC
+  // earliestMonthYear boundary, so the exact current month can fail
+  // validation by an hour depending on timezone/DST.
+  const monthsFromNow = (n) => {
+    const date = new Date()
+    date.setMonth(date.getMonth() + n)
+    return {
+      month: String(date.getMonth() + 1),
+      year: String(date.getFullYear())
+    }
+  }
+  const monthYear = (name, n) => {
+    const { month, year } = monthsFromNow(n)
+    return {
+      [`${name}__month`]: month,
+      [`${name}__year`]: year
+    }
+  }
   await submit(
     agent,
     '/site-ready-for-development',
-    emptyDate('siteReadyForDevelopment')
+    monthYear('siteReadyForDevelopment', 1)
   )
   await submit(
     agent,
     '/first-units-ready-on-site',
-    emptyDate('firstUnitsReadyOnSite')
+    monthYear('firstUnitsReadyOnSite', 4)
   )
   await submit(
     agent,
     '/site-development-complete',
-    emptyDate('siteDevelopmentComplete')
+    monthYear('siteDevelopmentComplete', 7)
   )
   await submit(agent, '/additional-comments', { additionalComments: '' })
 }

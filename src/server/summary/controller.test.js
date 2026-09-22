@@ -281,7 +281,7 @@ describe('#CheckYourAnswersController', () => {
 
     Wreck.get.mockResolvedValue(GREEN_BELT)
     let res = await submit(agent, `/find-the-new-site?returnUrl=${RET}`, {
-      DzYjCS: JSON.stringify(boundaryAt(0.05))
+      geoSpatialCoordinates: JSON.stringify(boundaryAt(0.05))
     })
     // Not straight back to the summary — the constraints check runs first
     expect(res.headers.location).toBe(LIST)
@@ -320,7 +320,7 @@ describe('#CheckYourAnswersController', () => {
 
     Wreck.get.mockResolvedValue(EMPTY)
     let res = await submit(agent, `/find-the-new-site?returnUrl=${RET}`, {
-      DzYjCS: JSON.stringify(boundaryAt(0.05))
+      geoSpatialCoordinates: JSON.stringify(boundaryAt(0.05))
     })
     expect(res.headers.location).toBe(LIST)
 

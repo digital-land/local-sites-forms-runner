@@ -3,7 +3,7 @@ import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/i
 import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
 
 const YAR_KEY = 'addressLookupJourney'
-const COMPONENT = 'DzfjCS'
+const COMPONENT = 'appliedSite'
 
 /**
  * Where the constraints list stores a pending check-your-answers return
