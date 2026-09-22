@@ -220,7 +220,7 @@
         {
           "type": "RadiosField",
           "title": "What is your main connection to the site?",
-          "name": "DyfjCS",
+          "name": "yourMainConnectionToTheSite",
           "shortDescription": "Connection to site",
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a1",
@@ -382,7 +382,7 @@
         {
           "type": "UkAddressField",
           "title": "Find an address",
-          "name": "DzfjCS",
+          "name": "appliedSite",
           "shortDescription": "Site location",
           "hint": "",
           "options": {
@@ -402,7 +402,7 @@
         {
           "type": "GeospatialField",
           "title": "Select the site boundary",
-          "name": "DzYjCS",
+          "name": "geoSpatialCoordinates",
           "shortDescription": "Site location",
           "hint": "If the site doesn't have an address you can select the site on a map. You can upload a shapefile of your site boundary after selecting the site.",
           "options": {
@@ -957,7 +957,7 @@
           "name": "siteReadyForDevelopment",
           "title": "When do you expect the site to be ready for development?",
           "options": {
-            "required": false,
+            "required": true,
             "earliestMonthYear": 2026
           },
           "schema": {},
@@ -975,7 +975,7 @@
           "name": "firstUnitsReadyOnSite",
           "title": "When do you expect the first units to be ready on site?",
           "options": {
-            "required": false,
+            "required": true,
             "earliestMonthYear": 2026
           },
           "schema": {},
@@ -993,7 +993,7 @@
           "name": "siteDevelopmentComplete",
           "title": "When do you expect the development to be complete?",
           "options": {
-            "required": false,
+            "required": true,
             "earliestMonthYear": 2026
           },
           "schema": {},
@@ -1063,7 +1063,7 @@
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011a0"
     },
     {
-      "title": "List for question DyfjCS",
+      "title": "List for question yourMainConnectionToTheSite",
       "name": "fXiZlR",
       "type": "string",
       "items": [

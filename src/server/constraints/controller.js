@@ -153,7 +153,7 @@ function siteFeatureCollection(features) {
   }
 }
 
-const ADDRESS_COMPONENT = 'DzfjCS'
+const ADDRESS_COMPONENT = 'appliedSite'
 
 /**
  * The chosen address coordinate (from the address-lookup step), used to centre
@@ -210,7 +210,7 @@ export class ConstraintsPageController extends QuestionPageController {
    * Returns either an h.view or an h.redirect.
    */
   async renderList(request, context, h, extraError) {
-    const features = context.state?.DzYjCS
+    const features = context.state?.geoSpatialCoordinates
     const mapInitialCenter = mapCenterFromState(context.state)
     const { featureCollection, groups, error } = await fetchConstraints(
       request,
@@ -302,7 +302,7 @@ export class ConstraintsPageController extends QuestionPageController {
         return this.handleSaveAndExit(request, context, h)
       }
 
-      const features = context.state?.DzYjCS
+      const features = context.state?.geoSpatialCoordinates
       const { groups, error } = await fetchConstraints(request, features)
 
       if (error) {
