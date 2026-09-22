@@ -36,7 +36,7 @@
 
       <div id="constraints-map" class="map-container" style="height: 400px; margin-bottom: 20px;"></div>
 
-      <h2 class="govuk-heading-s">Check potential constraints</h2>
+      <h2 class="govuk-heading-m">Check potential constraints</h2>
 
       <script type="application/json" id="constraints-geojson" nonce="{{ cspNonce }}">{{ data.payload | dump | safe }}</script>
       <script type="application/json" id="site-geojson" nonce="{{ cspNonce }}">{{ data.siteGeoJSON | dump | safe }}</script>
