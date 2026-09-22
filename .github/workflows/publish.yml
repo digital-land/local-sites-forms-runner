@@ -1,20 +1,27 @@
 name: Publish
 run-name: Publish - ${{ github.head_ref || github.ref_name }} by @${{ github.actor }}
 
+# Pipeline: test -> build & push to dev ECR -> deploy to dev ECS
+# -> promote the same image to staging ECR -> deploy to staging ECS
+# -> promote the same image to prod ECR -> deploy to prod ECS.
+#
+# dev deploys automatically on every push to main, then promotes straight
+# through to staging and prod with no manual gate — "promote-to-staging" and
+# "promote-to-prod" run under the `staging` and `prod` GitHub Actions
+# environments only to scope each one's AWS_ROLE_ARN/ECR/ECS variables, not
+# to pause for approval. Required reviewers (the actual pause) needs GitHub
+# Team/Enterprise for a private repo; add it under that environment's
+# Settings > Environments > Deployment protection rules if the plan changes.
+#
+# The image is only ever built once, in build-and-push-dev. Every later
+# stage downloads that exact artifact and re-pushes it (retagged) to its
+# own environment's ECR, so what passed dev and staging is byte-for-byte
+# what reaches prod.
+
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Environment'
-        required: true
-        default: 'development'
-  workflow_call:
-    outputs:
-      image-uri:
-        description: Built image URI
-        value: ${{ jobs.publish.outputs.image-uri }}
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -23,12 +30,14 @@ permissions:
 jobs:
   test:
     uses: ./.github/workflows/test.yml
-    
-  publish:
+
+  build-and-push-dev:
     runs-on: ubuntu-latest
     needs: [test]
+    environment: development
     outputs:
       image-uri: ${{ steps.build-image.outputs.image-uri }}
+      release-tag: ${{ steps.build-image.outputs.release-tag }}
     env:
       AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-2' }}
       ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
@@ -39,13 +48,9 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::062073933793:role/GitHubAction-AssumeRoleWithAction
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           role-session-name: GitHub_to_AWS_via_FederatedOIDC
-          aws-region: eu-west-2
-
-      - name: Check GetCallerIdentity
-        run: |
-          aws sts get-caller-identity
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Log in to Amazon ECR
         id: login-ecr
@@ -63,6 +68,7 @@ jobs:
           IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${RELEASE_TAG}"
           echo "IMAGE_URI=$IMAGE_URI" >> "$GITHUB_ENV"
           echo "image-uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+          echo "release-tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
           docker build --no-cache --tag "$IMAGE_URI" .
 
@@ -75,14 +81,134 @@ jobs:
         run: |
           trivy image --pkg-relationships direct "${{ steps.build-image.outputs.image-uri }}"
 
-      - name: Push Docker image to Amazon ECR
+      - name: Push Docker image to dev ECR
         run: |
           docker push "${{ steps.build-image.outputs.image-uri }}"
 
-  deploy:
-    needs: [publish]
-    if: success()
+      - name: Save image for later promotion
+        run: |
+          docker save "${{ steps.build-image.outputs.image-uri }}" -o app-image.tar
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-image
+          path: app-image.tar
+          retention-days: 1
+
+  deploy-dev:
+    needs: [build-and-push-dev]
     uses: ./.github/workflows/deploy.yml
     with:
-      environment: ${{ vars.DEPLOY_ENVIRONMENT || 'development' }}
-      image-uri: ${{ needs.publish.outputs.image-uri }}
+      environment: development
+      image-uri: ${{ needs.build-and-push-dev.outputs.image-uri }}
+
+  promote-to-staging:
+    runs-on: ubuntu-latest
+    needs: [deploy-dev, build-and-push-dev]
+    # Running under the `staging` environment is what pauses this job for
+    # manual approval - see required reviewers on this environment.
+    environment: staging
+    outputs:
+      image-uri: ${{ steps.push-image.outputs.image-uri }}
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-2' }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+    steps:
+      - name: Download image artifact built for dev
+        uses: actions/download-artifact@v4
+        with:
+          name: app-image
+
+      - name: Load Docker image
+        run: docker load -i app-image.tar
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Retag and push to staging ECR
+        id: push-image
+        run: |
+          if [ -z "$ECR_REPOSITORY" ]; then
+            echo "ECR_REPOSITORY is not set"
+            exit 1
+          fi
+
+          RELEASE_TAG="${{ needs.build-and-push-dev.outputs.release-tag }}"
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${RELEASE_TAG}"
+          DEV_IMAGE_URI="${{ needs.build-and-push-dev.outputs.image-uri }}"
+
+          docker tag "$DEV_IMAGE_URI" "$IMAGE_URI"
+          docker push "$IMAGE_URI"
+
+          echo "image-uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+
+  deploy-staging:
+    needs: [promote-to-staging]
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      image-uri: ${{ needs.promote-to-staging.outputs.image-uri }}
+
+  promote-to-prod:
+    runs-on: ubuntu-latest
+    needs: [deploy-staging, build-and-push-dev]
+    # Running under the `prod` environment is what pauses this job for
+    # manual approval - see required reviewers on this environment.
+    environment: prod
+    outputs:
+      image-uri: ${{ steps.push-image.outputs.image-uri }}
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-2' }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+    steps:
+      - name: Download image artifact built for dev
+        uses: actions/download-artifact@v4
+        with:
+          name: app-image
+
+      - name: Load Docker image
+        run: docker load -i app-image.tar
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Retag and push to prod ECR
+        id: push-image
+        run: |
+          if [ -z "$ECR_REPOSITORY" ]; then
+            echo "ECR_REPOSITORY is not set"
+            exit 1
+          fi
+
+          RELEASE_TAG="${{ needs.build-and-push-dev.outputs.release-tag }}"
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${RELEASE_TAG}"
+          DEV_IMAGE_URI="${{ needs.build-and-push-dev.outputs.image-uri }}"
+
+          docker tag "$DEV_IMAGE_URI" "$IMAGE_URI"
+          docker push "$IMAGE_URI"
+
+          echo "image-uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+
+  deploy-prod:
+    needs: [promote-to-prod]
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: prod
+      image-uri: ${{ needs.promote-to-prod.outputs.image-uri }}
