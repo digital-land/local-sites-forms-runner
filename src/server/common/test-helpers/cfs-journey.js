@@ -197,24 +197,41 @@ export async function walkUsageToSummary(agent) {
   await submit(agent, '/has-the-site-been-marketed', {
     hasTheSiteBeenMarketed: 'false'
   })
-  const emptyDate = (name) => ({
-    [`${name}__month`]: '',
-    [`${name}__year`]: ''
-  })
+  // earliestMonthYear is rewritten to the current month at request time (see
+  // resolveForCurrentMonth in forms-service.js), so these must stay relative
+  // to today rather than a fixed date. Start at least 1 month out — the
+  // engine's date comparison mixes a local-time parse against a UTC
+  // earliestMonthYear boundary, so the exact current month can fail
+  // validation by an hour depending on timezone/DST.
+  const monthsFromNow = (n) => {
+    const date = new Date()
+    date.setMonth(date.getMonth() + n)
+    return {
+      month: String(date.getMonth() + 1),
+      year: String(date.getFullYear())
+    }
+  }
+  const monthYear = (name, n) => {
+    const { month, year } = monthsFromNow(n)
+    return {
+      [`${name}__month`]: month,
+      [`${name}__year`]: year
+    }
+  }
   await submit(
     agent,
     '/site-ready-for-development',
-    emptyDate('siteReadyForDevelopment')
+    monthYear('siteReadyForDevelopment', 1)
   )
   await submit(
     agent,
     '/first-units-ready-on-site',
-    emptyDate('firstUnitsReadyOnSite')
+    monthYear('firstUnitsReadyOnSite', 4)
   )
   await submit(
     agent,
     '/site-development-complete',
-    emptyDate('siteDevelopmentComplete')
+    monthYear('siteDevelopmentComplete', 7)
   )
   await submit(agent, '/additional-comments', { additionalComments: '' })
 }
