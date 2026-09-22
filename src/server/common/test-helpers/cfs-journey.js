@@ -76,7 +76,9 @@ export async function walkToChoice(agent) {
     behalfOfSomeoneElse: 'false'
   })
   await submit(agent, '/describes-you', { describesYou: 'Private individual' })
-  await submit(agent, '/connection-to-site', { DyfjCS: 'Land owner' })
+  await submit(agent, '/connection-to-site', {
+    yourMainConnectionToTheSite: 'Land owner'
+  })
   await submit(agent, '/your-contact-details', {
     title: 'Mr',
     firstName: 'John',
@@ -96,7 +98,7 @@ export async function walkToFindAnAddress(agent) {
 }
 
 /**
- * A minimal valid GeospatialField (DzYjCS) value: a single closed Polygon. Pass a
+ * A minimal valid GeospatialField (geoSpatialCoordinates) value: a single closed Polygon. Pass a
  * different set of coordinates (see `boundaryAt`) to simulate redrawing the site.
  */
 export const SITE_BOUNDARY = [
@@ -148,7 +150,7 @@ export function boundaryAt(d) {
 /** POST a drawn boundary to /find-the-new-site (redraw or first draw). */
 export function drawBoundary(agent, features) {
   return submit(agent, '/find-the-new-site', {
-    DzYjCS: JSON.stringify(features)
+    geoSpatialCoordinates: JSON.stringify(features)
   })
 }
 

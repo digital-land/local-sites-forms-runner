@@ -117,13 +117,15 @@ export class CheckYourAnswersController extends SummaryPageController {
    * textual answer only.
    */
   addSiteMiniMap(viewModel, state) {
-    const features = state.DzYjCS
+    const features = state.geoSpatialCoordinates
     if (!Array.isArray(features) || !features.length) {
       return
     }
 
     viewModel.details.forEach((detail, sectionIndex) => {
-      const index = detail.items.findIndex((item) => item.name === 'DzYjCS')
+      const index = detail.items.findIndex(
+        (item) => item.name === 'geoSpatialCoordinates'
+      )
       if (index === -1) {
         return
       }
