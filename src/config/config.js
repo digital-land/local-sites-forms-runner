@@ -13,7 +13,7 @@ const isDevelopment = process.env.NODE_ENV === 'development'
 
 // Load secrets from AWS
 if (process.env.NODE_ENV === 'production' && process.env.AWS_SECRETS_NAME) {
-  await loadSecretsFromManager('/local-sites-app/dev/')
+  await loadSecretsFromManager(process.env.AWS_SECRETS_NAME)
 }
 
 export const config = convict({
