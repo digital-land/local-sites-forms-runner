@@ -136,7 +136,7 @@ describe('Application sent confirmation page', () => {
     // 3. Finish the journey in the resumed session and submit
     Wreck.get.mockResolvedValue(EMPTY)
     await submit(resumed, '/find-the-new-site', {
-      DzYjCS: JSON.stringify(SITE_BOUNDARY)
+      geoSpatialCoordinates: JSON.stringify(SITE_BOUNDARY)
     })
     await resumed.get(`${BASE}/which-constraints-apply`)
     await submit(resumed, '/no-constraints', { noConstraints: 'false' })

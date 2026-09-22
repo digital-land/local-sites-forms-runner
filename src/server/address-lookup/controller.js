@@ -9,7 +9,7 @@ import {
 
 const VIEW = 'address-lookup/index'
 const YAR_KEY = 'addressLookupJourney'
-const COMPONENT = 'DzfjCS'
+const COMPONENT = 'appliedSite'
 const CHOICE_PATH = '/how-do-you-want-to-select-your-site-boundary'
 const NEXT_PATH = '/find-the-new-site'
 const SAVE_AND_EXIT = 'save-and-exit'
