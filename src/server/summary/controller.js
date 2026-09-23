@@ -14,7 +14,7 @@ const QUESTION_PATH = '/call-for-sites/constraint-question'
  * default (the component's title, verbatim) isn't always the clearest
  * context for screen reader users.
  */
-const VISUALLY_HIDDEN_TEXT_OVERRIDES = {
+export const VISUALLY_HIDDEN_TEXT_OVERRIDES = {
   behalfOfSomeoneElse: 'Submitted on behalf of someone else',
   behalfOfSomeoneElseType: 'Organisation',
   theirConnectionToSite: 'Connection to site',
