@@ -8,6 +8,61 @@ import { getConstraintMeta } from '~/src/server/constraints/metadata.js'
 const SUMMARY_PATH = '/call-for-sites/summary'
 const QUESTION_PATH = '/call-for-sites/constraint-question'
 
+/**
+ * Overrides for the "Change" link's visually-hidden text on specific
+ * engine-generated summary rows, keyed by component name — the engine's
+ * default (the component's title, verbatim) isn't always the clearest
+ * context for screen reader users.
+ */
+const VISUALLY_HIDDEN_TEXT_OVERRIDES = {
+  behalfOfSomeoneElse: 'Submitted on behalf of someone else',
+  behalfOfSomeoneElseType: 'Organisation',
+  theirConnectionToSite: 'Connection to site',
+  explainTheirConnection: 'Connection to site',
+  theirTitle: 'their title',
+  theirFirstName: 'their first name',
+  theirLastName: 'their last name',
+  theirOrganisation: 'their organisation',
+  theirPhone: 'their phone number',
+  theirEmail: 'their email address',
+  describesYou: 'Organisation',
+  yourMainConnectionToTheSite: 'Connection to site',
+  otherSiteConnection: 'Connection to site',
+  title: 'your title',
+  firstName: 'your first name',
+  lastName: 'your last name',
+  organisation: 'your organisation',
+  phoneNumber: 'your phone number',
+  emailAddress: 'your email address',
+  boundarySelect: 'Find site',
+  appliedSite: 'Site address',
+  anyOtherConstraints: 'Aware of other constraints',
+  explainConstraints: 'Other constraints details',
+  currentSiteUsage: 'Site use',
+  provideUsageDescription: 'Other site use',
+  existingUseOfSiteWithLease: 'Existing uses',
+  siteCouldBeUsedFor: 'Site could be used for',
+  provideProposedUsageDescription: 'Other site uses',
+  jobsCreated: 'Jobs created',
+  homesProvided: 'Homes created',
+  siteUsedForMultipleDevelopments: 'Joined with adjacent sites',
+  siteMultipleOwners: 'Multiple land owners',
+  siteMultipleOwnersAddress: 'Multiple land owner details',
+  anySiteAccessIssues: 'Access issues',
+  existingVehicleAccess: 'Vehicle access',
+  provideVehicleAccessExplanation: 'New vehicle access details',
+  contaminationOrPollutionConstraints: 'Contamination or pollution constraints',
+  dangerousSubstancesOnSite: 'Dangerous substances',
+  anyOfTheseConstraintsApply: 'Additional constraints',
+  provideDetailsOfConstraints: 'Additional constraints details',
+  hasTheSiteBeenMarketed: 'Marketed',
+  howHasTheSiteBeenMarketed: 'Marketing details',
+  siteReadyForDevelopment: 'Ready for development date',
+  firstUnitsReadyOnSite: 'First units ready date',
+  siteDevelopmentComplete: 'Development completion date',
+  additionalComments: 'Additional comments'
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -62,7 +117,7 @@ function constraintRow(group, mitigation) {
           href,
           text: 'Change',
           classes: 'govuk-link--no-visited-state',
-          visuallyHiddenText: label
+          visuallyHiddenText: label + ' mitigation'
         }
       ]
     }
@@ -80,7 +135,7 @@ export class CheckYourAnswersController extends SummaryPageController {
   getSummaryViewModel(request, context) {
     const viewModel = super.getSummaryViewModel(request, context)
     const { state } = context
-
+    this.applyVisuallyHiddenTextOverrides(viewModel)
     // details[i].items maps 1:1 onto checkAnswers[i].summaryList.rows, so a
     // shared index keeps both structures (display + submission data) in sync.
     viewModel.details.forEach((detail, sectionIndex) => {
@@ -108,6 +163,28 @@ export class CheckYourAnswersController extends SummaryPageController {
     this.addSiteMiniMap(viewModel, state)
 
     return viewModel
+  }
+
+  /**
+   * Swap in the clearer visually-hidden text configured in
+   * VISUALLY_HIDDEN_TEXT_OVERRIDES for specific rows' "Change" links, in
+   * place of the engine's default (the component's title, verbatim).
+   */
+  applyVisuallyHiddenTextOverrides(viewModel) {
+    viewModel.details.forEach((detail, sectionIndex) => {
+      detail.items.forEach((item, itemIndex) => {
+        const override = VISUALLY_HIDDEN_TEXT_OVERRIDES[item.name]
+        if (!override) {
+          return
+        }
+
+        const row =
+          viewModel.checkAnswers[sectionIndex]?.summaryList.rows[itemIndex]
+        row?.actions?.items.forEach((action) => {
+          action.visuallyHiddenText = override
+        })
+      })
+    })
   }
 
   /**

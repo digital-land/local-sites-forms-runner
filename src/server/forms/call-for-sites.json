@@ -41,7 +41,7 @@
         {
           "type": "RadiosField",
           "title": "What type of person or organisation are you submitting this site on behalf of?",
-          "name": "DyfjJC",
+          "name": "behalfOfSomeoneElseType",
           "shortDescription": "Type of person",
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
@@ -1030,8 +1030,8 @@
   ],
   "lists": [
     {
-      "title": "List for question DyfjJC",
-      "name": "fXiZrL",
+      "title": "List for question behalfOfSomeoneElseType",
+      "name": "behalfOfSomeoneElseTypeList",
       "type": "string",
       "items": [
         {
