@@ -653,17 +653,17 @@
       "condition": "6696addd-8827-4a71-9241-69679c7bf201"
     },
     {
-      "path": "/how-many-homes-will-this-site-provide",
-      "title": "How many homes will this site provide?",
+      "path": "/how-many-homes-will-this-site-create",
+      "title": "How many homes will this site create?",
       "components": [
         {
           "type": "MultilineTextField",
-          "name": "homesProvided",
-          "title": "How many homes will this site provide?",
+          "name": "homescreated",
+          "title": "How many homes will this site create?",
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter how many homes will be provided"
+            "customValidationMessage": "Enter how many homes will be created"
           },
           "schema": {
             "max": 750
@@ -837,7 +837,7 @@
     },
     {
       "path": "/dangerous-substances-on-site",
-      "title": "Explain what dangerous substances are present at this site?",
+      "title": "Tell us what dangerous substances are present at this site?",
       "components": [
         {
           "type": "Html",
@@ -851,7 +851,7 @@
         {
           "type": "MultilineTextField",
           "name": "dangerousSubstancesOnSite",
-          "title": "Explain what dangerous substances are present at this site?",
+          "title": "Tell us what dangerous substances are present at this site?",
           "hint": "",
           "options": {
             "required": true,
@@ -1024,7 +1024,7 @@
     },
     {
       "path": "/summary",
-      "title": "Check your answers before sending your application",
+      "title": "Check your answers before submitting your site",
       "controller": "CheckYourAnswersController"
     }
   ],
