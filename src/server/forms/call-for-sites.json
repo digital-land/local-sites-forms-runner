@@ -658,7 +658,7 @@
       "components": [
         {
           "type": "MultilineTextField",
-          "name": "homescreated",
+          "name": "homesCreated",
           "title": "How many homes will this site create?",
           "hint": "",
           "options": {
