@@ -339,7 +339,7 @@ export class ConstraintsPageController extends QuestionPageController {
           request,
           context,
           h,
-          'You must answer every constraint before continuing.'
+          'Check all potential site constraints'
         )
       }
 

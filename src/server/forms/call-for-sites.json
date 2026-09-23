@@ -512,6 +512,7 @@
           "hint": "",
           "options": {
             "required": true,
+            "customValidationMessage": "Select yes if you are aware of any other constraints",
             "classes": ""
           },
           "schema": {},
@@ -553,7 +554,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011b0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what the site is currently used for"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e771313"
@@ -594,7 +596,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select yes if there are existing uses with a lease"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8a761313"
@@ -685,7 +688,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter how many jobs will be created"
+            "customValidationMessage": "Enter how many permanent jobs will this site create"
           },
           "schema": {
             "max": 750
@@ -707,7 +710,8 @@
           "hint": "",
           "list": "f3cd1316-3d74-463c-92b0-3f6cac3011c0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select yes if you are willing for this site to be joined with adjacent sites"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-717f8a761313"
@@ -726,7 +730,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select yes if the site has multiple owners"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f4a761313"
@@ -767,6 +772,7 @@
           "hint": "For example, if there is a reliance on land owned by another party.",
           "options": {
             "required": true,
+            "customValidationMessage": "Select yes if there are any access issues with the site",
             "classes": ""
           },
           "schema": {},
@@ -786,7 +792,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c1",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select yes if there is existing vehicle access to the site"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cad-8ae2-737f4a761313"
@@ -827,6 +834,7 @@
           "hint": "",
           "options": {
             "required": true,
+            "customValidationMessage": "Select yes if the site has contamination or pollution constraints",
             "classes": ""
           },
           "schema": {},
@@ -855,7 +863,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter a supporting statement"
+            "customValidationMessage": "Enter what dangerous substances are present at this site"
           },
           "schema": {
             "max": 750
@@ -896,7 +904,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter further detail"
+            "customValidationMessage": "Enter information about the additional constraints"
           },
           "schema": {
             "max": 250
@@ -918,6 +926,7 @@
           "hint": "For example, if the site is for sale.",
           "options": {
             "required": true,
+            "customValidationMessage": "Select yes if the site has been marketed",
             "classes": ""
           },
           "schema": {},
@@ -937,7 +946,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter further detail"
+            "customValidationMessage": "Enter details about how the site has been marketed"
           },
           "schema": {
             "max": 250
