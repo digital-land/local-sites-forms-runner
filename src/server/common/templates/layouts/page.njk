@@ -44,7 +44,7 @@
 {% endblock %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors | length }}{{ pageTitle }} | {{ serviceName }}
+  {{ "Error: " if errors | length }} {{ pageTitle }} — {{ serviceName }} — {{ lpaName }}
 {% endblock %}
 
 {% block beforeContent %}
