@@ -223,6 +223,8 @@ export class ConstraintsPageController extends QuestionPageController {
       return h.view('constraints/index', {
         backLink: BACK_LINK,
         mapInitialCenter,
+        pageTitle: 'Potential site constraints',
+        errors: extraError ? [{ text: extraError }] : [],
         data: {
           payload: EMPTY_FEATURE_COLLECTION,
           siteGeoJSON: siteFeatureCollection(features),
@@ -278,6 +280,8 @@ export class ConstraintsPageController extends QuestionPageController {
     return h.view('constraints/index', {
       backLink: BACK_LINK,
       mapInitialCenter,
+      pageTitle: 'Potential site constraints',
+      errors: extraError ? [{ text: extraError }] : [],
       data: {
         payload: featureCollection,
         siteGeoJSON: siteFeatureCollection(features),

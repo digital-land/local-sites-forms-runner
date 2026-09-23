@@ -23,7 +23,7 @@ describe('#errors', () => {
 
     expect(result).toEqual(
       expect.stringContaining(
-        'Page not found | Submit a site for the local plan'
+        'Page not found — Submit a site for the local plan'
       )
     )
     expect(statusCode).toBe(statusCodes.notFound)
