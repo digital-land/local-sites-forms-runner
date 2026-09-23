@@ -80,7 +80,7 @@ describe('Application sent confirmation page', () => {
 
     const status = await agent.get(`${BASE}/status`)
     expect(status.statusCode).toBe(200)
-    expect(status.payload).toContain('Application sent')
+    expect(status.payload).toContain('Site submitted')
     expect(status.payload).toContain('Your reference number')
     // The reference on the page is the one the answers were saved under
     expect(status.payload).toContain(reference)
