@@ -237,7 +237,7 @@ describe('#CheckYourAnswersController', () => {
       `${BASE}/submitting-yourself?returnUrl=${RET}`
     )
     res = await submit(agent, `/submitting-yourself?returnUrl=${RET}`, {
-      DyfjJC: 'Company'
+      behalfOfSomeoneElseType: 'Company'
     })
     expect(res.headers.location).toBe(SUMMARY)
 
