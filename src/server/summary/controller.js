@@ -44,7 +44,7 @@ export const VISUALLY_HIDDEN_TEXT_OVERRIDES = {
   siteCouldBeUsedFor: 'Site could be used for',
   provideProposedUsageDescription: 'Other site uses',
   jobsCreated: 'Jobs created',
-  homesProvided: 'Homes created',
+  homesCreated: 'Homes created',
   siteUsedForMultipleDevelopments: 'Joined with adjacent sites',
   siteMultipleOwners: 'Multiple land owners',
   siteMultipleOwnersAddress: 'Multiple land owner details',
