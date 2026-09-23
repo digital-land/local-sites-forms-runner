@@ -91,7 +91,7 @@ describe('#CheckYourAnswersController', () => {
     const res = await agent.get(SUMMARY)
     expect(res.statusCode).toBe(200)
     expect(res.payload).toContain(
-      'Check your answers before sending your application'
+      'Check your answers before submitting your site'
     )
     expect(res.payload).toContain('Submit')
     expect(res.payload).toContain('data-print-page')
@@ -213,7 +213,7 @@ describe('#CheckYourAnswersController', () => {
 
     const status = await agent.get(`${BASE}/status`)
     expect(status.statusCode).toBe(200)
-    expect(status.payload).toContain('Application sent')
+    expect(status.payload).toContain('Site submitted')
   })
 
   test('changing a branch-opening answer walks only the new pages, each returning to the summary', async () => {
