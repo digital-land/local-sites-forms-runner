@@ -23,6 +23,14 @@ import { ConstraintQuestionController } from '~/src/server/constraints/question-
 import { ConstraintMitigationController } from '~/src/server/constraints/mitigation-controller.js'
 import { NoConstraintsController } from '~/src/server/no-constraints/controller.js'
 import { AwareOfOtherConstraintsController } from '~/src/server/aware-of-any-other-constraints/controller.js'
+import { ExistingUseOfSiteWithLeaseController } from '~/src/server/existing-uses-of-site-with-lease/controller.js'
+import { SiteUsedForMultipleDevelopmentsController } from '~/src/server/site-used-for-multiple-development/controller.js'
+import { SiteCurrentlyUsedForController } from '~/src/server/site-currently-used-for/controller.js'
+import { SiteMultipleOwnersController } from '~/src/server/site-multiple-owners/controller.js'
+import { AnySiteAccessIssuesController } from '~/src/server/any-site-access-issues/controller.js'
+import { ExistingVehicleAccessToSiteController } from '~/src/server/existing-vehicle-access-to-site/controller.js'
+import { ContaminationOrPollutionConstraintsController } from '~/src/server/contamination-or-pollution-constraints/controller.js'
+import { HasTheSiteBeenMarketedController } from '~/src/server/has-the-site-been-marketed/controller.js'
 import { ExplainConstraintsController } from '~/src/server/explain-constraints/controller.js'
 import { AddressLookupController } from '~/src/server/address-lookup/controller.js'
 import { BoundarySelectController } from '~/src/server/boundary-select/controller.js'
@@ -94,11 +102,19 @@ export async function createServer() {
         ConstraintMitigationController,
         NoConstraintsController,
         AwareOfOtherConstraintsController,
+        ExistingUseOfSiteWithLeaseController,
         ExplainConstraintsController,
         AddressLookupController,
         BoundarySelectController,
         FindTheNewSiteController,
         OnBehalfOfSomeoneElseController,
+        SiteCurrentlyUsedForController,
+        SiteUsedForMultipleDevelopmentsController,
+        SiteMultipleOwnersController,
+        AnySiteAccessIssuesController,
+        ExistingVehicleAccessToSiteController,
+        ContaminationOrPollutionConstraintsController,
+        HasTheSiteBeenMarketedController,
         CheckYourAnswersController
       },
       baseUrl: `http://localhost:${config.get('port')}`,

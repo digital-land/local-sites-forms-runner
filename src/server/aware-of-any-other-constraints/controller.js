@@ -1,5 +1,7 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
+import { withCustomValidationMessages } from '~/src/server/common/helpers/custom-validation-message-controller.js'
+
 /**
  * "Are you aware of any other constraints?" page, reached after the applicant has
  * answered every constraint found on their site and pressed Continue.
@@ -9,7 +11,9 @@ import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/i
  * No falls through to `/what-is-site-currently-used-for`), mirroring
  * NoConstraintsController. The only override needed is the back link.
  */
-export class AwareOfOtherConstraintsController extends QuestionPageController {
+export class AwareOfOtherConstraintsController extends withCustomValidationMessages(
+  QuestionPageController
+) {
   /**
    * This page is reached via a redirect from the constraints list rather than the
    * relevance walk, so the default back link is missing/wrong. Point Back at the
