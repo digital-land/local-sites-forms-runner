@@ -546,6 +546,7 @@
     {
       "path": "/what-is-site-currently-used-for",
       "title": "What is the site currently used for?",
+      "controller": "SiteCurrentlyUsedForController",
       "components": [
         {
           "type": "CheckboxesField",
@@ -588,6 +589,7 @@
     {
       "path": "/existing-uses-of-site-with-lease",
       "title": "Are there existing uses on this site with a lease?",
+      "controller": "ExistingUseOfSiteWithLeaseController",
       "components": [
         {
           "type": "RadiosField",
@@ -701,7 +703,8 @@
     },
     {
       "path": "/site-used-for-multiple-developments",
-      "title": "Are you willing for this site to be joined with adjacent sites or used for multiple developments?",
+      "title": "",
+      "controller": "SiteUsedForMultipleDevelopmentsController",
       "components": [
         {
           "type": "RadiosField",
@@ -722,6 +725,7 @@
     {
       "path": "/site-multiple-owners",
       "title": "Does the site have multiple land owners?",
+      "controller": "SiteMultipleOwnersController",
       "components": [
         {
           "type": "RadiosField",
@@ -764,6 +768,7 @@
     {
       "path": "/any-site-access-issues",
       "title": "Are there any access issues with the site?",
+      "controller": "AnySiteAccessIssuesController",
       "components": [
         {
           "type": "YesNoField",
@@ -784,6 +789,7 @@
     {
       "path": "/existing-vehicle-access-to-site",
       "title": "Is there existing vehicle access to and from the public highway?",
+      "controller": "ExistingVehicleAccessToSiteController",
       "components": [
         {
           "type": "RadiosField",
@@ -826,6 +832,7 @@
     {
       "path": "/contamination-or-pollution-constraints",
       "title": "Does the site have any contamination or pollution constraints?",
+      "controller": "ContaminationOrPollutionConstraintsController",
       "components": [
         {
           "type": "YesNoField",
@@ -918,6 +925,7 @@
     {
       "path": "/has-the-site-been-marketed",
       "title": "Has the site been marketed?",
+      "controller": "HasTheSiteBeenMarketedController",
       "components": [
         {
           "type": "YesNoField",
