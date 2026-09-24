@@ -535,6 +535,7 @@
           "hint": "",
           "options": {
             "required": true,
+            "customValidationMessage": "Enter details about the other constraints",
             "maxWords": 750
           },
           "schema": {},
@@ -755,7 +756,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter the site owners' contact details"
+            "customValidationMessage": "Enter the names and addresses of the site owners"
           },
           "schema": {
             "max": 250
