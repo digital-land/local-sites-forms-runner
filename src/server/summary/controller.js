@@ -36,6 +36,7 @@ export const VISUALLY_HIDDEN_TEXT_OVERRIDES = {
   emailAddress: 'your email address',
   boundarySelect: 'Find site',
   appliedSite: 'Site address',
+  geoSpatialCoordinates: 'Site name',
   anyOtherConstraints: 'Aware of other constraints',
   explainConstraints: 'Other constraints details',
   currentSiteUsage: 'Site use',
