@@ -1,9 +1,11 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
 import { safeReturnUrl } from '~/src/server/common/helpers/return-url.js'
+import { withCustomValidationMessages } from '~/src/server/common/helpers/custom-validation-message-controller.js'
 
 const YAR_KEY = 'addressLookupJourney'
 const COMPONENT = 'appliedSite'
+const DESCRIPTION_REQUIRED_MESSAGE = 'Enter a site name or description'
 
 /**
  * Where the constraints list stores a pending check-your-answers return
@@ -18,7 +20,39 @@ export const CONSTRAINTS_RETURN_KEY = 'constraintsReturnUrl'
  * "Draw on a map" there is no journey step, so the engine's default
  * previous-page back link is used (the choice page).
  */
-export class FindTheNewSiteController extends QuestionPageController {
+export class FindTheNewSiteController extends withCustomValidationMessages(
+  QuestionPageController
+) {
+  constructor(model, pageDef) {
+    super(model, pageDef)
+
+    // GeospatialField.getErrors() hardcodes "Enter description for location
+    // N" for the drawn shape's name/description field, ignoring any
+    // customValidationMessage — the same class of engine bug
+    // withCustomValidationMessages works around, but this one can't be
+    // fixed that way: it's set on the "description" sub-error inside
+    // collection.getViewErrors(), which the route handler calls *after*
+    // getViewModel() returns, so rewriting context.errors there gets
+    // clobbered by this method running afterwards. Wrapping the field
+    // instance's own getErrors (rather than replacing it) keeps its
+    // href-per-location logic intact and only overrides the text.
+    const field = this.collection.fields.find(
+      (item) => item.name === 'geoSpatialCoordinates'
+    )
+    if (field) {
+      const originalGetErrors = field.getErrors.bind(field)
+      field.getErrors = (errors) => {
+        const fieldErrors = originalGetErrors(errors)
+        fieldErrors?.forEach((err) => {
+          if (err.name === 'description') {
+            err.text = DESCRIPTION_REQUIRED_MESSAGE
+          }
+        })
+        return fieldErrors
+      }
+    }
+  }
+
   /**
    * Pass the chosen address's coordinate (from the address-lookup step) to the
    * view so the map can centre on it. Read client-side in maps.js.
