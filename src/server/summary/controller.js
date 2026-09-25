@@ -9,6 +9,38 @@ const SUMMARY_PATH = '/call-for-sites/summary'
 const QUESTION_PATH = '/call-for-sites/constraint-question'
 
 /**
+ * Overrides for the visible row heading (key text) on specific engine-generated
+ * summary rows, keyed by component name — the engine's default (the
+ * component's question title, verbatim) is sometimes too long for a summary
+ * row heading.
+ */
+export const SUMMARY_HEADING_OVERRIDES = {
+  behalfOfSomeoneElse: 'Submitted on behalf of someone else',
+  anyOtherConstraints: 'Aware of other constraints',
+  explainConstraints: 'Other constraints details',
+  currentSiteUsage: 'Site use',
+  existingUseOfSiteWithLease: 'Existing uses with a lease',
+  jobsCreated: 'Number of jobs created',
+  siteUsedForMultipleDevelopments:
+    'Willing for site to be joined up with adjacent sites',
+  siteMultipleOwners: 'Multiple land owners',
+  siteMultipleOwnersAddress: 'Land owner names and addresses',
+  anySiteAccessIssues: 'Access issues',
+  existingVehicleAccess: 'Vehicle access',
+  provideVehicleAccessExplanation: 'New vehicle access details',
+  contaminationOrPollutionConstraints: 'Contamination or pollution constraints',
+  dangerousSubstancesOnSite: 'Dangerous substances',
+  anyOfTheseConstraintsApply: 'Additional constraints',
+  provideDetailsOfConstraints: 'Additional constraints details',
+  hasTheSiteBeenMarketed: 'Marketed site',
+  howHasTheSiteBeenMarketed: 'Marketed site details',
+  siteReadyForDevelopment: 'Ready for development date',
+  firstUnitsReadyOnSite: 'First units ready date',
+  siteDevelopmentComplete: 'Development completion date',
+  additionalComments: 'Additional comments'
+}
+
+/**
  * Overrides for the "Change" link's visually-hidden text on specific
  * engine-generated summary rows, keyed by component name — the engine's
  * default (the component's title, verbatim) isn't always the clearest
@@ -137,6 +169,7 @@ export class CheckYourAnswersController extends SummaryPageController {
     const viewModel = super.getSummaryViewModel(request, context)
     const { state } = context
     this.applyVisuallyHiddenTextOverrides(viewModel)
+    this.applySummaryHeadingOverrides(viewModel)
     // details[i].items maps 1:1 onto checkAnswers[i].summaryList.rows, so a
     // shared index keeps both structures (display + submission data) in sync.
     viewModel.details.forEach((detail, sectionIndex) => {
@@ -164,6 +197,28 @@ export class CheckYourAnswersController extends SummaryPageController {
     this.addSiteMiniMap(viewModel, state)
 
     return viewModel
+  }
+
+  /**
+   * Swap in the shorter row headings configured in SUMMARY_HEADING_OVERRIDES,
+   * in place of the engine's default (the component's question title,
+   * verbatim).
+   */
+  applySummaryHeadingOverrides(viewModel) {
+    viewModel.details.forEach((detail, sectionIndex) => {
+      detail.items.forEach((item, itemIndex) => {
+        const override = SUMMARY_HEADING_OVERRIDES[item.name]
+        if (!override) {
+          return
+        }
+
+        const row =
+          viewModel.checkAnswers[sectionIndex]?.summaryList.rows[itemIndex]
+        if (row?.key) {
+          row.key.text = override
+        }
+      })
+    })
   }
 
   /**
