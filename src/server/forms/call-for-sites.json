@@ -8,6 +8,7 @@
     {
       "path": "/on-behalf-of-someone-else",
       "title": "Are you submitting this site on behalf of someone else?",
+      "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
       "controller": "OnBehalfOfSomeoneElseController",
       "components": [
         {
@@ -37,6 +38,7 @@
     {
       "path": "/submitting-yourself",
       "title": "What type of person or organisation are you submitting this site on behalf of?",
+      "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
       "components": [
         {
           "type": "RadiosField",
@@ -58,6 +60,7 @@
     {
       "path": "/their-main-connection-to-site",
       "title": "What is their main connection to the site?",
+      "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
       "components": [
         {
           "type": "RadiosField",
@@ -79,6 +82,7 @@
     {
       "path": "/explain-their-connection",
       "title": "Tell us what their connection to the site is",
+      "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
       "components": [
         {
           "type": "MultilineTextField",
@@ -101,6 +105,7 @@
     {
       "path": "/their-contact-details",
       "title": "Enter their contact details",
+      "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
       "components": [
         {
           "type": "Html",
@@ -196,6 +201,7 @@
     {
       "path": "/describes-you",
       "title": "Which best describes you or your organisation?",
+      "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
       "components": [
         {
           "type": "RadiosField",
@@ -216,6 +222,7 @@
     {
       "path": "/connection-to-site",
       "title": "What is your main connection to the site?",
+      "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
       "components": [
         {
           "type": "RadiosField",
@@ -236,6 +243,7 @@
     {
       "path": "/other-site-connection",
       "title": "Tell us what your connection to the site is",
+      "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
       "components": [
         {
           "type": "MultilineTextField",
@@ -258,6 +266,7 @@
     {
       "path": "/your-contact-details",
       "title": "Enter your contact details",
+      "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
       "components": [
         {
           "type": "Html",
@@ -352,6 +361,7 @@
     {
       "path": "/how-do-you-want-to-select-your-site-boundary",
       "title": "How do you want to find the site?",
+      "section": "e34f96e1-4a0b-494b-bc3e-b0784d8a4dfb",
       "controller": "BoundarySelectController",
       "components": [
         {
@@ -376,6 +386,7 @@
     {
       "path": "/find-an-address",
       "title": "Find an address",
+      "section": "e34f96e1-4a0b-494b-bc3e-b0784d8a4dfb",
       "controller": "AddressLookupController",
       "condition": "b1e63a6f-f107-4bb0-8bb1-a64331820030",
       "components": [
@@ -397,6 +408,7 @@
     {
       "path": "/find-the-new-site",
       "title": "Select the site boundary",
+      "section": "e34f96e1-4a0b-494b-bc3e-b0784d8a4dfb",
       "controller": "FindTheNewSiteController",
       "components": [
         {
@@ -421,6 +433,7 @@
     {
       "path": "/which-constraints-apply",
       "title": "Which constraints apply?",
+      "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "ConstraintsPageController",
       "components": [
         {
@@ -449,6 +462,7 @@
     {
       "path": "/constraint-question",
       "title": "Constraint",
+      "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "ConstraintQuestionController",
       "components": [
         {
@@ -466,6 +480,7 @@
     {
       "path": "/constraint-mitigation",
       "title": "Mitigate constraint",
+      "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "ConstraintMitigationController",
       "components": [
         {
@@ -483,6 +498,7 @@
     {
       "path": "/no-constraints",
       "title": "Our records show there are no constraints on your site",
+      "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "NoConstraintsController",
       "components": [
         {
@@ -504,6 +520,7 @@
     {
       "path": "/aware-of-any-other-constraints",
       "title": "",
+      "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "AwareOfOtherConstraintsController",
       "components": [
         {
@@ -526,6 +543,7 @@
     {
       "path": "/explain-constraints",
       "title": "Tell us about the other constraints and how you will mitigate them",
+      "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "ExplainConstraintsController",
       "components": [
         {
@@ -548,6 +566,7 @@
     {
       "path": "/what-is-site-currently-used-for",
       "title": "What is the site currently used for?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "controller": "SiteCurrentlyUsedForController",
       "components": [
         {
@@ -569,6 +588,7 @@
     {
       "path": "/provide-usage-description",
       "title": "Provide usage description",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
@@ -591,6 +611,7 @@
     {
       "path": "/existing-uses-of-site-with-lease",
       "title": "Are there existing uses on this site with a lease?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "controller": "ExistingUseOfSiteWithLeaseController",
       "components": [
         {
@@ -612,6 +633,7 @@
     {
       "path": "/what-could-site-be-used-for",
       "title": "What could the site be used for?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "Html",
@@ -640,6 +662,7 @@
     {
       "path": "/provide-description-proposed-usage",
       "title": "Provide a description of the proposed site usage",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
@@ -662,6 +685,7 @@
     {
       "path": "/how-many-homes-will-this-site-create",
       "title": "How many homes will this site create?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
@@ -684,6 +708,7 @@
     {
       "path": "/how-many-jobs-will-this-create",
       "title": "How many permanent jobs will this site create?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
@@ -706,6 +731,7 @@
     {
       "path": "/site-used-for-multiple-developments",
       "title": "",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "controller": "SiteUsedForMultipleDevelopmentsController",
       "components": [
         {
@@ -727,6 +753,7 @@
     {
       "path": "/site-multiple-owners",
       "title": "Does the site have multiple land owners?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "controller": "SiteMultipleOwnersController",
       "components": [
         {
@@ -748,6 +775,7 @@
     {
       "path": "/site-multiple-owners-name-and-address",
       "title": "Enter the names and addresses of the site owners",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
@@ -770,6 +798,7 @@
     {
       "path": "/any-site-access-issues",
       "title": "Are there any access issues with the site?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "controller": "AnySiteAccessIssuesController",
       "components": [
         {
@@ -791,6 +820,7 @@
     {
       "path": "/existing-vehicle-access-to-site",
       "title": "Is there existing vehicle access to and from the public highway?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "controller": "ExistingVehicleAccessToSiteController",
       "components": [
         {
@@ -812,6 +842,7 @@
     {
       "path": "/explain-vehicle-access-to-public-highway",
       "title": "Explain how you will provide vehicle access to and from the public highway",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
@@ -834,6 +865,7 @@
     {
       "path": "/contamination-or-pollution-constraints",
       "title": "Does the site have any contamination or pollution constraints?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "controller": "ContaminationOrPollutionConstraintsController",
       "components": [
         {
@@ -855,6 +887,7 @@
     {
       "path": "/dangerous-substances-on-site",
       "title": "Tell us what dangerous substances are present at this site?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "Html",
@@ -886,6 +919,7 @@
     {
       "path": "/any-of-these-constraints-apply",
       "title": "Does the site have any of these constraints?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "CheckboxesField",
@@ -905,6 +939,7 @@
     {
       "path": "/provide-details-of-constraints",
       "title": "Tell us about these constraints",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "MultilineTextField",
@@ -927,6 +962,7 @@
     {
       "path": "/has-the-site-been-marketed",
       "title": "Has the site been marketed?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "controller": "HasTheSiteBeenMarketedController",
       "components": [
         {
@@ -948,6 +984,7 @@
     {
       "path": "/how-has-the-site-been-marketed",
       "title": "Tell us how the site has been marketed",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "MultilineTextField",
@@ -970,6 +1007,7 @@
     {
       "path": "/site-ready-for-development",
       "title": "When do you expect the site to be ready for development?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "MonthYearField",
@@ -988,6 +1026,7 @@
     {
       "path": "/first-units-ready-on-site",
       "title": "When do you expect the first units to be ready on site?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "MonthYearField",
@@ -1006,6 +1045,7 @@
     {
       "path": "/site-development-complete",
       "title": "When do you expect the development to be complete?",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "MonthYearField",
@@ -1024,6 +1064,7 @@
     {
       "path": "/additional-comments",
       "title": "Add any other comments about the site",
+      "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
       "components": [
         {
           "type": "MultilineTextField",
@@ -1424,7 +1465,44 @@
       "id": "b1e63a6f-f107-4bb0-8bb1-a64331820000"
     }
   ],
-  "sections": [],
+  "sections": [
+    {
+      "id": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
+      "name": "onBehalfOfSomeoneElse",
+      "title": "Submitted on behalf of someone else",
+      "hideTitle": true
+    },
+    {
+      "id": "658c9a34-e777-4363-a3ae-4a09b9d40989",
+      "name": "yourDetails",
+      "title": "Your details",
+      "hideTitle": true
+    },
+    {
+      "id": "e34f96e1-4a0b-494b-bc3e-b0784d8a4dfb",
+      "name": "siteLocationAndBoundary",
+      "title": "Site location and boundary",
+      "hideTitle": true
+    },
+    {
+      "id": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
+      "name": "constraints",
+      "title": "Constraints",
+      "hideTitle": true
+    },
+    {
+      "id": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "name": "siteUse",
+      "title": "Site use",
+      "hideTitle": true
+    },
+    {
+      "id": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
+      "name": "additionalSiteInformation",
+      "title": "Additional site information",
+      "hideTitle": true
+    }
+  ],
   "conditions": [
     {
       "items": [

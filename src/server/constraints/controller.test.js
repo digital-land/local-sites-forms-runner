@@ -188,7 +188,7 @@ describe('#ConstraintsPageController', () => {
       })
       expect(res.statusCode).toBe(200)
       expect(res.payload).toContain(
-        'Enter how you will mitigate this constraint'
+        'Enter how you will mitigate the constraint'
       )
     })
 
