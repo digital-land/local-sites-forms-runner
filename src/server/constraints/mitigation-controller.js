@@ -70,7 +70,7 @@ export class ConstraintMitigationController extends QuestionPageController {
         return h.view(
           VIEW,
           this.buildViewModel(slug, group, {
-            error: 'Enter how you will mitigate this constraint',
+            error: 'Enter how you will mitigate the constraint',
             returnUrl
           })
         )
