@@ -1008,6 +1008,7 @@
       "path": "/site-ready-for-development",
       "title": "When do you expect the site to be ready for development?",
       "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
+      "controller": "SiteReadyForDevelopmentController",
       "components": [
         {
           "type": "MonthYearField",
@@ -1027,6 +1028,7 @@
       "path": "/first-units-ready-on-site",
       "title": "When do you expect the first units to be ready on site?",
       "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
+      "controller": "FirstUnitsReadyOnSiteController",
       "components": [
         {
           "type": "MonthYearField",
@@ -1046,6 +1048,7 @@
       "path": "/site-development-complete",
       "title": "When do you expect the development to be complete?",
       "section": "bc1a0b2f-59e0-43e9-8cc7-2fa99bbb2bd6",
+      "controller": "SiteDevelopmentCompleteController",
       "components": [
         {
           "type": "MonthYearField",
