@@ -36,6 +36,9 @@ import { AddressLookupController } from '~/src/server/address-lookup/controller.
 import { BoundarySelectController } from '~/src/server/boundary-select/controller.js'
 import { FindTheNewSiteController } from '~/src/server/find-the-new-site/controller.js'
 import { OnBehalfOfSomeoneElseController } from '~/src/server/on-behalf-of-someone-else/controller.js'
+import { SiteReadyForDevelopmentController } from '~/src/server/site-ready-for-development/controller.js'
+import { FirstUnitsReadyOnSiteController } from '~/src/server/first-units-ready-on-site/controller.js'
+import { SiteDevelopmentCompleteController } from '~/src/server/site-development-complete/controller.js'
 import { CheckYourAnswersController } from '~/src/server/summary/controller.js'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -115,6 +118,9 @@ export async function createServer() {
         ExistingVehicleAccessToSiteController,
         ContaminationOrPollutionConstraintsController,
         HasTheSiteBeenMarketedController,
+        SiteReadyForDevelopmentController,
+        FirstUnitsReadyOnSiteController,
+        SiteDevelopmentCompleteController,
         CheckYourAnswersController
       },
       baseUrl: `http://localhost:${config.get('port')}`,
