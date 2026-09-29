@@ -37,7 +37,7 @@ const GREEN_BELT = {
     features: [
       {
         type: 'Feature',
-        properties: { dataset: 'green-belt', reference: 'GB-1' },
+        properties: { dataset: 'green-belt', reference: 'GB-1', entity: 1001 },
         geometry: { type: 'Polygon', coordinates: [] }
       }
     ]
@@ -49,10 +49,10 @@ async function journeyWithConstraints(agent) {
   Wreck.get.mockResolvedValue(GREEN_BELT)
   await walkToConstraints(agent, SITE_BOUNDARY)
   await agent.get(LIST)
-  await submit(agent, '/constraint-question?type=green-belt', {
+  await submit(agent, '/constraint-question?entity=1001', {
     mitigate: 'yes'
   })
-  await submit(agent, '/constraint-mitigation?type=green-belt', {
+  await submit(agent, '/constraint-mitigation?entity=1001', {
     detail: 'Planting screen'
   })
   await submit(agent, '/which-constraints-apply', {})
@@ -105,11 +105,11 @@ describe('#CheckYourAnswersController', () => {
 
     const res = await agent.get(SUMMARY)
     expect(res.statusCode).toBe(200)
-    expect(res.payload).toContain('Green belt constraint')
+    expect(res.payload).toContain('Green belt: GB-1')
     expect(res.payload).toContain('Will mitigate — Planting screen')
     expect(res.payload).not.toContain('Constraints present')
     expect(res.payload).toContain(
-      `/constraint-question?type=green-belt&amp;returnUrl=${encodeURIComponent(SUMMARY)}`
+      `/constraint-question?entity=1001&amp;returnUrl=${encodeURIComponent(SUMMARY)}`
     )
   })
 
@@ -144,15 +144,15 @@ describe('#CheckYourAnswersController', () => {
     const agent = makeAgent(server)
     await journeyWithConstraints(agent)
 
-    const question = `/constraint-question?type=green-belt&returnUrl=${encodeURIComponent(SUMMARY)}`
+    const question = `/constraint-question?entity=1001&returnUrl=${encodeURIComponent(SUMMARY)}`
     const yes = await submit(agent, question, { mitigate: 'yes' })
     expect(yes.headers.location).toBe(
-      `${BASE}/constraint-mitigation?type=green-belt&returnUrl=${encodeURIComponent(SUMMARY)}`
+      `${BASE}/constraint-mitigation?entity=1001&returnUrl=${encodeURIComponent(SUMMARY)}`
     )
 
     const done = await submit(
       agent,
-      `/constraint-mitigation?type=green-belt&returnUrl=${encodeURIComponent(SUMMARY)}`,
+      `/constraint-mitigation?entity=1001&returnUrl=${encodeURIComponent(SUMMARY)}`,
       { detail: 'Wider planting screen' }
     )
     expect(done.headers.location).toBe(SUMMARY)
@@ -167,7 +167,7 @@ describe('#CheckYourAnswersController', () => {
 
     const res = await submit(
       agent,
-      `/constraint-question?type=green-belt&returnUrl=${encodeURIComponent(SUMMARY)}`,
+      `/constraint-question?entity=1001&returnUrl=${encodeURIComponent(SUMMARY)}`,
       { mitigate: 'no' }
     )
     expect(res.headers.location).toBe(SUMMARY)
@@ -180,7 +180,7 @@ describe('#CheckYourAnswersController', () => {
     const agent = makeAgent(server)
     await journeyWithConstraints(agent)
 
-    const res = await submit(agent, '/constraint-question?type=green-belt', {
+    const res = await submit(agent, '/constraint-question?entity=1001', {
       mitigate: 'no'
     })
     expect(res.headers.location).toBe(LIST)
@@ -204,9 +204,14 @@ describe('#CheckYourAnswersController', () => {
       expect.objectContaining({
         behalfOfSomeoneElse: false,
         constraintsPresent: true,
-        constraintsFound: [{ slug: 'green-belt', names: ['GB-1'] }],
+        constraintsFound: [
+          expect.objectContaining({
+            slug: 'green-belt',
+            entities: [{ id: '1001', reference: 'GB-1' }]
+          })
+        ],
         constraintMitigation: {
-          'green-belt': { mitigate: 'yes', detail: 'Planting screen' }
+          1001: { mitigate: 'yes', detail: 'Planting screen' }
         }
       })
     )
@@ -310,7 +315,7 @@ describe('#CheckYourAnswersController', () => {
 
     const summary = await agent.get(SUMMARY)
     expect(summary.statusCode).toBe(200)
-    expect(summary.payload).toContain('Green belt constraint')
+    expect(summary.payload).toContain('Green belt: GB-1')
   })
 
   test('a redraw that clears all constraints routes through no-constraints then back to the summary', async () => {
@@ -336,7 +341,7 @@ describe('#CheckYourAnswersController', () => {
 
     const summary = await agent.get(SUMMARY)
     expect(summary.statusCode).toBe(200)
-    expect(summary.payload).not.toContain('Green belt constraint')
+    expect(summary.payload).not.toContain('Green belt: GB-1')
   })
 
   test('no-constraints submissions do not carry constraint keys', async () => {

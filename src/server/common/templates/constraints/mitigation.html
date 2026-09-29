@@ -3,6 +3,7 @@
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 
 {{ govukBackLink(backLink) }}
 
@@ -18,9 +19,13 @@
         }) }}
       {% endif %}
 
+      <h1 class="govuk-heading-l">{{ pageTitle }}</h1>
+
+      {{ govukSummaryList({ rows: rows }) }}
+
       <form method="post" novalidate>
         <input type="hidden" name="crumb" value="{{ crumb }}"/>
-        <input type="hidden" name="type" value="{{ type }}"/>
+        <input type="hidden" name="entity" value="{{ entity }}"/>
 
         {{ govukCharacterCount({
           id: "detail",
@@ -29,8 +34,8 @@
           value: detail,
           label: {
             text: pageTitle,
-            classes: "govuk-label--l",
-            isPageHeading: true
+            classes: "govuk-label--m",
+            isPageHeading: false
           },
           errorMessage: { text: error } if error else undefined
         }) }}

@@ -29,8 +29,8 @@ describe('getConstraintMeta', () => {
       'How will you mitigate the Flood Zone 3b constraints?'
     )
     // Inherited from the base entry.
-    expect(meta.nameLabel).toBe('Reference')
-    expect(meta.valueField).toBe('reference')
+    expect(meta.nameLabel).toBe('Name')
+    expect(meta.valueField).toBe('name')
   })
 
   test('falls back to the base entry when the composite level is unknown', () => {

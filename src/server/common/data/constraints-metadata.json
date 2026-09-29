@@ -51,8 +51,8 @@
     "flood-risk-zone": {
       "titleSingular": "A flood risk zone constraint may apply to your site",
       "titlePlural": "Flood risk zone constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the flood risk zone constraint?",
       "detailTitlePlural": "How will you mitigate the flood risk zone constraints?",
       "groupBy": "flood-risk-level",
@@ -99,8 +99,8 @@
     "tree-preservation-order": {
       "titleSingular": "A tree preservation order constraint may apply to your site",
       "titlePlural": "Tree preservation order constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the tree preservation order constraint?",
       "detailTitlePlural": "How will you mitigate the tree preservation order constraints?"
     },
@@ -115,8 +115,8 @@
     "tree-preservation-zone": {
       "titleSingular": "A tree preservation zone constraint may apply to your site",
       "titlePlural": "Tree preservation zone constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the tree preservation zone constraint?",
       "detailTitlePlural": "How will you mitigate the tree preservation zone constraints?"
     },
@@ -171,24 +171,24 @@
     "agricultural-land-classification": {
       "titleSingular": "An agricultural land classification constraint may apply to your site",
       "titlePlural": "Agricultural land classification constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the agricultural land classification constraint?",
       "detailTitlePlural": "How will you mitigate the agricultural land classification constraints?"
     },
     "article-4-direction": {
       "titleSingular": "An Article 4 direction constraint may apply to your site",
       "titlePlural": "Article 4 direction constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the Article 4 direction constraint?",
       "detailTitlePlural": "How will you mitigate the Article 4 direction constraints?"
     },
     "article-4-direction-area": {
       "titleSingular": "An Article 4 direction area constraint may apply to your site",
       "titlePlural": "Article 4 direction area constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the Article 4 direction area constraint?",
       "detailTitlePlural": "How will you mitigate the Article 4 direction area constraints?"
     },
@@ -235,8 +235,8 @@
     "green-belt": {
       "titleSingular": "A green belt constraint may apply to your site",
       "titlePlural": "Green belt constraints may apply to your site",
-      "nameLabel": "Reference",
-      "valueField": "reference",
+      "nameLabel": "Name",
+      "valueField": "name",
       "detailTitleSingular": "How will you mitigate the green belt constraint?",
       "detailTitlePlural": "How will you mitigate the green belt constraints?"
     }

@@ -40,7 +40,7 @@ function feature(props) {
 }
 
 const GREEN_BELT = collection(
-  feature({ dataset: 'green-belt', reference: 'GB-1' })
+  feature({ dataset: 'green-belt', reference: 'GB-1', entity: 1001 })
 )
 
 async function post(agent, path, fields) {
@@ -73,7 +73,7 @@ describe('post-constraints navigation', () => {
     Wreck.get.mockResolvedValue({ payload: GREEN_BELT })
     await walkToConstraints(agent, SITE_BOUNDARY)
     await agent.get(LIST)
-    await post(agent, `/call-for-sites/constraint-question?type=green-belt`, {
+    await post(agent, `/call-for-sites/constraint-question?entity=1001`, {
       mitigate: 'no'
     })
     const cont = await post(agent, LIST, {})
