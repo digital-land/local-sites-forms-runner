@@ -126,9 +126,12 @@ function constraintLabel(slug) {
  * mitigation answer with a Change link back to the question page (and from
  * there back to the summary via returnUrl).
  */
-function constraintRow(group, mitigation) {
-  const label = `${constraintLabel(group.slug)} constraint`
-  const answer = mitigation[group.slug]
+function constraintRow(group, entity, mitigation) {
+  const name = entity.name
+    ? `${entity.reference}: ${entity.name}`
+    : entity.reference
+  const label = `${constraintLabel(group.slug)}: ${name}`
+  const answer = mitigation[entity.id]
 
   let html = 'Not provided'
   if (answer?.mitigate === 'no') {
@@ -139,7 +142,7 @@ function constraintRow(group, mitigation) {
       : 'Will mitigate'
   }
 
-  const href = `${QUESTION_PATH}?type=${encodeURIComponent(group.slug)}&returnUrl=${encodeURIComponent(SUMMARY_PATH)}`
+  const href = `${QUESTION_PATH}?entity=${encodeURIComponent(entity.id)}&returnUrl=${encodeURIComponent(SUMMARY_PATH)}`
 
   return {
     key: { text: label },
@@ -181,8 +184,10 @@ export class CheckYourAnswersController extends SummaryPageController {
       }
 
       const constraintRows = state.constraintsPresent
-        ? (state.constraintsFound ?? []).map((group) =>
-            constraintRow(group, state.constraintMitigation ?? {})
+        ? (state.constraintsFound ?? []).flatMap((group) =>
+            (group.entities ?? []).map((entity) =>
+              constraintRow(group, entity, state.constraintMitigation ?? {})
+            )
           )
         : []
 

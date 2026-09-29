@@ -91,34 +91,42 @@ async function fetchConstraints(request, features) {
 }
 
 /**
- * Attach Completed/Incomplete status and the question-page link to each group,
- * based on answers stored in state.constraintMitigation.
+ * Attach Completed/Incomplete status and a question-page link to each entity,
+ * based on answers stored in state.constraintMitigation (keyed by entity id).
  */
 function decorateGroups(groups, mitigation) {
   return groups.map((group) => {
-    const answer = mitigation[group.slug]
-    // "No" completes immediately; "Yes" only once a mitigation detail is given
-    // on the second screen.
-    const completed = Boolean(
-      answer && (answer.mitigate === 'no' || answer.detail)
-    )
+    const entities = group.entities.map((entity) => {
+      const answer = mitigation[entity.id]
+      // "No" completes immediately; "Yes" only once a mitigation detail is given
+      // on the second screen.
+      const completed = Boolean(
+        answer && (answer.mitigate === 'no' || answer.detail)
+      )
+      return {
+        ...entity,
+        status: completed ? 'Completed' : 'Incomplete',
+        href: `/call-for-sites/constraint-question?entity=${encodeURIComponent(entity.id)}`
+      }
+    })
     return {
       ...group,
-      status: completed ? 'Completed' : 'Incomplete',
-      href: `/call-for-sites/constraint-question?type=${encodeURIComponent(group.slug)}`
+      entities,
+      status: entities.every((e) => e.status === 'Completed')
+        ? 'Completed'
+        : 'Incomplete'
     }
   })
 }
 
 /**
- * One list row per constraint type (group), labelled with the type's display
- * name rather than the individual entity names/references it contains.
+ * Constraints grouped by type with individual entities
  */
 function toRows(decorated) {
   return decorated.map((group) => ({
     name: getConstraintTypeName(group.slug),
-    status: group.status,
-    href: group.href
+    entities: group.entities ?? [],
+    status: group.status
   }))
 }
 
@@ -174,13 +182,16 @@ function mapCenterFromState(state) {
 }
 
 /**
- * Drop stored mitigation answers for constraint types that are no longer present
- * (e.g. after the user redraws the site boundary).
+ * Drop stored mitigation answers for constraint entities that are no longer
+ * present (e.g. after the user redraws the site boundary). Answers are keyed by
+ * entity id.
  */
 function pruneMitigation(mitigation, groups) {
-  const present = new Set(groups.map((g) => g.slug))
+  const present = new Set(
+    groups.flatMap((g) => (g.entities ?? []).map((e) => e.id))
+  )
   return Object.fromEntries(
-    Object.entries(mitigation).filter(([slug]) => present.has(slug))
+    Object.entries(mitigation).filter(([id]) => present.has(id))
   )
 }
 

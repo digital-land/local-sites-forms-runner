@@ -1,6 +1,10 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
 import {
+  findEntity,
+  entitySummaryRows
+} from '~/src/server/constraints/grouping.js'
+import {
   getConstraintMeta,
   isKnownConstraintSlug
 } from '~/src/server/constraints/metadata.js'
@@ -12,38 +16,38 @@ const MITIGATION_PATH = '/call-for-sites/constraint-mitigation'
 
 /**
  * Screen 1 of the per-constraint mitigation flow: "A <type> constraint may apply
- * to your site" + the area name(s) + "Will you mitigate this/these constraint(s)?".
+ * to your site" + the entity's reference (and name, if it has one) + "Will you
+ * mitigate this constraint?".
  *
- * The constraint type is carried in the `?type=<dataset-slug>` query param. The
- * grouped constraints (with their names) were persisted into
- * state.constraintsFound by the list page (ConstraintsPageController).
+ * Each page covers a single constraint entity, carried in the
+ * `?entity=<entity-id>` query param. The grouped constraints (with their
+ * entities) were persisted into state.constraintsFound by the list page
+ * (ConstraintsPageController). Answers are stored in state.constraintMitigation,
+ * keyed by entity id.
  */
 export class ConstraintQuestionController extends QuestionPageController {
   /**
-   * Look up the grouped constraint for the requested type from state.
+   * Look up the requested constraint entity, and the constraint group it
+   * belongs to, from state. The entity id comes from `?entity=` on GET or the
+   * hidden `entity` field on POST. `group` and `entity` are undefined when the
+   * id doesn't match an entity found for the site.
+   * @returns {{ group?: object, entity?: object, returnUrl?: string }}
    */
-  getGroup(request, context) {
-    const slug = request.query.type ?? request.payload?.type
-    const groups = context.state?.constraintsFound ?? []
-    const group = groups.find((g) => g.slug === slug)
+  getEntity(request, context) {
+    const id = request.query.entity ?? request.payload?.entity
+    const { group, entity } = findEntity(context.state?.constraintsFound, id)
     const returnUrl = safeReturnUrl(request.query.returnUrl)
-    return { slug, group, returnUrl }
+    return { group, entity, returnUrl }
   }
 
-  buildViewModel(slug, group, { mitigate, error, returnUrl } = {}) {
-    const meta = getConstraintMeta(slug)
-    const plural = group.names.length > 1
-
-    const rows = group.names.map((name, index) => ({
-      key: { text: plural ? `${meta.nameLabel} ${index + 1}` : meta.nameLabel },
-      value: { text: name }
-    }))
+  buildViewModel(group, entity, { mitigate, error, returnUrl } = {}) {
+    const meta = getConstraintMeta(group.slug)
+    const rows = entitySummaryRows(entity, meta.nameLabel)
 
     return {
-      type: slug,
-      pageTitle: plural ? meta.titlePlural : meta.titleSingular,
+      entity: entity.id,
+      pageTitle: meta.titleSingular,
       rows,
-      plural,
       mitigate,
       error,
       backLink: { text: 'Back', href: returnUrl ?? LIST_PATH }
@@ -52,15 +56,15 @@ export class ConstraintQuestionController extends QuestionPageController {
 
   makeGetRouteHandler() {
     return (request, context, h) => {
-      const { slug, group, returnUrl } = this.getGroup(request, context)
-      if (!group) {
+      const { group, entity, returnUrl } = this.getEntity(request, context)
+      if (!entity) {
         return h.redirect(LIST_PATH)
       }
 
-      const prior = context.state?.constraintMitigation?.[slug]
+      const prior = context.state?.constraintMitigation?.[entity.id]
       return h.view(
         VIEW,
-        this.buildViewModel(slug, group, {
+        this.buildViewModel(group, entity, {
           mitigate: prior?.mitigate,
           returnUrl
         })
@@ -70,8 +74,8 @@ export class ConstraintQuestionController extends QuestionPageController {
 
   makePostRouteHandler() {
     return async (request, context, h) => {
-      const { slug, group, returnUrl } = this.getGroup(request, context)
-      if (!group) {
+      const { group, entity, returnUrl } = this.getEntity(request, context)
+      if (!entity) {
         return h.redirect(LIST_PATH)
       }
 
@@ -79,7 +83,7 @@ export class ConstraintQuestionController extends QuestionPageController {
       if (mitigate !== 'yes' && mitigate !== 'no') {
         return h.view(
           VIEW,
-          this.buildViewModel(slug, group, {
+          this.buildViewModel(group, entity, {
             error: 'Select yes if you will mitigate this constraint',
             returnUrl
           })
@@ -89,7 +93,7 @@ export class ConstraintQuestionController extends QuestionPageController {
       // Persist the answer. "No" keeps no detail; "Yes" preserves any existing
       // detail (entered on screen 2) so re-answering Yes doesn't wipe it.
       const existing = context.state?.constraintMitigation ?? {}
-      const priorDetail = existing[slug]?.detail
+      const priorDetail = existing[entity.id]?.detail
       const answer =
         mitigate === 'yes'
           ? { mitigate, ...(priorDetail ? { detail: priorDetail } : {}) }
@@ -97,22 +101,23 @@ export class ConstraintQuestionController extends QuestionPageController {
 
       await this.setState(request, {
         ...context.state,
-        constraintMitigation: { ...existing, [slug]: answer }
+        constraintMitigation: { ...existing, [entity.id]: answer }
       })
 
       if (mitigate === 'no') {
         return h.redirect(returnUrl ?? LIST_PATH)
       }
-      // Only ever redirect to the mitigation page for a known constraint slug —
-      // the `type` param must not be able to steer the redirect elsewhere.
-      if (!isKnownConstraintSlug(slug)) {
+      // Only ever redirect to the mitigation page for an entity found in state
+      // under a known constraint type — the `entity` param must not be able to
+      // steer the redirect elsewhere.
+      if (!isKnownConstraintSlug(group.slug)) {
         return h.redirect(LIST_PATH)
       }
       const returnQuery = returnUrl
         ? `&returnUrl=${encodeURIComponent(returnUrl)}`
         : ''
       return h.redirect(
-        `${MITIGATION_PATH}?type=${encodeURIComponent(slug)}${returnQuery}`
+        `${MITIGATION_PATH}?entity=${encodeURIComponent(entity.id)}${returnQuery}`
       )
     }
   }
