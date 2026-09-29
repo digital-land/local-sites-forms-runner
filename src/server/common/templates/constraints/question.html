@@ -25,13 +25,13 @@
 
       <form method="post" novalidate>
         <input type="hidden" name="crumb" value="{{ crumb }}"/>
-        <input type="hidden" name="type" value="{{ type }}"/>
+        <input type="hidden" name="entity" value="{{ entity }}"/>
 
         {{ govukRadios({
           name: "mitigate",
           fieldset: {
             legend: {
-              text: ("Will you mitigate these constraints?" if plural else "Will you mitigate this constraint?"),
+              text: "Will you mitigate this constraint?",
               classes: "govuk-fieldset__legend--m"
             }
           },
