@@ -24,14 +24,6 @@
         Planning constraints might limit how you can develop or use the site.
       </div>
 
-      <div class="govuk-warning-text">
-        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
-        <strong class="govuk-warning-text__text">
-          <span class="govuk-visually-hidden">Warning</span>
-            The data is only for demonstration purposes.
-        </strong>
-      </div>
-
       <p class="govuk-body">We identify potential constraints by checking your site with the <a class="govuk-link" href="https://www.planning.data.gov.uk" target="_blank" rel="noopener noreferrer">Planning Data Platform (link opens in new tab)</a>.</p>
 
       <div id="constraints-map" class="map-container" style="height: 400px; margin-bottom: 20px;"></div>
@@ -41,24 +33,33 @@
       <script type="application/json" id="constraints-geojson" nonce="{{ cspNonce }}">{{ data.payload | dump | safe }}</script>
       <script type="application/json" id="site-geojson" nonce="{{ cspNonce }}">{{ data.siteGeoJSON | dump | safe }}</script>
 
-      <ul class="govuk-task-list">
-        {% for row in data.rows %}
-          <li class="govuk-task-list__item govuk-task-list__item--with-link">
-            <div class="govuk-task-list__name-and-hint">
-              <a class="govuk-link govuk-task-list__link" href="{{ row.href }}" aria-describedby="constraint-status-{{ loop.index }}">
-                {{ row.name }}
-              </a>
-            </div>
-            <div class="govuk-task-list__status" id="constraint-status-{{ loop.index }}">
-              {% if row.status == "Completed" %}
-                {{ govukTag({ text: "Completed" }) }}
-              {% else %}
-                {{ govukTag({ text: "Incomplete", classes: "govuk-tag--blue" }) }}
-              {% endif %}
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
+      {% for row in data.rows %}
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ row.name }}</h3>
+
+        <ul class="govuk-task-list">
+          {% for entity in row.entities %}
+            <li class="govuk-task-list__item govuk-task-list__item--with-link">
+              <div class="govuk-task-list__name-and-hint">
+                <a class="govuk-link govuk-task-list__link" href="{{ entity.href }}" aria-describedby="constraint-status-{{ entity.id }}">
+                  <strong>
+                    {{ entity.reference }}{% if entity.name %}:{% endif %}
+                  </strong>
+                  {% if entity.name %}
+                    {{ entity.name }}
+                  {% endif %}
+                </a>
+              </div>
+              <div class="govuk-task-list__status" id="constraint-status-{{ entity.id }}">
+                {% if entity.status == "Completed" %}
+                  {{ govukTag({ text: "Completed" }) }}
+                {% else %}
+                  {{ govukTag({ text: "Incomplete", classes: "govuk-tag--grey" }) }}
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
 
       <form method="post" novalidate>
         <input type="hidden" name="crumb" value="{{ crumb }}"/>
