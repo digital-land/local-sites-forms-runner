@@ -1,0 +1,147 @@
+{% extends 'layouts/page.njk' %}
+
+{% block pageTitle %}{{ pageTitle }} — {{ lpaName }}{% endblock %}
+
+{% block content %}
+  {{ appHeading({
+    text: heading
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h2 class="govuk-heading-m" id="who-we-are">Who we are</h2>
+      <p class="govuk-body">
+        Submit Your Local Site is provided by the Ministry of Housing,
+        Communities and Local Government (MHCLG), as part of the Local Plans
+        programme, working with participating Local Planning Authorities.
+      </p>
+
+      <h2 class="govuk-heading-m" id="what-personal-data-we-collect">
+        What personal data we collect
+      </h2>
+      <p class="govuk-body">
+        The personal data we collect from you when you use Submit Your Local
+        Site includes:
+      </p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          your name, organisation, email address and telephone number, if you
+          submit a site
+        </li>
+        <li>the location and boundary of the site you submit</li>
+        <li>
+          information about a site owner, developer or other third party, if
+          you provide it on their behalf
+        </li>
+        <li>
+          a record of your submission, including a unique identifier and the
+          date and time it was made
+        </li>
+        <li>
+          technical data such as your IP address and device information, and
+          a magic link used to let you return to an incomplete submission
+        </li>
+      </ul>
+
+      <h2 class="govuk-heading-m" id="why-we-need-your-personal-data">
+        Why we need your personal data
+      </h2>
+      <p class="govuk-body">We collect your personal data to:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          enable the Authority to consider the site you have submitted as
+          part of its plan-making process
+        </li>
+        <li>contact you about your submission, if needed</li>
+        <li>let you save and return to an incomplete submission</li>
+        <li>
+          monitor and improve the service, including measuring usage and
+          identifying issues
+        </li>
+      </ul>
+
+      <h2 class="govuk-heading-m" id="how-we-use-your-personal-data">
+        How we use your personal data
+      </h2>
+      <p class="govuk-body">Your personal data may be shared with:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          the relevant Local Planning Authority, so that your site submission
+          can be considered
+        </li>
+        <li>our technology suppliers, for example our hosting provider</li>
+        <li>
+          other government departments or public bodies, where necessary for
+          the operation of the service
+        </li>
+      </ul>
+
+      <h2 class="govuk-heading-m" id="how-long-we-keep-your-personal-data">
+        How long we keep your personal data
+      </h2>
+      <p class="govuk-body">
+        We have a 2-year retention period for uploaded documents and outputs.
+      </p>
+
+      <h2 class="govuk-heading-m" id="childrens-privacy-protection">
+        Children's privacy protection
+      </h2>
+      <p class="govuk-body">
+        Submit Your Local Site is not designed for, or intentionally targeted
+        at, children 13 years of age or younger.
+      </p>
+
+      <h2
+        class="govuk-heading-m"
+        id="where-your-personal-data-is-processed-and-stored"
+      >
+        Where your personal data is processed and stored
+      </h2>
+      <p class="govuk-body">
+        Data is stored using Amazon Web Services London – United Kingdom.
+      </p>
+
+      <h2
+        class="govuk-heading-m"
+        id="how-we-protect-your-personal-data-and-keep-it-secure"
+      >
+        How we protect your personal data and keep it secure
+      </h2>
+      <p class="govuk-body">
+        We maintain technical and organisational measures to protect your
+        personal data, including access controls and encryption. We require
+        any third party we work with to keep personal data they process on
+        our behalf secure.
+      </p>
+
+      <h2 class="govuk-heading-m" id="your-data-protection-rights">
+        Your data protection rights
+      </h2>
+      <p class="govuk-body">You have the right to request:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>information about how your personal data is processed</li>
+        <li>a copy of that personal data</li>
+        <li>that anything inaccurate in your personal data is corrected</li>
+      </ul>
+
+      <h2 class="govuk-heading-m" id="contact-us-or-make-a-complaint">
+        Contact us or make a complaint
+      </h2>
+      <p class="govuk-body"><a class="govuk-link" href="mailto:planmakingteam@communities.gov.uk">planmakingteam@communities.gov.uk</a></p>
+      <p class="govuk-body">
+        You can also make a complaint to the independent regulator, the
+        Information Commissioner's Office (ICO), at
+        <a class="govuk-link" href="https://ico.org.uk/make-a-complaint">https://ico.org.uk/make-a-complaint</a>.
+      </p>
+
+      <h2 class="govuk-heading-m" id="keeping-our-privacy-notice-up-to-date">
+        Keeping our privacy notice up to date
+      </h2>
+      <p class="govuk-body">
+        We may change this privacy notice. Any changes will apply to you and
+        your personal data immediately. This notice was last updated on
+        30 September 2026.
+      </p>
+    </div>
+  </div>
+{% endblock %}
