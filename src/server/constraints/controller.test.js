@@ -131,6 +131,15 @@ describe('#ConstraintsPageController', () => {
     expect(res.payload).not.toContain('Completed')
   })
 
+  test('shows the map in a full-width column', async () => {
+    const agent = makeAgent(server)
+    const res = await toList(agent, MULTI)
+
+    expect(res.payload).toMatch(
+      /<div class="govuk-grid-column-full">\s*<div id="constraints-map"/
+    )
+  })
+
   test('diverts to /no-constraints when nothing intersects', async () => {
     const agent = makeAgent(server)
     const res = await toList(agent, collection())
