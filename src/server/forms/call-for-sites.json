@@ -1183,9 +1183,14 @@
           "value": "Company"
         },
         {
+          "id": "4cf62bc3-c4b1-4cd5-8e8c-88af40ea2f05",
+          "text": "Neighbourhood forum",
+          "value": "Neighbourhood forum"
+        },
+        {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
-          "text": "Parish or community council",
-          "value": "Parish or community council"
+          "text": "Parish council",
+          "value": "Parish council"
         },
         {
           "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
