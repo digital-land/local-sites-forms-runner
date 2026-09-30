@@ -739,18 +739,18 @@
       "condition": "6696addd-8827-4a71-9241-69679c7bf202"
     },
     {
-      "path": "/how-many-jobs-will-this-create",
-      "title": "How many permanent jobs will this site create?",
+      "path": "/non-residential-floorspace",
+      "title": "How much non-residential floorspace are you proposing?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
-          "name": "jobsCreated",
-          "title": "How many permanent jobs will this site create?",
-          "hint": "",
+          "name": "nonResidentialFloorspace",
+          "title": "How much non-residential floorspace are you proposing?",
+          "hint": "Enter the gross internal area (GIA) in square metres (m²) or the total site area in hectares (ha).",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter how many permanent jobs will this site create"
+            "customValidationMessage": "Enter how much non-residential floorspace you are proposing"
           },
           "schema": {
             "max": 750
@@ -1938,7 +1938,7 @@
         }
       ],
       "coordinator": "or",
-      "displayName": "Proposed use includes a jobs-generating use",
+      "displayName": "Proposed use includes a non-residential use",
       "id": "6696addd-8827-4a71-9241-69679c7bf203"
     },
     {
