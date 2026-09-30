@@ -48,6 +48,14 @@
       "detailTitleSingular": "How will you mitigate the ancient woodland constraint?",
       "detailTitlePlural": "How will you mitigate the ancient woodland constraints?"
     },
+    "public-safety-zone-around-airport": {
+      "titleSingular": "A public safety zone around an airport constraint may apply to your site",
+      "titlePlural": "Public safety zone around an airport constraints may apply to your site",
+      "nameLabel": "Zone name",
+      "valueField": "name",
+      "detailTitleSingular": "How will you mitigate the public safety zone around an airport constraint?",
+      "detailTitlePlural": "How will you mitigate the public safety zone around an airport constraints?"
+    },
     "flood-risk-zone": {
       "titleSingular": "A flood risk zone constraint may apply to your site",
       "titlePlural": "Flood risk zone constraints may apply to your site",
@@ -80,6 +88,14 @@
       "detailTitleSingular": "How will you mitigate the world heritage site constraint?",
       "detailTitlePlural": "How will you mitigate the world heritage site constraints?"
     },
+    "coastal-change-management-area": {
+      "titleSingular": "A coastal change management area constraint may apply to your site",
+      "titlePlural": "Coastal change management area constraints may apply to your site",
+      "nameLabel": "Area name",
+      "valueField": "name",
+      "detailTitleSingular": "How will you mitigate the coastal change management area constraint?",
+      "detailTitlePlural": "How will you mitigate the coastal change management area constraints?"
+    },
     "park-and-garden": {
       "titleSingular": "A historic park and garden constraint may apply to your site",
       "titlePlural": "Historic park and garden constraints may apply to your site",
@@ -95,14 +111,6 @@
       "valueField": "name",
       "detailTitleSingular": "How will you mitigate the battlefield constraint?",
       "detailTitlePlural": "How will you mitigate the battlefield constraints?"
-    },
-    "tree-preservation-order": {
-      "titleSingular": "A tree preservation order constraint may apply to your site",
-      "titlePlural": "Tree preservation order constraints may apply to your site",
-      "nameLabel": "Name",
-      "valueField": "name",
-      "detailTitleSingular": "How will you mitigate the tree preservation order constraint?",
-      "detailTitlePlural": "How will you mitigate the tree preservation order constraints?"
     },
     "tree": {
       "titleSingular": "A tree constraint may apply to your site",
@@ -120,6 +128,14 @@
       "detailTitleSingular": "How will you mitigate the tree preservation zone constraint?",
       "detailTitlePlural": "How will you mitigate the tree preservation zone constraints?"
     },
+    "wildlife": {
+      "titleSingular": "A wildlife constraint may apply to your site",
+      "titlePlural": "Wildlife constraints may apply to your site",
+      "nameLabel": "Name",
+      "valueField": "name",
+      "detailTitleSingular": "How will you mitigate the wildlife constraint?",
+      "detailTitlePlural": "How will you mitigate the wildlife constraints?"
+    },
     "local-nature-reserve": {
       "titleSingular": "A local nature reserve constraint may apply to your site",
       "titlePlural": "Local nature reserve constraints may apply to your site",
@@ -136,14 +152,6 @@
       "detailTitleSingular": "How will you mitigate the conservation area constraint?",
       "detailTitlePlural": "How will you mitigate the conservation area constraints?"
     },
-    "listed-building": {
-      "titleSingular": "A listed building constraint may apply to your site",
-      "titlePlural": "Listed building constraints may apply to your site",
-      "nameLabel": "Building name",
-      "valueField": "name",
-      "detailTitleSingular": "How will you mitigate the listed building constraint?",
-      "detailTitlePlural": "How will you mitigate the listed building constraints?"
-    },
     "listed-building-outline": {
       "titleSingular": "A listed building constraint may apply to your site",
       "titlePlural": "Listed building constraints may apply to your site",
@@ -152,37 +160,13 @@
       "detailTitleSingular": "How will you mitigate the listed building constraint?",
       "detailTitlePlural": "How will you mitigate the listed building constraints?"
     },
-    "waste-plan-boundary": {
-      "titleSingular": "A waste plan boundary constraint may apply to your site",
-      "titlePlural": "Waste plan boundary constraints may apply to your site",
-      "nameLabel": "Boundary name",
-      "valueField": "name",
-      "detailTitleSingular": "How will you mitigate the waste plan boundary constraint?",
-      "detailTitlePlural": "How will you mitigate the waste plan boundary constraints?"
-    },
-    "air-quality-management-area": {
-      "titleSingular": "An air quality management area constraint may apply to your site",
-      "titlePlural": "Air quality management area constraints may apply to your site",
+    "mineral-safeguarding-area": {
+      "titleSingular": "A mineral safeguarding area constraint may apply to your site",
+      "titlePlural": "Mineral safeguarding area constraints may apply to your site",
       "nameLabel": "Area name",
       "valueField": "name",
-      "detailTitleSingular": "How will you mitigate the air quality management area constraint?",
-      "detailTitlePlural": "How will you mitigate the air quality management area constraints?"
-    },
-    "agricultural-land-classification": {
-      "titleSingular": "An agricultural land classification constraint may apply to your site",
-      "titlePlural": "Agricultural land classification constraints may apply to your site",
-      "nameLabel": "Name",
-      "valueField": "name",
-      "detailTitleSingular": "How will you mitigate the agricultural land classification constraint?",
-      "detailTitlePlural": "How will you mitigate the agricultural land classification constraints?"
-    },
-    "article-4-direction": {
-      "titleSingular": "An Article 4 direction constraint may apply to your site",
-      "titlePlural": "Article 4 direction constraints may apply to your site",
-      "nameLabel": "Name",
-      "valueField": "name",
-      "detailTitleSingular": "How will you mitigate the Article 4 direction constraint?",
-      "detailTitlePlural": "How will you mitigate the Article 4 direction constraints?"
+      "detailTitleSingular": "How will you mitigate the mineral safeguarding area constraint?",
+      "detailTitlePlural": "How will you mitigate the mineral safeguarding area constraints?"
     },
     "article-4-direction-area": {
       "titleSingular": "An Article 4 direction area constraint may apply to your site",
