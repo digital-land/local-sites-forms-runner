@@ -87,7 +87,6 @@ describe('proposed use routing', () => {
     for (const option of [
       'In active use',
       'Vacant (buildings are empty or land is unused)',
-      'Unused or abandoned',
       'Don’t know'
     ]) {
       expect(status.payload).toContain(option)
