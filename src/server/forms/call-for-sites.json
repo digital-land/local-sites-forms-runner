@@ -609,6 +609,27 @@
       "condition": "6696addd-8827-4a71-9241-69679c7bf200"
     },
     {
+      "path": "/current-status-of-site",
+      "title": "What is the current status of the site?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "components": [
+        {
+          "type": "RadiosField",
+          "name": "siteCurrentStatus",
+          "title": "What is the current status of the site?",
+          "hint": "",
+          "list": "1bb76d68-e90d-44c3-b2f4-5b0ee3b05016",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Select the current status of the site"
+          },
+          "schema": {},
+          "id": "8db461d4-1fba-42b4-9a64-c948e257aaa3"
+        }
+      ],
+      "id": "dc304a51-3af3-40f1-8b49-9bcf923aa71e"
+    },
+    {
       "path": "/existing-uses-of-site-with-lease",
       "title": "Are there existing uses on this site with a lease?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
@@ -631,19 +652,52 @@
       "id": "a4e63a1f-f107-4bb0-8bb1-a54331821322"
     },
     {
+      "path": "/when-do-current-leases-expire",
+      "title": "When do the current leases expire?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "controller": "CurrentLeasesExpireController",
+      "components": [
+        {
+          "type": "MonthYearField",
+          "name": "currentLeasesExpire",
+          "title": "When do the current leases expire?",
+          "options": {
+            "required": true,
+            "earliestMonthYear": 2026
+          },
+          "schema": {},
+          "id": "dfb54cd8-87e0-474b-8e55-13aebdb77967"
+        }
+      ],
+      "id": "39b58b45-45d3-46ac-8728-07d62943e486",
+      "condition": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
+    },
+    {
+      "path": "/when-will-tenants-move-out",
+      "title": "When are tenants expected to move out of the site?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "controller": "TenantsMoveOutController",
+      "components": [
+        {
+          "type": "MonthYearField",
+          "name": "tenantsMoveOut",
+          "title": "When are tenants expected to move out of the site?",
+          "options": {
+            "required": true,
+            "earliestMonthYear": 2026
+          },
+          "schema": {},
+          "id": "7c2e9a4b-3f18-4d6e-9b52-a1c0e87d3f64"
+        }
+      ],
+      "id": "e4a61f07-8b2d-4c93-a5e8-2d9f6b31c0a7",
+      "condition": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
+    },
+    {
       "path": "/what-could-site-be-used-for",
       "title": "What could the site be used for?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
-        {
-          "type": "Html",
-          "name": "planningUseClassesGuidance",
-          "title": "Planning use classes guidance",
-          "content": "<p class=\"govuk-body\">Read the <a class=\"govuk-link\" href=\"__PLANNING_PORTAL_URL__\" target=\"_blank\" rel=\"noreferrer noopener\">Planning Portal (opens in new tab)</a> for a full explanation of the planning use classes.</p>",
-          "options": {},
-          "schema": {},
-          "id": "5325fd9b-1eb9-4cdd-8ae2-737f8e772413"
-        },
         {
           "type": "CheckboxesField",
           "name": "siteCouldBeUsedFor",
@@ -706,18 +760,18 @@
       "condition": "6696addd-8827-4a71-9241-69679c7bf202"
     },
     {
-      "path": "/how-many-jobs-will-this-create",
-      "title": "How many permanent jobs will this site create?",
+      "path": "/non-residential-floorspace",
+      "title": "How much non-residential floorspace are you proposing?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
       "components": [
         {
           "type": "MultilineTextField",
-          "name": "jobsCreated",
-          "title": "How many permanent jobs will this site create?",
-          "hint": "",
+          "name": "nonResidentialFloorspace",
+          "title": "How much non-residential floorspace are you proposing?",
+          "hint": "Enter the gross internal area (GIA) in square metres (m²) or the total site area in hectares (ha).",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter how many permanent jobs will this site create"
+            "customValidationMessage": "Enter how much non-residential floorspace you are proposing"
           },
           "schema": {
             "max": 750
@@ -727,6 +781,27 @@
       ],
       "id": "a4e63a1f-f107-4bb0-8bb1-a54331811322",
       "condition": "6696addd-8827-4a71-9241-69679c7bf203"
+    },
+    {
+      "path": "/landowner-supports-development",
+      "title": "Does the landowner support the development of this land?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "components": [
+        {
+          "type": "RadiosField",
+          "name": "landownerSupportsDevelopment",
+          "title": "Does the landowner support the development of this land?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Select if the landowner supports the development of this land"
+          },
+          "schema": {},
+          "id": "657781c9-e5d3-4a30-9b3b-c1d2c8601ed4"
+        }
+      ],
+      "id": "f0fa8eb7-6473-451c-a82a-32690dd30bda"
     },
     {
       "path": "/site-used-for-multiple-developments",
@@ -781,7 +856,7 @@
           "type": "MultilineTextField",
           "name": "siteMultipleOwnersAddress",
           "title": "Enter the names and addresses of the site owners",
-          "hint": "",
+          "hint": "Tell us if there are any agreements between owners to develop the site.",
           "options": {
             "required": true,
             "customValidationMessage": "Enter the names and addresses of the site owners"
@@ -1108,9 +1183,14 @@
           "value": "Company"
         },
         {
+          "id": "4cf62bc3-c4b1-4cd5-8e8c-88af40ea2f05",
+          "text": "Neighbourhood forum",
+          "value": "Neighbourhood forum"
+        },
+        {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175296",
-          "text": "Parish or community council",
-          "value": "Parish or community council"
+          "text": "Parish council",
+          "value": "Parish council"
         },
         {
           "id": "a0579775-d87d-4da5-9e17-3ce001c0e167",
@@ -1286,67 +1366,100 @@
       "type": "string",
       "items": [
         {
-          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
-          "text": "Class B2: General industry",
-          "value": "Class B2: General industry"
+          "id": "19bd92ea-1a8b-48a2-b91e-296dacd9b394",
+          "text": "Community facilities",
+          "value": "Community facilities"
         },
         {
-          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
-          "text": "Class B8: Storage and distribution",
-          "value": "Class B8: Storage and distribution"
+          "id": "197a2d1c-ddc7-472d-8c22-8f922d3d2f65",
+          "text": "Education",
+          "value": "Education"
         },
         {
-          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
-          "text": "Class C1: Hotels",
-          "value": "Class C1: Hotels"
+          "id": "2306b743-ac8f-4aa9-9544-51483175ea08",
+          "text": "General industrial",
+          "value": "General industrial"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175293",
-          "text": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes",
-          "value": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes"
+          "id": "abd4dbfe-4ae9-408f-ba32-0d3cb160f143",
+          "text": "Health",
+          "value": "Health"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175297",
-          "text": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres",
-          "value": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres"
+          "id": "71346a80-55fb-471a-85b3-1ce1af59d4b7",
+          "text": "Light industrial",
+          "value": "Light industrial"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175217",
-          "text": "Class C3: Dwelling-houses",
-          "value": "Class C3: Dwelling-houses"
+          "id": "b671c522-3f01-4139-b6a8-3acda0a84a8a",
+          "text": "Office",
+          "value": "Office"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175227",
-          "text": "Class C4: Houses in multiple occupation",
-          "value": "Class C4: Houses in multiple occupation"
+          "id": "9e53e7b7-f969-4dd0-8cdd-fed4dcc56684",
+          "text": "Open space",
+          "value": "Open space"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175237",
-          "text": "Class E: Commercial, business and service",
-          "value": "Class E: Commercial, business and service"
+          "id": "eaf587b1-0f89-4693-b24b-ff24c2e1f750",
+          "text": "Residential",
+          "value": "Residential"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175247",
-          "text": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries",
-          "value": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries"
+          "id": "993a06d7-03fa-4c9b-9157-d2ce361b9711",
+          "text": "Retail",
+          "value": "Retail"
         },
         {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175257",
-          "text": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation",
-          "value": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation"
+          "id": "ebac1a5f-4190-4dff-a2a5-4b6d25522aca",
+          "text": "Sports or leisure",
+          "value": "Sports or leisure"
+        },
+        {
+          "id": "74ae6336-9b2b-4cb1-a741-cc5b7e275c40",
+          "text": "Traveller accommodation",
+          "value": "Traveller accommodation"
+        },
+        {
+          "id": "71114c6d-f8a2-4059-8393-6e6811f18f26",
+          "text": "Warehousing or storage and distribution",
+          "value": "Warehousing or storage and distribution"
         },
         {
           "id": "8794d07a-8c5b-422d-8fc1-770b8b175267",
-          "text": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list",
-          "value": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list"
-        },
-        {
-          "id": "8794d07a-8c5b-422d-8fc1-770b8b175277",
-          "text": "Undeveloped land",
-          "value": "Undeveloped land"
+          "text": "Other",
+          "value": "Other"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011b0"
+    },
+    {
+      "title": "List for question siteCurrentStatus",
+      "name": "siteCurrentStatusList",
+      "type": "string",
+      "items": [
+        {
+          "id": "c49ad39c-3f5c-455f-ab3a-4ac25b8448ca",
+          "text": "In active use",
+          "value": "In active use"
+        },
+        {
+          "id": "3293e543-76d6-40f3-990f-e3a60f829e7c",
+          "text": "Vacant (buildings are empty or land is unused)",
+          "value": "Vacant (buildings are empty or land is unused)"
+        },
+        {
+          "id": "0c60dc10-07b6-488a-9e2d-5b5ed0dd1cc0",
+          "text": "Unused or abandoned",
+          "value": "Unused or abandoned"
+        },
+        {
+          "id": "0739478b-5dd5-4cc6-bad6-0e71ab0bb994",
+          "text": "Don’t know",
+          "value": "Don’t know"
+        }
+      ],
+      "id": "1bb76d68-e90d-44c3-b2f4-5b0ee3b05016"
     },
     {
       "title": "List for question siteCouldBeUsedFor",
@@ -1354,74 +1467,69 @@
       "type": "string",
       "items": [
         {
-          "id": "c0579775-d87d-4da5-9e17-3ce001c0e168",
-          "text": "Class B2: General industry",
-          "value": "Class B2: General industry"
+          "id": "61714aa4-8a70-4d78-80a2-d5aeaab15c53",
+          "text": "Community facilities",
+          "value": "Community facilities"
         },
         {
-          "id": "c4193154-ead8-4be9-aed2-0309ce1a3361",
-          "text": "Class B8: Storage and distribution",
-          "value": "Class B8: Storage and distribution"
+          "id": "793e6ab7-073b-45cd-bcca-786f492638b9",
+          "text": "Education",
+          "value": "Education"
         },
         {
-          "id": "c1d4a42f-dd9c-4507-b773-ede566448022",
-          "text": "Class C1: Hotels",
-          "value": "Class C1: Hotels"
+          "id": "f5f14996-29d8-41d1-b3d4-8d0e84d542a5",
+          "text": "General industrial",
+          "value": "General industrial"
         },
         {
-          "id": "c294d07a-8c5b-422d-8fc1-770b8b175293",
-          "text": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes",
-          "value": "Class C2: Residential institutions, for example, care homes, boarding schools and colleges, hospitals or nursing homes"
+          "id": "2339bfeb-8616-4e16-a895-5841d339147c",
+          "text": "Health",
+          "value": "Health"
         },
         {
-          "id": "c294d07a-8c5b-422d-8fc1-770b8b175297",
-          "text": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres",
-          "value": "Class C2a: Secure residential institutions, for example, prisons, young offender institutions, detention centres, secure training centres"
+          "id": "02a5cc85-3b05-46fd-ac26-7d0684515599",
+          "text": "Light industrial",
+          "value": "Light industrial"
         },
         {
-          "id": "c394d07a-8c5b-422d-8fc1-770b8b175217",
-          "text": "Class C3: Dwelling-houses",
-          "value": "Class C3: Dwelling-houses"
+          "id": "03305958-a52a-41e6-8640-f938b1646357",
+          "text": "Office",
+          "value": "Office"
         },
         {
-          "id": "c494d07a-8c5b-422d-8fc1-770b8b175227",
-          "text": "Class C4: Houses in multiple occupation",
-          "value": "Class C4: Houses in multiple occupation"
+          "id": "f912dc7a-f3db-4045-a230-2ca3ac67b5ea",
+          "text": "Open space",
+          "value": "Open space"
         },
         {
-          "id": "c594d07a-8c5b-422d-8fc1-770b8b175237",
-          "text": "Class E: Commercial, business and service",
-          "value": "Class E: Commercial, business and service"
+          "id": "2af34800-6b2c-463b-bafe-89f87d2b8e22",
+          "text": "Residential",
+          "value": "Residential"
         },
         {
-          "id": "c694d07a-8c5b-422d-8fc1-770b8b175247",
-          "text": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries",
-          "value": "Class F1: Learning and non-residential institutions, for example, schools, museums, libraries or art galleries"
+          "id": "e3f49058-0ae2-4c59-80a1-8052da231dd2",
+          "text": "Retail",
+          "value": "Retail"
         },
         {
-          "id": "c794d07a-8c5b-422d-8fc1-770b8b175257",
-          "text": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation",
-          "value": "Class F2: Local Community Uses, for example, community halls, meeting places and outdoor sport or recreation"
+          "id": "8f5aa6bb-a66f-47c7-b7de-255527f827cd",
+          "text": "Sports or leisure",
+          "value": "Sports or leisure"
         },
         {
-          "id": "c894d07a-8c5b-422d-8fc1-770b8b175258",
-          "text": "Same as current use",
-          "value": "Same as current use"
+          "id": "7f4cea50-472f-4335-8d00-a4f8fee562c6",
+          "text": "Traveller accommodation",
+          "value": "Traveller accommodation"
         },
         {
-          "id": "c994d07a-8c5b-422d-8fc1-770b8b175259",
-          "text": "Rewilding",
-          "value": "Rewilding"
-        },
-        {
-          "id": "ca94d07a-8c5b-422d-8fc1-770b8b175260",
-          "text": "Green space",
-          "value": "Green space"
+          "id": "b6395a5a-44b8-4fe2-8e34-b634fb4e36f1",
+          "text": "Warehousing or storage and distribution",
+          "value": "Warehousing or storage and distribution"
         },
         {
           "id": "cb94d07a-8c5b-422d-8fc1-770b8b175267",
-          "text": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list",
-          "value": "Other, known as `sui generis`: uses which do not fall within the specified use classes in this list"
+          "text": "Other",
+          "value": "Other"
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011d0"
@@ -1778,105 +1886,85 @@
     {
       "items": [
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318229ff",
+          "id": "16bdb391-ceb2-4782-a2ef-af9a8956ceb2",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c394d07a-8c5b-422d-8fc1-770b8b175217"
+            "itemId": "2af34800-6b2c-463b-bafe-89f87d2b8e22"
           },
           "type": "ListItemRef"
         },
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318230ff",
+          "id": "3fba0a1c-b8b1-47f6-9b82-2787f8e344ae",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c494d07a-8c5b-422d-8fc1-770b8b175227"
+            "itemId": "7f4cea50-472f-4335-8d00-a4f8fee562c6"
           },
           "type": "ListItemRef"
         }
       ],
       "coordinator": "or",
-      "displayName": "Proposed use includes C3 or C4",
+      "displayName": "Proposed use includes a housing use",
       "id": "6696addd-8827-4a71-9241-69679c7bf202"
     },
     {
       "items": [
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318231ff",
+          "id": "a99ef2a3-5f34-4828-abfd-f31d0d203cb2",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c0579775-d87d-4da5-9e17-3ce001c0e168"
+            "itemId": "03305958-a52a-41e6-8640-f938b1646357"
           },
           "type": "ListItemRef"
         },
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318232ff",
+          "id": "4e951121-4ee4-4e0c-9395-36ad320b23d5",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c4193154-ead8-4be9-aed2-0309ce1a3361"
+            "itemId": "e3f49058-0ae2-4c59-80a1-8052da231dd2"
           },
           "type": "ListItemRef"
         },
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318233ff",
+          "id": "9f337c01-fd2f-4d66-bad2-53a5c2d79124",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c1d4a42f-dd9c-4507-b773-ede566448022"
+            "itemId": "02a5cc85-3b05-46fd-ac26-7d0684515599"
           },
           "type": "ListItemRef"
         },
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318234ff",
+          "id": "db43ae18-825e-4715-9606-97c38d95bb4a",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c294d07a-8c5b-422d-8fc1-770b8b175293"
+            "itemId": "f5f14996-29d8-41d1-b3d4-8d0e84d542a5"
           },
           "type": "ListItemRef"
         },
         {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318235ff",
+          "id": "4c19e347-bd4c-46f8-96eb-a3baed70a12c",
           "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
           "operator": "contains",
           "value": {
             "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c294d07a-8c5b-422d-8fc1-770b8b175297"
-          },
-          "type": "ListItemRef"
-        },
-        {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318236ff",
-          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
-          "operator": "contains",
-          "value": {
-            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c594d07a-8c5b-422d-8fc1-770b8b175237"
-          },
-          "type": "ListItemRef"
-        },
-        {
-          "id": "a4e63a6f-f107-4bb0-8bb1-a643318237ff",
-          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8e772313",
-          "operator": "contains",
-          "value": {
-            "listId": "f3cd1316-3d94-463c-92b0-3f6cac3011d0",
-            "itemId": "c694d07a-8c5b-422d-8fc1-770b8b175247"
+            "itemId": "b6395a5a-44b8-4fe2-8e34-b634fb4e36f1"
           },
           "type": "ListItemRef"
         }
       ],
       "coordinator": "or",
-      "displayName": "Proposed use includes a jobs-generating class",
+      "displayName": "Proposed use includes a non-residential use",
       "id": "6696addd-8827-4a71-9241-69679c7bf203"
     },
     {
@@ -1891,6 +1979,19 @@
       ],
       "displayName": "No existing vehicle access",
       "id": "6696addd-8827-4a71-9241-69679c7bf210"
+    },
+    {
+      "items": [
+        {
+          "id": "6cd0f44e-72e9-4743-ad17-5a5de1a06cd7",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8a761313",
+          "operator": "is",
+          "value": "Yes",
+          "type": "StringValue"
+        }
+      ],
+      "displayName": "Yes, there are existing uses with a lease",
+      "id": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
     }
   ],
   "schema": 2

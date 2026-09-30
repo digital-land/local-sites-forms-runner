@@ -24,6 +24,8 @@ import { ConstraintMitigationController } from '~/src/server/constraints/mitigat
 import { NoConstraintsController } from '~/src/server/no-constraints/controller.js'
 import { AwareOfOtherConstraintsController } from '~/src/server/aware-of-any-other-constraints/controller.js'
 import { ExistingUseOfSiteWithLeaseController } from '~/src/server/existing-uses-of-site-with-lease/controller.js'
+import { CurrentLeasesExpireController } from '~/src/server/current-leases-expire/controller.js'
+import { TenantsMoveOutController } from '~/src/server/tenants-move-out/controller.js'
 import { SiteUsedForMultipleDevelopmentsController } from '~/src/server/site-used-for-multiple-development/controller.js'
 import { SiteCurrentlyUsedForController } from '~/src/server/site-currently-used-for/controller.js'
 import { SiteMultipleOwnersController } from '~/src/server/site-multiple-owners/controller.js'
@@ -106,6 +108,8 @@ export async function createServer() {
         NoConstraintsController,
         AwareOfOtherConstraintsController,
         ExistingUseOfSiteWithLeaseController,
+        CurrentLeasesExpireController,
+        TenantsMoveOutController,
         ExplainConstraintsController,
         AddressLookupController,
         BoundarySelectController,
