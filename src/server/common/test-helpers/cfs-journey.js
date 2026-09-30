@@ -180,6 +180,9 @@ export async function walkUsageToSummary(agent) {
   await submit(agent, '/what-could-site-be-used-for', {
     siteCouldBeUsedFor: 'Green space'
   })
+  await submit(agent, '/landowner-supports-development', {
+    landownerSupportsDevelopment: 'Yes'
+  })
   await submit(agent, '/site-used-for-multiple-developments', {
     siteUsedForMultipleDevelopments: 'No'
   })

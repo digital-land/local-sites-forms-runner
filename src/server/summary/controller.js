@@ -21,6 +21,7 @@ export const SUMMARY_HEADING_OVERRIDES = {
   currentSiteUsage: 'Site use',
   existingUseOfSiteWithLease: 'Existing uses with a lease',
   jobsCreated: 'Number of jobs created',
+  landownerSupportsDevelopment: 'Landowner support',
   siteUsedForMultipleDevelopments:
     'Willing for site to be joined up with adjacent sites',
   siteMultipleOwners: 'Multiple land owners',
@@ -78,6 +79,7 @@ export const VISUALLY_HIDDEN_TEXT_OVERRIDES = {
   provideProposedUsageDescription: 'Other site uses',
   jobsCreated: 'Jobs created',
   homesCreated: 'Homes created',
+  landownerSupportsDevelopment: 'Landowner support',
   siteUsedForMultipleDevelopments: 'Joined with adjacent sites',
   siteMultipleOwners: 'Multiple land owners',
   siteMultipleOwnersAddress: 'Multiple land owner details',
