@@ -729,6 +729,27 @@
       "condition": "6696addd-8827-4a71-9241-69679c7bf203"
     },
     {
+      "path": "/landowner-supports-development",
+      "title": "Does the landowner support the development of this land?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "components": [
+        {
+          "type": "RadiosField",
+          "name": "landownerSupportsDevelopment",
+          "title": "Does the landowner support the development of this land?",
+          "hint": "",
+          "list": "f3cd1316-3d94-463c-92b0-3f6cac3011c0",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Select if the landowner supports the development of this land"
+          },
+          "schema": {},
+          "id": "657781c9-e5d3-4a30-9b3b-c1d2c8601ed4"
+        }
+      ],
+      "id": "f0fa8eb7-6473-451c-a82a-32690dd30bda"
+    },
+    {
       "path": "/site-used-for-multiple-developments",
       "title": "",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
