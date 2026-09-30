@@ -673,6 +673,27 @@
       "condition": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
     },
     {
+      "path": "/when-will-tenants-move-out",
+      "title": "When are tenants expected to move out of the site?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "controller": "TenantsMoveOutController",
+      "components": [
+        {
+          "type": "MonthYearField",
+          "name": "tenantsMoveOut",
+          "title": "When are tenants expected to move out of the site?",
+          "options": {
+            "required": true,
+            "earliestMonthYear": 2026
+          },
+          "schema": {},
+          "id": "7c2e9a4b-3f18-4d6e-9b52-a1c0e87d3f64"
+        }
+      ],
+      "id": "e4a61f07-8b2d-4c93-a5e8-2d9f6b31c0a7",
+      "condition": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
+    },
+    {
       "path": "/what-could-site-be-used-for",
       "title": "What could the site be used for?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",

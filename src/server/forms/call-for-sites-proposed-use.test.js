@@ -109,6 +109,7 @@ describe('proposed use routing', () => {
 
   describe('lease expiry', () => {
     const LEASE_EXPIRY = `${BASE}/when-do-current-leases-expire`
+    const MOVE_OUT = `${BASE}/when-will-tenants-move-out`
 
     // Answer the lease question, leaving the agent ready for what follows.
     async function answerLease(answer) {
@@ -163,10 +164,58 @@ describe('proposed use routing', () => {
       expect(res.payload).toContain('Lease expiry date must be in the future')
     })
 
-    test('a future date goes to the proposed use question', async () => {
+    test('a future date goes to the move out question', async () => {
       const { agent } = await answerLease('Yes')
       const res = await expire(agent, '1', String(new Date().getFullYear() + 1))
-      expect(res.headers.location).toBe(`${BASE}/what-could-site-be-used-for`)
+      expect(res.headers.location).toBe(MOVE_OUT)
+
+      const page = await agent.get(MOVE_OUT)
+      expect(page.payload).toContain(
+        'When are tenants expected to move out of the site?'
+      )
+      expect(page.payload).toContain('name="tenantsMoveOut__month"')
+      expect(page.payload).toContain('name="tenantsMoveOut__year"')
+    })
+
+    describe('move out', () => {
+      // Answer the lease questions, leaving the agent on the move out page.
+      async function toMoveOut() {
+        const { agent } = await answerLease('Yes')
+        await expire(agent, '1', String(new Date().getFullYear() + 1))
+        return agent
+      }
+
+      const moveOut = (agent, month, year) =>
+        submit(agent, '/when-will-tenants-move-out', {
+          tenantsMoveOut__month: month,
+          tenantsMoveOut__year: year
+        })
+
+      test('asks for the date when it is left blank', async () => {
+        const agent = await toMoveOut()
+        const res = await moveOut(agent, '', '')
+        expect(res.statusCode).toBe(200)
+        expect(res.payload).toContain(
+          'Enter the date tenants are expected to move out'
+        )
+      })
+
+      test('asks for a date in the future when it is in the past', async () => {
+        const agent = await toMoveOut()
+        const res = await moveOut(agent, '1', '2020')
+        expect(res.statusCode).toBe(200)
+        expect(res.payload).toContain('Move out date must be in the future')
+      })
+
+      test('a future date goes to the proposed use question', async () => {
+        const agent = await toMoveOut()
+        const res = await moveOut(
+          agent,
+          '6',
+          String(new Date().getFullYear() + 1)
+        )
+        expect(res.headers.location).toBe(`${BASE}/what-could-site-be-used-for`)
+      })
     })
   })
 
