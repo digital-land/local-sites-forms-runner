@@ -1,5 +1,4 @@
 import Boom from '@hapi/boom'
-import { config } from '~/src/config/config.js'
 import callForSitesDefinition from './forms/call-for-sites.json' with { type: 'json' }
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
@@ -12,14 +11,6 @@ const logger = createLogger()
  * @import { FormStatus } from '@defra/forms-engine-plugin/types'
  */
 
-// Interpolate runtime config placeholders into the static form definition once at load
-const callForSitesResolvedDefinition = JSON.parse(
-  JSON.stringify(callForSitesDefinition).replaceAll(
-    '__PLANNING_PORTAL_URL__',
-    config.get('planningPortal.url')
-  )
-)
-
 let monthYearDefinitionCache = null
 
 function resolveForCurrentMonth() {
@@ -30,7 +21,7 @@ function resolveForCurrentMonth() {
   const monthYear = `${year}-${month}`
 
   if (monthYearDefinitionCache?.monthYear !== monthYear) {
-    const definition = structuredClone(callForSitesResolvedDefinition)
+    const definition = structuredClone(callForSitesDefinition)
 
     for (const page of definition.pages) {
       for (const component of page.components ?? []) {

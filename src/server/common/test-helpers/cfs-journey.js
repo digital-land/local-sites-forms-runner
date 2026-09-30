@@ -172,13 +172,13 @@ export async function walkToConstraints(agent, features = SITE_BOUNDARY) {
  */
 export async function walkUsageToSummary(agent) {
   await submit(agent, '/what-is-site-currently-used-for', {
-    currentSiteUsage: 'Undeveloped land'
+    currentSiteUsage: 'Open space'
   })
   await submit(agent, '/existing-uses-of-site-with-lease', {
     existingUseOfSiteWithLease: 'No'
   })
   await submit(agent, '/what-could-site-be-used-for', {
-    siteCouldBeUsedFor: 'Green space'
+    siteCouldBeUsedFor: 'Open space'
   })
   await submit(agent, '/landowner-supports-development', {
     landownerSupportsDevelopment: 'Yes'
