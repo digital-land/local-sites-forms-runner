@@ -39,8 +39,8 @@ describe('proposed use routing', () => {
     await server.stop({ timeout: 0 })
   })
 
-  // Reach "What could the site be used for?" via a site with no constraints.
-  async function toProposedUse() {
+  // Reach "What is the site currently used for?" via a site with no constraints.
+  async function toCurrentUse() {
     const agent = makeAgent(server)
     Wreck.get.mockResolvedValue({
       payload: { type: 'FeatureCollection', features: [] }
@@ -48,8 +48,17 @@ describe('proposed use routing', () => {
     await walkToConstraints(agent)
     await agent.get(`${BASE}/which-constraints-apply`)
     await submit(agent, '/no-constraints', { noConstraints: 'false' })
+    return agent
+  }
+
+  // Reach "What could the site be used for?".
+  async function toProposedUse() {
+    const agent = await toCurrentUse()
     await submit(agent, '/what-is-site-currently-used-for', {
       currentSiteUsage: 'Open space'
+    })
+    await submit(agent, '/current-status-of-site', {
+      siteCurrentStatus: 'In active use'
     })
     await submit(agent, '/existing-uses-of-site-with-lease', {
       existingUseOfSiteWithLease: 'No'
@@ -65,6 +74,38 @@ describe('proposed use routing', () => {
     for (const use of uses) fields.append('siteCouldBeUsedFor', use)
     return agent.post(path, fields)
   }
+
+  test('current use goes to the site status question', async () => {
+    const agent = await toCurrentUse()
+    const res = await submit(agent, '/what-is-site-currently-used-for', {
+      currentSiteUsage: 'Open space'
+    })
+    expect(res.headers.location).toBe(`${BASE}/current-status-of-site`)
+
+    const status = await agent.get(`${BASE}/current-status-of-site`)
+    expect(status.payload).toContain('What is the current status of the site?')
+    for (const option of [
+      'In active use',
+      'Vacant (buildings are empty or land is unused)',
+      'Unused or abandoned',
+      'Don’t know'
+    ]) {
+      expect(status.payload).toContain(option)
+    }
+  })
+
+  test('site status goes to the lease question', async () => {
+    const agent = await toCurrentUse()
+    await submit(agent, '/what-is-site-currently-used-for', {
+      currentSiteUsage: 'Open space'
+    })
+    const res = await submit(agent, '/current-status-of-site', {
+      siteCurrentStatus: 'Don’t know'
+    })
+    expect(res.headers.location).toBe(
+      `${BASE}/existing-uses-of-site-with-lease`
+    )
+  })
 
   test('lists the updated uses without the Planning Portal link', async () => {
     const agent = await toProposedUse()

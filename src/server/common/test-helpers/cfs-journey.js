@@ -174,6 +174,9 @@ export async function walkUsageToSummary(agent) {
   await submit(agent, '/what-is-site-currently-used-for', {
     currentSiteUsage: 'Open space'
   })
+  await submit(agent, '/current-status-of-site', {
+    siteCurrentStatus: 'In active use'
+  })
   await submit(agent, '/existing-uses-of-site-with-lease', {
     existingUseOfSiteWithLease: 'No'
   })
