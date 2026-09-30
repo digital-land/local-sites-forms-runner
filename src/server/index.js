@@ -7,6 +7,7 @@ import hapi from '@hapi/hapi'
 import { config } from '~/src/config/config.js'
 import { nunjucksConfig } from '~/src/config/nunjucks/nunjucks.js'
 import { tenantContext } from '~/src/server/common/helpers/tenancy/tenant-context.js'
+import { contentSecurityPolicy } from '~/src/server/common/helpers/content-security-policy.js'
 import { router } from './router.js'
 import { requestLogger } from '~/src/server/common/helpers/logging/request-logger.js'
 import { catchAll } from '~/src/server/common/helpers/errors.js'
@@ -87,6 +88,7 @@ export async function createServer() {
   })
   await server.register([
     tenantContext,
+    contentSecurityPolicy,
     crumb,
     requestLogger,
     requestTracing,

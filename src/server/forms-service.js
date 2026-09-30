@@ -157,6 +157,7 @@ const outputService = {
           `Saved usersAnswers to MongoDB document _id=${context.referenceNumber}`
         )
       } catch (error) {
+        logger.error(error)
         logger.error('Failed to save usersAnswers to MongoDB', error)
       }
     }
@@ -180,7 +181,7 @@ const outputService = {
     } catch (error) {
       request.logger.error(
         error,
-        'Failed to send application submission email via Notify'
+        'Failed to send application submission email for Site Applicant via Notify'
       )
     }
     // send email to LPA
@@ -221,7 +222,7 @@ const outputService = {
     } catch (error) {
       request.logger.error(
         error,
-        'Failed to send application submission email via Notify'
+        'Failed to send application submission email for LPA via Notify'
       )
     }
   }
