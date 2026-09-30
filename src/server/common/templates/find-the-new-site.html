@@ -1,0 +1,81 @@
+{#
+  "Select the site boundary" page. Based on the forms engine's index.html and
+  partials/form.html, but laid out so text stays in a two-thirds column while
+  the map uses the full width of the page.
+
+  The engine's map script adds the map and the list of drawn shapes straight
+  after the field's textarea. maps.js moves them into the slots below, and
+  .map-container reserves the map's height in CSS so the page doesn't jump
+  while the map loads.
+#}
+{% extends baseLayoutPath %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "partials/components.html" import componentList with context %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if previewMode %}
+        {% include "partials/preview-banner.html" %}
+      {% endif %}
+
+      {% if errors | length %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: checkErrorTemplates(errors)
+        }) }}
+      {% endif %}
+
+      {% if hasMissingNotificationEmail %}
+        {% include "partials/warn-missing-notification-email.html" %}
+      {% endif %}
+
+      {% include "partials/heading.html" %}
+    </div>
+  </div>
+
+  <form method="post" action="#" novalidate>
+    <input type="hidden" name="crumb" value="{{ crumb }}">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ componentList(components) }}
+      </div>
+    </div>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <div id="site-boundary-map-slot" class="map-container"></div>
+      </div>
+    </div>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <div id="site-boundary-list-slot"></div>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: submitButtonText or "Continue",
+            preventDoubleClick: true
+          }) }}
+
+          {% if allowSaveAndExit %}
+            {{ govukButton({
+              text: "Save and exit",
+              classes: "govuk-button--secondary",
+              name: "action",
+              value: "save-and-exit",
+              preventDoubleClick: true
+            }) }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </form>
+
+  {% if config.cdpEnvironment == 'local' and context | length and not context.isForceAccess %}
+    {% include "partials/debug.html" %}
+  {% endif %}
+{% endblock %}

@@ -2,6 +2,8 @@ import { map as formsMap } from '@defra/forms-engine-plugin/shared.js'
 
 import { configureMapLibreWorker } from './maplibre-worker-url.js'
 
+import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
+
 // Same tile/style config the forms-engine uses for the drawing maps.
 const MAP_CONFIG = {
   assetPath: '/assets',
@@ -117,7 +119,13 @@ async function init() {
 
   // Prefer centring on the chosen address (same point as /find-the-new-site),
   // a touch more zoomed out. Fall back to fitting bounds when no address.
-  const initConfig = {}
+  // Leave the height to the .map-container CSS rule, which reserves the space
+  // before the map loads
+  const initConfig = { containerHeight: '' }
+  const lpaBounds = readLpaBounds()
+  if (lpaBounds) {
+    initConfig.maxBounds = toMaxBounds(lpaBounds)
+  }
   const center = readCenter()
   if (center) {
     initConfig.center = center

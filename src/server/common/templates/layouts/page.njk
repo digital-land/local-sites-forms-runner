@@ -92,6 +92,9 @@
 
 {% block bodyEnd %}
   <script type="module" src="{{ getAssetPath('application.js') }}"></script>
+  {% if lpaBounds %}
+  <script type="application/json" id="lpa-bounds" nonce="{{ cspNonce }}">{{ lpaBounds | dump | safe }}</script>
+  {% endif %}
   {% if mapInitialCenter %}
   <script type="application/json" id="map-initial-center" nonce="{{ cspNonce }}">{{ mapInitialCenter | dump | safe }}</script>
   {% endif %}
