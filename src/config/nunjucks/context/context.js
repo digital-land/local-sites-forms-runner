@@ -31,6 +31,7 @@ export function context(request) {
 
   return {
     assetPath: `${assetPath}/assets`,
+    cspNonce: request?.app?.cspNonce,
     serviceName: tenant.serviceName,
     serviceUrl: '/',
     phase: tenant.phase,
