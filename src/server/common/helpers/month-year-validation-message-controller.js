@@ -10,14 +10,18 @@ import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/i
  * @param {string} fieldName - the MonthYearField component's name
  * @param {string} label - short label to prefix each message with, e.g.
  * "Ready for development date"
- * @param {*} Base - base class to extend, overridable in tests so the
- * message-rewriting logic can be exercised without constructing a real
+ * @param {object} [options]
+ * @param {string} [options.emptyText] - message to show instead when both
+ * month and year are left blank — the engine otherwise only reports the
+ * missing month
+ * @param {*} [options.Base] - base class to extend, overridable in tests so
+ * the message-rewriting logic can be exercised without constructing a real
  * QuestionPageController
  */
 export function createMonthYearMessageController(
   fieldName,
   label,
-  Base = QuestionPageController
+  { emptyText, Base = QuestionPageController } = {}
 ) {
   const messageOverrides = [
     { suffix: 'must include a month', text: `${label} must include a month` },
@@ -25,15 +29,33 @@ export function createMonthYearMessageController(
     { suffix: 'must be a real date', text: `${label} must be a real date` }
   ]
 
+  const isThisField = (error) =>
+    error.name === fieldName ||
+    error.name === `${fieldName}__month` ||
+    error.name === `${fieldName}__year`
+
+  const isBlank = (value) => value === undefined || String(value).trim() === ''
+
   return class extends Base {
     getViewModel(request, context) {
-      context.errors?.forEach((error) => {
-        const isThisField =
-          error.name === fieldName ||
-          error.name === `${fieldName}__month` ||
-          error.name === `${fieldName}__year`
+      const payload = context.payload ?? {}
+      const isEmpty =
+        emptyText !== undefined &&
+        isBlank(payload[`${fieldName}__month`]) &&
+        isBlank(payload[`${fieldName}__year`])
 
-        if (!isThisField) {
+      if (isEmpty && context.errors?.some(isThisField)) {
+        // Keep a single error for the field, pointing at the month input
+        const [first] = context.errors.filter(isThisField)
+        first.text = emptyText
+        context.errors = context.errors.filter(
+          (error) => !isThisField(error) || error === first
+        )
+        return super.getViewModel(request, context)
+      }
+
+      context.errors?.forEach((error) => {
+        if (!isThisField(error)) {
           return
         }
 
