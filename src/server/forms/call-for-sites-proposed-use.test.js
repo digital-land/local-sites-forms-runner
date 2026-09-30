@@ -107,6 +107,69 @@ describe('proposed use routing', () => {
     )
   })
 
+  describe('lease expiry', () => {
+    const LEASE_EXPIRY = `${BASE}/when-do-current-leases-expire`
+
+    // Answer the lease question, leaving the agent ready for what follows.
+    async function answerLease(answer) {
+      const agent = await toCurrentUse()
+      await submit(agent, '/what-is-site-currently-used-for', {
+        currentSiteUsage: 'Open space'
+      })
+      await submit(agent, '/current-status-of-site', {
+        siteCurrentStatus: 'In active use'
+      })
+      const res = await submit(agent, '/existing-uses-of-site-with-lease', {
+        existingUseOfSiteWithLease: answer
+      })
+      return { agent, res }
+    }
+
+    const expire = (agent, month, year) =>
+      submit(agent, '/when-do-current-leases-expire', {
+        currentLeasesExpire__month: month,
+        currentLeasesExpire__year: year
+      })
+
+    test('Yes goes to the lease expiry question', async () => {
+      const { agent, res } = await answerLease('Yes')
+      expect(res.headers.location).toBe(LEASE_EXPIRY)
+
+      const page = await agent.get(LEASE_EXPIRY)
+      expect(page.payload).toContain('When do the current leases expire?')
+      expect(page.payload).toContain('name="currentLeasesExpire__month"')
+      expect(page.payload).toContain('name="currentLeasesExpire__year"')
+    })
+
+    test.each([['No'], ['I do not know']])(
+      '%s skips the lease expiry question',
+      async (answer) => {
+        const { res } = await answerLease(answer)
+        expect(res.headers.location).toBe(`${BASE}/what-could-site-be-used-for`)
+      }
+    )
+
+    test('asks for the date when it is left blank', async () => {
+      const { agent } = await answerLease('Yes')
+      const res = await expire(agent, '', '')
+      expect(res.statusCode).toBe(200)
+      expect(res.payload).toContain('Enter the date the current leases expire')
+    })
+
+    test('asks for a date in the future when it is in the past', async () => {
+      const { agent } = await answerLease('Yes')
+      const res = await expire(agent, '1', '2020')
+      expect(res.statusCode).toBe(200)
+      expect(res.payload).toContain('Lease expiry date must be in the future')
+    })
+
+    test('a future date goes to the proposed use question', async () => {
+      const { agent } = await answerLease('Yes')
+      const res = await expire(agent, '1', String(new Date().getFullYear() + 1))
+      expect(res.headers.location).toBe(`${BASE}/what-could-site-be-used-for`)
+    })
+  })
+
   test('lists the updated uses without the Planning Portal link', async () => {
     const agent = await toProposedUse()
     const res = await agent.get(`${BASE}/what-could-site-be-used-for`)

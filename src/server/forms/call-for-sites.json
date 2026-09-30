@@ -652,6 +652,27 @@
       "id": "a4e63a1f-f107-4bb0-8bb1-a54331821322"
     },
     {
+      "path": "/when-do-current-leases-expire",
+      "title": "When do the current leases expire?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "controller": "CurrentLeasesExpireController",
+      "components": [
+        {
+          "type": "MonthYearField",
+          "name": "currentLeasesExpire",
+          "title": "When do the current leases expire?",
+          "options": {
+            "required": true,
+            "earliestMonthYear": 2026
+          },
+          "schema": {},
+          "id": "dfb54cd8-87e0-474b-8e55-13aebdb77967"
+        }
+      ],
+      "id": "39b58b45-45d3-46ac-8728-07d62943e486",
+      "condition": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
+    },
+    {
       "path": "/what-could-site-be-used-for",
       "title": "What could the site be used for?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
@@ -1932,6 +1953,19 @@
       ],
       "displayName": "No existing vehicle access",
       "id": "6696addd-8827-4a71-9241-69679c7bf210"
+    },
+    {
+      "items": [
+        {
+          "id": "6cd0f44e-72e9-4743-ad17-5a5de1a06cd7",
+          "componentId": "5315fd9b-1eb9-4cdd-8ae2-737f8a761313",
+          "operator": "is",
+          "value": "Yes",
+          "type": "StringValue"
+        }
+      ],
+      "displayName": "Yes, there are existing uses with a lease",
+      "id": "1b0d51c5-2242-4bd9-9f0b-b93f7f721470"
     }
   ],
   "schema": 2
