@@ -856,7 +856,7 @@
           "type": "MultilineTextField",
           "name": "siteMultipleOwnersAddress",
           "title": "Enter the names and addresses of the site owners",
-          "hint": "",
+          "hint": "Tell us if there are any agreements between owners to develop the site.",
           "options": {
             "required": true,
             "customValidationMessage": "Enter the names and addresses of the site owners"
