@@ -71,16 +71,36 @@ describe('getConstraintTypeName', () => {
 describe('getDatasetSlugs', () => {
   const slugs = getDatasetSlugs()
 
-  test('excludes the removed datasets', () => {
-    for (const removed of [
+  test('queries only the agreed datasets', () => {
+    expect(slugs).toEqual([
+      'special-area-of-conservation',
+      'special-protection-area',
+      'site-of-special-scientific-interest',
+      'national-nature-reserve',
+      'scheduled-monument',
+      'ancient-woodland',
       'public-safety-zone-around-airport',
+      'flood-risk-zone',
+      'ramsar',
+      'world-heritage-site',
       'coastal-change-management-area',
+      'park-and-garden',
+      'battlefield',
+      'tree',
+      'tree-preservation-zone',
       'wildlife',
+      'local-nature-reserve',
+      'conservation-area',
+      'listed-building-outline',
       'mineral-safeguarding-area',
-      'locally-listed-building'
-    ]) {
-      expect(slugs).not.toContain(removed)
-    }
+      'article-4-direction-area',
+      'archaeological-priority-area',
+      'area-of-outstanding-natural-beauty',
+      'building-preservation-notice',
+      'flood-storage-area',
+      'heritage-coast',
+      'green-belt'
+    ])
   })
 
   test('contains only base slugs (no composite keys)', () => {
@@ -96,7 +116,7 @@ describe('isKnownConstraintSlug', () => {
   })
 
   test('rejects unknown, removed, empty, and non-string values', () => {
-    expect(isKnownConstraintSlug('wildlife')).toBe(false)
+    expect(isKnownConstraintSlug('tree-preservation-order')).toBe(false)
     expect(isKnownConstraintSlug('https://evil.example')).toBe(false)
     expect(isKnownConstraintSlug('')).toBe(false)
     expect(isKnownConstraintSlug(undefined)).toBe(false)
