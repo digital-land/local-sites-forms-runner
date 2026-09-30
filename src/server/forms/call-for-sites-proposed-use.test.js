@@ -24,7 +24,7 @@ jest.mock('@hapi/wreck', () => {
 const BASE = '/call-for-sites'
 const OTHER_DETAILS = `${BASE}/provide-description-proposed-usage`
 const HOMES = `${BASE}/how-many-homes-will-this-site-create`
-const JOBS = `${BASE}/how-many-jobs-will-this-create`
+const FLOORSPACE = `${BASE}/non-residential-floorspace`
 const NEXT = `${BASE}/landowner-supports-development`
 
 describe('proposed use routing', () => {
@@ -194,20 +194,32 @@ describe('proposed use routing', () => {
     ['Light industrial'],
     ['General industrial'],
     ['Warehousing or storage and distribution']
-  ])('%s goes to the number of jobs question', async (use) => {
+  ])('%s goes to the non-residential floorspace question', async (use) => {
     const agent = await toProposedUse()
     const res = await proposeUses(agent, [use])
-    expect(res.headers.location).toBe(JOBS)
+    expect(res.headers.location).toBe(FLOORSPACE)
   })
 
-  test('residential and a jobs use asks homes then jobs', async () => {
+  test('asks about floorspace with the area hint', async () => {
+    const agent = await toProposedUse()
+    await proposeUses(agent, ['Office'])
+    const res = await agent.get(FLOORSPACE)
+    expect(res.payload).toContain(
+      'How much non-residential floorspace are you proposing?'
+    )
+    expect(res.payload).toContain(
+      'Enter the gross internal area (GIA) in square metres (m²) or the total site area in hectares (ha).'
+    )
+  })
+
+  test('residential and a non-residential use asks homes then floorspace', async () => {
     const agent = await toProposedUse()
     const res = await proposeUses(agent, ['Residential', 'Office'])
     expect(res.headers.location).toBe(HOMES)
     const homes = await submit(agent, '/how-many-homes-will-this-site-create', {
       homesCreated: '10'
     })
-    expect(homes.headers.location).toBe(JOBS)
+    expect(homes.headers.location).toBe(FLOORSPACE)
   })
 
   test('Other goes to the details page', async () => {
@@ -216,7 +228,7 @@ describe('proposed use routing', () => {
     expect(res.headers.location).toBe(OTHER_DETAILS)
   })
 
-  test('a use with no follow-up question skips homes and jobs', async () => {
+  test('a use with no follow-up question skips homes and floorspace', async () => {
     const agent = await toProposedUse()
     const res = await proposeUses(agent, ['Open space'])
     expect(res.headers.location).toBe(NEXT)
