@@ -2,6 +2,7 @@ import inert from '@hapi/inert'
 
 import { health } from '~/src/server/health/index.js'
 import { home } from '~/src/server/home/index.js'
+import { privacyNotice } from '~/src/server/privacy-notice/index.js'
 import { resume } from '~/src/server/resume/index.js'
 import { saveAndExit } from '~/src/server/save-and-exit/index.js'
 import { exportPlugin } from '~/src/server/export/index.js'
@@ -25,6 +26,9 @@ export const router = {
 
       // Application specific routes, add your own routes here
       await server.register([home])
+
+      // Privacy notice page
+      await server.register([privacyNotice])
 
       // Save and exit flow
       await server.register([saveAndExit])
