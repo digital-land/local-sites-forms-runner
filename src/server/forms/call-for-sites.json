@@ -609,6 +609,27 @@
       "condition": "6696addd-8827-4a71-9241-69679c7bf200"
     },
     {
+      "path": "/current-status-of-site",
+      "title": "What is the current status of the site?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "components": [
+        {
+          "type": "RadiosField",
+          "name": "siteCurrentStatus",
+          "title": "What is the current status of the site?",
+          "hint": "",
+          "list": "1bb76d68-e90d-44c3-b2f4-5b0ee3b05016",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Select the current status of the site"
+          },
+          "schema": {},
+          "id": "8db461d4-1fba-42b4-9a64-c948e257aaa3"
+        }
+      ],
+      "id": "dc304a51-3af3-40f1-8b49-9bcf923aa71e"
+    },
+    {
       "path": "/existing-uses-of-site-with-lease",
       "title": "Are there existing uses on this site with a lease?",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
@@ -1364,6 +1385,34 @@
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011b0"
+    },
+    {
+      "title": "List for question siteCurrentStatus",
+      "name": "siteCurrentStatusList",
+      "type": "string",
+      "items": [
+        {
+          "id": "c49ad39c-3f5c-455f-ab3a-4ac25b8448ca",
+          "text": "In active use",
+          "value": "In active use"
+        },
+        {
+          "id": "3293e543-76d6-40f3-990f-e3a60f829e7c",
+          "text": "Vacant (buildings are empty or land is unused)",
+          "value": "Vacant (buildings are empty or land is unused)"
+        },
+        {
+          "id": "0c60dc10-07b6-488a-9e2d-5b5ed0dd1cc0",
+          "text": "Unused or abandoned",
+          "value": "Unused or abandoned"
+        },
+        {
+          "id": "0739478b-5dd5-4cc6-bad6-0e71ab0bb994",
+          "text": "Don’t know",
+          "value": "Don’t know"
+        }
+      ],
+      "id": "1bb76d68-e90d-44c3-b2f4-5b0ee3b05016"
     },
     {
       "title": "List for question siteCouldBeUsedFor",
