@@ -60,7 +60,7 @@ describe('groupByDataset', () => {
     const [group] = groupByDataset(
       collection(
         feature({
-          dataset: 'agricultural-land-classification',
+          dataset: 'tree',
           entity: 32024,
           reference: '6K/Urban',
           name: ''
