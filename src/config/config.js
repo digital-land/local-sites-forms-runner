@@ -336,14 +336,6 @@ export const config = convict({
       default: 'https://www.planning.data.gov.uk/entity.geojson',
       env: 'PLANNING_DATA_ENTITY_URL'
     }
-  },
-  planningPortal: {
-    url: {
-      doc: 'Planning Portal URL linked from the "What could the site be used for?" page for planning use class guidance',
-      format: String,
-      default: 'https://www.planningportal.co.uk/',
-      env: 'PLANNING_PORTAL_URL'
-    }
   }
 })
 
