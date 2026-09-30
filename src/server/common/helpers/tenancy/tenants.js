@@ -22,7 +22,8 @@ const DEFAULT_TENANT = {
     email: 'planning@planhamshire.gov.uk',
     phone: '',
     openingHours: '',
-    callCharges: ''
+    callCharges: '',
+    boundaryCurie: 'statistical-geography:E60000043'
   },
   notify: {
     apiKey: '',
@@ -137,6 +138,9 @@ export function resolveTenant(hostHeader) {
  * @property {string} lpa.phone
  * @property {string} lpa.openingHours
  * @property {string} lpa.callCharges
+ * @property {string} lpa.boundaryCurie - planning.data.gov.uk CURIE of the
+ * LPA's boundary, e.g. 'statistical-geography:E60000043'. The maps open on,
+ * and can't be panned beyond, this area. Leave empty to not bound the maps.
  * @property {object} notify
  * @property {string} notify.apiKey
  * @property {string} notify.applicationReceivedTemplateId

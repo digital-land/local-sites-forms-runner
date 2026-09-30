@@ -2,6 +2,8 @@ import { map as formsMap } from '@defra/forms-engine-plugin/shared.js'
 
 import { configureMapLibreWorker } from './maplibre-worker-url.js'
 
+import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
+
 // Same tile/style config the forms-engine uses for the drawing maps.
 const MAP_CONFIG = {
   assetPath: '/assets',
@@ -158,10 +160,12 @@ async function init() {
 
   await configureMapLibreWorker()
 
+  const lpaBounds = readLpaBounds()
   const { map } = formsMap.createMap(
     'summary-site-map',
     {
       bounds: getBounds(site),
+      ...(lpaBounds && { maxBounds: toMaxBounds(lpaBounds) }),
       containerHeight: '220px',
       enableFullscreen: false,
       enableZoomControls: false
