@@ -11,6 +11,15 @@ import crypto from 'node:crypto'
  * worker-src allows blob: for MapLibre GL (bundled via the forms engine's
  * `shared.js`), which loads its GL workers from a blob URL rather than a
  * same-origin script file.
+ *
+ * style-src-attr is relaxed separately from style-src: nonces only cover
+ * inline <style> blocks, never style="" attributes (per spec, a nonce or
+ * hash never applies to attributes unless 'unsafe-hashes' is present), and
+ * MapLibre/@defra/interactive-map set dozens of distinct, dynamically-valued
+ * style attributes (canvas size, CSS custom properties) that can't be
+ * nonce'd or hashed. Declaring style-src-attr on its own — without a nonce —
+ * keeps 'unsafe-inline' live for attributes only; style-src itself stays
+ * nonce-gated for <style> blocks.
  * @satisfies {ServerRegisterPluginObject<void>}
  */
 export const contentSecurityPolicy = {
@@ -29,6 +38,7 @@ export const contentSecurityPolicy = {
           "default-src 'self'",
           `script-src 'self' 'nonce-${nonce}'`,
           `style-src 'self' 'nonce-${nonce}'`,
+          "style-src-attr 'self' 'unsafe-inline'",
           "img-src 'self' data:",
           "font-src 'self'",
           "connect-src 'self'",
