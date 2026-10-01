@@ -1,5 +1,7 @@
 import { map as formsMap } from '@defra/forms-engine-plugin/shared.js'
 
+import { configureMapLibreWorker } from './maplibre-worker-url.js'
+
 // Same tile/style config the forms-engine uses for the drawing maps.
 const MAP_CONFIG = {
   assetPath: '/assets',
@@ -101,12 +103,14 @@ function addGeoJsonLayers(ml, id, geojson, lineColor, fillColor) {
   })
 }
 
-function init() {
+async function init() {
   const container = document.getElementById('constraints-map')
 
   if (!container) {
     return
   }
+
+  await configureMapLibreWorker()
 
   const constraints = readGeoJSON('constraints-geojson')
   const site = readGeoJSON('site-geojson')
@@ -176,8 +180,14 @@ function readCenter() {
   return undefined
 }
 
+const logInitFailure = (/** @type {unknown} */ error) => {
+  console.error('Failed to initialise the constraints map', error)
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init)
+  document.addEventListener('DOMContentLoaded', () => {
+    init().catch(logInitFailure)
+  })
 } else {
-  init()
+  init().catch(logInitFailure)
 }

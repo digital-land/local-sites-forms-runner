@@ -1,5 +1,7 @@
 import { map as formsMap } from '@defra/forms-engine-plugin/shared.js'
 
+import { configureMapLibreWorker } from './maplibre-worker-url.js'
+
 // Same tile/style config the forms-engine uses for the drawing maps.
 const MAP_CONFIG = {
   assetPath: '/assets',
@@ -141,7 +143,7 @@ function hidePluginUi(container) {
   }
 }
 
-function init() {
+async function init() {
   const container = document.getElementById('summary-site-map')
   const printImg = document.getElementById('summary-site-map-print')
 
@@ -153,6 +155,8 @@ function init() {
   if (!site.features.length) {
     return
   }
+
+  await configureMapLibreWorker()
 
   const { map } = formsMap.createMap(
     'summary-site-map',
@@ -190,4 +194,6 @@ function init() {
   observer.observe(container, { childList: true, subtree: true })
 }
 
-init()
+init().catch((error) => {
+  console.error('Failed to initialise the summary map', error)
+})
