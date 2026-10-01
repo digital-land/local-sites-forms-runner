@@ -1,7 +1,7 @@
 ARG PARENT_VERSION=2.5.2-node22.13.1
 ARG PARENT_RUNTIME_VERSION=${PARENT_VERSION}
 ARG PARENT_DEV_VERSION=${PARENT_VERSION}
-ARG NPM_VERSION=11.6.4
+ARG NPM_VERSION=11.21.0
 ARG PORT=3000
 ARG PORT_DEBUG=9229
 
@@ -52,7 +52,7 @@ USER root
 ARG NPM_VERSION
 RUN apk update && apk upgrade --no-cache \
     && apk add --no-cache curl \
-    && npm install --global npm@${NPM_VERSION} \
+    && npm install --global --prefix=/usr/local npm@${NPM_VERSION} \
     && npm cache clean --force
 
 # AWS CA bundle for validating DocumentDB's TLS certificate — see
@@ -71,8 +71,15 @@ COPY --from=production_build /home/node/package*.json ./
 COPY --from=production_build /home/node/.server ./.server/
 COPY --from=production_build /home/node/.public/ ./.public/
 
-# Mirror isolated production dependencies seamlessly 
+# Mirror isolated production dependencies seamlessly
 RUN npm i --omit=dev --ignore-scripts --legacy-peer-deps
+
+# npm itself is not needed at runtime (CMD below calls node directly) —
+# removing it drops its bundled tooling (tar, undici, etc.) from the final image
+USER root
+RUN npm uninstall --global --prefix=/usr/local npm \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack
+USER node
 
 ARG PORT
 ENV PORT=${PORT}
