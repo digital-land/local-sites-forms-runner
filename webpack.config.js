@@ -26,6 +26,8 @@ const defraFormsPath = path.dirname(
   require.resolve('@defra/forms-engine-plugin/package.json')
 )
 
+const maplibreGlPath = path.dirname(require.resolve('maplibre-gl/package.json'))
+
 const ruleTypeAssetResource = 'asset/resource'
 
 /**
@@ -223,6 +225,18 @@ export default {
           to: 'javascripts/dxt-application.min.js'
         },
         { from: path.join(defraFormsPath, '.public/assets'), to: 'dxt-assets' },
+        {
+          // MapLibre GL loads its worker as a same-directory module via
+          // `new URL('./maplibre-gl-worker(-dev)?.mjs', import.meta.url)`,
+          // a dynamic reference webpack can't bundle — so the worker file
+          // (and the `maplibre-gl-shared(-dev)?.mjs` module it imports) has
+          // to be copied alongside the output chunks by hand.
+          from: path.join(
+            maplibreGlPath,
+            'dist/maplibre-gl-{worker,shared}*.mjs*'
+          ),
+          to: 'javascripts/[name][ext]'
+        },
         {
           from: path.join(dirname, 'src/client/assets/images'),
           to: 'assets/images'
