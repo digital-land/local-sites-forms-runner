@@ -11,3 +11,6 @@ coverage
 .envrc
 tsconfig.tsbuildinfo
 .env
+
+# any word related
+documentation/architecture_docs/to_convert_to_word/*
