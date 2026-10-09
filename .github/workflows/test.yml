@@ -28,9 +28,8 @@ jobs:
         run: npm test
 
   # Runs alongside the test job above. playwright.config.js starts the app
-  # itself (from the build npm ci's postinstall produces), so this needs no
-  # secrets or deployed environment. Form submissions are saved to the
-  # throwaway MongoDB below (same image as compose.yml), which
+  # itself, so this needs no secrets or deployed environment. Form submissions
+  # are saved to the throwaway MongoDB below (same image as compose.yml), which
   # playwright.config.js points the app at.
   e2e-smoke:
     runs-on: ubuntu-latest
@@ -49,7 +48,9 @@ jobs:
       - name: Checkout code repository
         uses: actions/checkout@v4
       - name: Install app dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
+      - name: Build application
+        run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps --only-shell chromium
       - name: Run e2e smoke tests
