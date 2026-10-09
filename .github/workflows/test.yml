@@ -26,3 +26,38 @@ jobs:
         run: npm run lint
       - name: Run tests
         run: npm test
+
+  # Runs alongside the test job above. playwright.config.js starts the app
+  # itself (from the build npm ci's postinstall produces), so this needs no
+  # secrets or deployed environment. Form submissions are saved to the
+  # throwaway MongoDB below (same image as compose.yml), which
+  # playwright.config.js points the app at.
+  e2e-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongodb:
+        image: mongo:6.0.13
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout code repository
+        uses: actions/checkout@v4
+      - name: Install app dependencies
+        run: npm ci
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Run e2e smoke tests
+        run: npm run test:e2e:smoke
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-smoke
+          path: playwright-report/
+          retention-days: 7

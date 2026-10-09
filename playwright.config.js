@@ -69,7 +69,11 @@ export default defineConfig({
       PORT: '3000',
       DEV_AUTH_ENABLED: 'false',
       TENANTS: '{}',
-      DEFAULT_TENANT_HOST: ''
+      DEFAULT_TENANT_HOST: '',
+      // Use a local test MongoDB/database so e2e submissions never touch shared data.
+      // Start it locally with: `docker compose up -d mongodb` (CI starts it automatically).
+      MONGO_URI: 'mongodb://127.0.0.1:27017',
+      MONGO_DB: 'local-sites-e2e'
     }
   }
 })
