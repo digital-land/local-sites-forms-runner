@@ -1,6 +1,7 @@
 import Boom from '@hapi/boom'
 
 import { resolveTenant } from '~/src/server/common/helpers/tenancy/tenants.js'
+import { getLpaBounds } from '~/src/server/common/services/lpa-boundary-service.js'
 
 // The platform's health probe can hit the pod directly (see router.js —
 // "do not remove!"), so its Host header may not match any configured
@@ -31,10 +32,33 @@ export const tenantContext = {
 
         return h.continue
       })
+
+      server.ext('onPreResponse', addLpaBounds)
     }
   }
 }
 
 /**
- * @import { ServerRegisterPluginObject } from '@hapi/hapi'
+ * Adds the tenant LPA's bounding box to every rendered page's view context as
+ * `lpaBounds`, for the maps to open on and stay within (see page.njk).
+ * @param {Request} request
+ * @param {ResponseToolkit} h
+ */
+export async function addLpaBounds(request, h) {
+  const { response } = request
+  const curie = request.app.tenant?.lpa?.boundaryCurie
+
+  if (curie && 'variety' in response && response.variety === 'view') {
+    const lpaBounds = await getLpaBounds(curie)
+    if (lpaBounds) {
+      const source = /** @type {{ context?: object }} */ (response.source)
+      source.context = { ...source.context, lpaBounds }
+    }
+  }
+
+  return h.continue
+}
+
+/**
+ * @import { Request, ResponseToolkit, ServerRegisterPluginObject } from '@hapi/hapi'
  */

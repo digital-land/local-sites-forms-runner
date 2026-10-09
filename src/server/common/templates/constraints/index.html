@@ -25,9 +25,17 @@
       </div>
 
       <p class="govuk-body">We identify potential constraints by checking your site with the <a class="govuk-link" href="https://www.planning.data.gov.uk" target="_blank" rel="noopener noreferrer">Planning Data Platform (link opens in new tab)</a>.</p>
+    </div>
+  </div>
 
-      <div id="constraints-map" class="map-container" style="height: 400px; margin-bottom: 20px;"></div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div id="constraints-map" class="map-container govuk-!-margin-bottom-4"></div>
+    </div>
+  </div>
 
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
       <h2 class="govuk-heading-m">Check potential constraints</h2>
 
       <script type="application/json" id="constraints-geojson" nonce="{{ cspNonce }}">{{ data.payload | dump | safe }}</script>

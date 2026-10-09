@@ -26,6 +26,9 @@ export class FindTheNewSiteController extends withCustomValidationMessages(
   constructor(model, pageDef) {
     super(model, pageDef)
 
+    // Full-width layout so the map uses the full width of the page
+    this.viewName = 'find-the-new-site'
+
     // GeospatialField.getErrors() hardcodes "Enter description for location
     // N" for the drawn shape's name/description field, ignoring any
     // customValidationMessage — the same class of engine bug
