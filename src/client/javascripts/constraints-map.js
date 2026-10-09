@@ -2,6 +2,8 @@ import { map as formsMap } from '@defra/forms-engine-plugin/shared.js'
 
 import { configureMapLibreWorker } from './maplibre-worker-url.js'
 
+import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
+
 // Same tile/style config the forms-engine uses for the drawing maps.
 const MAP_CONFIG = {
   assetPath: '/assets',
@@ -115,15 +117,25 @@ async function init() {
   const constraints = readGeoJSON('constraints-geojson')
   const site = readGeoJSON('site-geojson')
 
-  // Prefer centring on the chosen address (same point as /find-the-new-site),
-  // a touch more zoomed out. Fall back to fitting bounds when no address.
-  const initConfig = {}
+  // Leave the height to the .map-container CSS rule, which reserves the space
+  // before the map loads
+  const initConfig = { containerHeight: '' }
+  const lpaBounds = readLpaBounds()
+  if (lpaBounds) {
+    initConfig.maxBounds = toMaxBounds(lpaBounds)
+  }
+
+  // Open on the drawn site boundary. Without one, fall back to the chosen
+  // address (same point as /find-the-new-site), then to the constraints.
+  const siteBounds = getBounds([site])
   const center = readCenter()
-  if (center) {
+  if (siteBounds) {
+    initConfig.bounds = siteBounds
+  } else if (center) {
     initConfig.center = center
     initConfig.zoom = '16'
   } else {
-    initConfig.bounds = getBounds([site, constraints])
+    initConfig.bounds = getBounds([constraints])
   }
 
   // Render the site + constraints as plain MapLibre GeoJSON layers on MAP_READY.
