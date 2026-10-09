@@ -27,6 +27,8 @@
     "postversion": "git add package.json package-lock.json && git commit -m $npm_package_version",
     "test": "jest --coverage --verbose --runInBand --detectOpenHandles --forceExit",
     "test:watch": "jest --watch",
+    "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --grep @smoke",
     "server:watch": "tsx watch --env-file=.env --enable-source-maps ./src",
     "server:debug": "tsx watch --env-file=.env --enable-source-maps --inspect ./src",
     "prestart": "npm run build",
