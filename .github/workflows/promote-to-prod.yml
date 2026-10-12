@@ -1,26 +1,28 @@
 name: Promote to prod
-run-name: Promote to prod - run #${{ inputs.run_id }} by @${{ github.actor }}
+run-name: Promote to prod - ${{ inputs.release_tag }} by @${{ github.actor }}
 
-# Manual gate between staging and prod. Trigger this from the Actions tab
-# once staging has been verified good for the given "Publish" run.
+# Manual gate between dev and prod.
+# release_tag is the tag that "Publish" run pushed to dev's ECR — it's shown
+# in the run summary (release-<run id>-<attempt>-<short sha>). 
+# This copies that image, with its digest unchanged from dev's ECR into prod's ECR, then deploys it.
 #
-# run_id is the same "Publish" workflow run you promoted to staging (its
-# Actions tab URL: .../actions/runs/<run_id>) — this promotes the identical,
-# never-rebuilt image artifact straight to prod, so what reaches prod is
-# byte-for-byte what passed dev and staging.
+# Needs these GitHub "prod" environment variables, from
+# `terraform output github_actions_environment_variables` in
+# local-plans-infrastructure: SOURCE_ECR_REGISTRY_ID, SOURCE_ECR_REPOSITORY
+# (dev's account ID and ECR repository), alongside the usual AWS_ROLE_ARN
+# and ECR_REPOSITORY.
 
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: 'Publish workflow run ID to promote (from its Actions tab URL) — the same run you promoted to staging'
+      release_tag:
+        description: 'Release tag to promote — the same one promoted to staging (e.g. release-123456789-1-0a3cdc8)'
         required: true
         type: string
 
 permissions:
   contents: read
   id-token: write
-  actions: read
 
 jobs:
   promote-to-prod:
@@ -29,25 +31,25 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-2' }}
       ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+      SOURCE_ECR_REGISTRY_ID: ${{ vars.SOURCE_ECR_REGISTRY_ID }}
+      SOURCE_ECR_REPOSITORY: ${{ vars.SOURCE_ECR_REPOSITORY }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
     outputs:
-      image-uri: ${{ steps.push-image.outputs.image-uri }}
+      image-uri: ${{ steps.copy-image.outputs.image-uri }}
     steps:
-      - name: Download image artifact from the chosen Publish run
-        uses: actions/download-artifact@v4
-        with:
-          name: app-image
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.run_id }}
-
-      - name: Load Docker image
-        id: load-image
+      - name: Check inputs and configuration
         run: |
-          LOADED_TAG="$(docker load -i app-image.tar | sed -n 's/^Loaded image: //p')"
-          if [ -z "$LOADED_TAG" ]; then
-            echo "Could not determine the loaded image tag from 'docker load' output"
+          set -euo pipefail
+          if ! [[ "$RELEASE_TAG" =~ ^release-[0-9]+-[0-9]+-[0-9a-f]{7}$ ]]; then
+            echo "::error::'$RELEASE_TAG' isn't a release tag (expected release-<run id>-<attempt>-<short sha>, from the Publish run summary)."
             exit 1
           fi
-          echo "loaded-tag=$LOADED_TAG" >> "$GITHUB_OUTPUT"
+          for var in ECR_REPOSITORY SOURCE_ECR_REGISTRY_ID SOURCE_ECR_REPOSITORY; do
+            if [ -z "${!var:-}" ]; then
+              echo "::error::$var is not set as a GitHub environment variable."
+              exit 1
+            fi
+          done
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -56,26 +58,69 @@ jobs:
           role-session-name: GitHub_to_AWS_via_FederatedOIDC
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Log in to Amazon ECR
+      - name: Log in to this environment's ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Retag and push to prod ECR
-        id: push-image
+      - name: Log in to dev's ECR
+        uses: aws-actions/amazon-ecr-login@v2
+        with:
+          registries: ${{ vars.SOURCE_ECR_REGISTRY_ID }}
+
+      - name: Copy image from dev ECR
+        id: copy-image
         run: |
-          if [ -z "$ECR_REPOSITORY" ]; then
-            echo "ECR_REPOSITORY is not set"
+          set -euo pipefail
+
+          SOURCE_IMAGE="${SOURCE_ECR_REGISTRY_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${SOURCE_ECR_REPOSITORY}:${RELEASE_TAG}"
+          TARGET_IMAGE="${{ steps.login-ecr.outputs.registry }}/${ECR_REPOSITORY}:${RELEASE_TAG}"
+
+          # Digest of the image being promoted — fails clearly if the tag is
+          # mistyped or has already expired from dev's ECR.
+          if ! SOURCE_DIGEST=$(aws ecr describe-images \
+              --registry-id "$SOURCE_ECR_REGISTRY_ID" \
+              --repository-name "$SOURCE_ECR_REPOSITORY" \
+              --image-ids imageTag="$RELEASE_TAG" \
+              --query 'imageDetails[0].imageDigest' --output text); then
+            echo "::error::$RELEASE_TAG not found in dev's ECR ($SOURCE_ECR_REPOSITORY) — check the tag, or it may have been expired by the repository's lifecycle policy."
             exit 1
           fi
 
-          LOADED_TAG="${{ steps.load-image.outputs.loaded-tag }}"
-          RELEASE_TAG="${LOADED_TAG##*:}"
-          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:${RELEASE_TAG}"
+          # Tags are immutable, so a re-run (or a tag already promoted) can't
+          # overwrite — skip the copy if it's already here with the same digest.
+          TARGET_DIGEST=$(aws ecr describe-images \
+              --repository-name "$ECR_REPOSITORY" \
+              --image-ids imageTag="$RELEASE_TAG" \
+              --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || true)
 
-          docker tag "$LOADED_TAG" "$IMAGE_URI"
-          docker push "$IMAGE_URI"
+          if [ -n "$TARGET_DIGEST" ] && [ "$TARGET_DIGEST" != "None" ]; then
+            if [ "$TARGET_DIGEST" != "$SOURCE_DIGEST" ]; then
+              echo "::error::$RELEASE_TAG already exists in this ECR with a different digest ($TARGET_DIGEST vs dev's $SOURCE_DIGEST)."
+              exit 1
+            fi
+            echo "$RELEASE_TAG is already in this ECR ($SOURCE_DIGEST) — skipping copy."
+          else
+            # Registry-to-registry copy of the manifest and layers: no local
+            # pull/rebuild, and the digest stays exactly the same.
+            docker buildx imagetools create --tag "$TARGET_IMAGE" "${SOURCE_IMAGE%:*}@${SOURCE_DIGEST}"
 
-          echo "image-uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+            TARGET_DIGEST=$(aws ecr describe-images \
+                --repository-name "$ECR_REPOSITORY" \
+                --image-ids imageTag="$RELEASE_TAG" \
+                --query 'imageDetails[0].imageDigest' --output text)
+            if [ "$TARGET_DIGEST" != "$SOURCE_DIGEST" ]; then
+              echo "::error::Copied image digest $TARGET_DIGEST doesn't match dev's $SOURCE_DIGEST."
+              exit 1
+            fi
+            echo "Copied $RELEASE_TAG ($SOURCE_DIGEST) from dev's ECR."
+          fi
+
+          echo "image-uri=$TARGET_IMAGE" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Promoted \`${RELEASE_TAG}\` to prod"
+            echo
+            echo "Digest: \`${SOURCE_DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-prod:
     needs: [promote-to-prod]
