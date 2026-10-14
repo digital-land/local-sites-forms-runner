@@ -4,18 +4,14 @@ run-name: Publish - ${{ github.head_ref || github.ref_name }} by @${{ github.act
 # Pipeline: test -> build & push to dev ECR -> deploy to dev ECS.
 #
 # dev deploys automatically on every push to main. Promoting to staging and
-# to prod are each a separate, manually-triggered workflow —
-# promote-to-staging.yml and promote-to-prod.yml — run from the Actions tab
-# once this dev build looks good. They're separate workflows (rather than
-# jobs gated by a GitHub environment's required reviewers) because required
-# reviewers needs GitHub Team/Enterprise for a private repo, which this repo
-# doesn't have.
+# to prod are each a separate manually-triggered workflow
 #
-# The image is only ever built once, here in build-and-push-dev, and
-# uploaded as the "app-image" artifact. Each promotion workflow downloads
-# that exact artifact (by this run's ID) and re-pushes it (retagged) to its
-# own environment's ECR, so what reaches staging and prod is byte-for-byte
-# what was built and tested here — never rebuilt.
+# The image is only ever built once, here in build-and-push-dev, and pushed
+# to dev's ECR under an immutable release tag.
+# Each promotion workflow takes that release tag and copies the image
+# registry-to-registry from dev's ECR into its own environment's ECR
+# The version that reaches staging and prod is byte-for-byte
+# A build stays promotable for as long as dev's ECR keeps it (ecr_release_image_retention_days).
 
 on:
   push:
@@ -88,16 +84,20 @@ jobs:
         run: |
           docker push "${{ steps.build-image.outputs.image-uri }}"
 
-      - name: Save image for later promotion
+      - name: Release tag for promotion
+        env:
+          RELEASE_TAG: ${{ steps.build-image.outputs.release-tag }}
         run: |
-          docker save "${{ steps.build-image.outputs.image-uri }}" -o app-image.tar
-
-      - name: Upload image artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-image
-          path: app-image.tar
-          retention-days: 14
+          {
+            echo "## Release \`${RELEASE_TAG}\`"
+            echo
+            echo "Pushed to dev ECR. To promote this build, run **Promote to staging**"
+            echo "(then **Promote to prod**) from the Actions tab with release tag:"
+            echo
+            echo '```'
+            echo "${RELEASE_TAG}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-dev:
     needs: [build-and-push-dev]
