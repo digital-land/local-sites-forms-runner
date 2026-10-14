@@ -23,7 +23,9 @@ const DEFAULT_TENANT = {
     phone: '',
     openingHours: '',
     callCharges: '',
-    boundaryCurie: 'statistical-geography:E60000043'
+    // Set per tenant in TENANTS (lpa.boundaryCurie); empty leaves the maps
+    // unbounded.
+    boundaryCurie: ''
   },
   notify: {
     apiKey: '',
