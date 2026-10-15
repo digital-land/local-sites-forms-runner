@@ -102,7 +102,11 @@ jobs:
           else
             # Registry-to-registry copy of the manifest and layers: no local
             # pull/rebuild, and the digest stays exactly the same.
-            docker buildx imagetools create --tag "$TARGET_IMAGE" "${SOURCE_IMAGE%:*}@${SOURCE_DIGEST}"
+            # --prefer-index=false makes it an exact copy; by default a single
+            # source image gets wrapped in a new image index, which has a
+            # different digest.
+            docker buildx imagetools create --prefer-index=false \
+              --tag "$TARGET_IMAGE" "${SOURCE_IMAGE%:*}@${SOURCE_DIGEST}"
 
             TARGET_DIGEST=$(aws ecr describe-images \
                 --repository-name "$ECR_REPOSITORY" \
