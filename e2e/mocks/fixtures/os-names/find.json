@@ -1,0 +1,32 @@
+{
+  "header": {
+    "uri": "https://api.os.uk/search/names/v1/find?query=Reading",
+    "query": "Reading",
+    "format": "JSON",
+    "maxresults": 8,
+    "offset": 0,
+    "totalresults": 1
+  },
+  "results": [
+    {
+      "GAZETTEER_ENTRY": {
+        "ID": "osgb4000000000000001",
+        "NAMES_URI": "http://data.ordnancesurvey.co.uk/id/4000000000000001",
+        "NAME1": "Reading",
+        "TYPE": "populatedPlace",
+        "LOCAL_TYPE": "City",
+        "GEOMETRY_X": 471500,
+        "GEOMETRY_Y": 173400,
+        "MOST_DETAIL_VIEW_RES": 25000,
+        "LEAST_DETAIL_VIEW_RES": 1000000,
+        "MBR_XMIN": 467000,
+        "MBR_YMIN": 169000,
+        "MBR_XMAX": 476000,
+        "MBR_YMAX": 178000,
+        "COUNTY_UNITARY": "Reading",
+        "REGION": "South East",
+        "COUNTRY": "England"
+      }
+    }
+  ]
+}

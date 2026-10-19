@@ -1,0 +1,26 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.99, 51.45],
+            [-0.98, 51.45],
+            [-0.98, 51.46],
+            [-0.99, 51.46],
+            [-0.99, 51.45]
+          ]
+        ]
+      },
+      "properties": {
+        "dataset": "site-of-special-scientific-interest",
+        "entity": "1000001",
+        "reference": "SSSI-E2E-001",
+        "name": "Test Meadows"
+      }
+    }
+  ]
+}
