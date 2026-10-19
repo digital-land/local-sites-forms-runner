@@ -1,0 +1,32 @@
+{
+  "header": {
+    "query": "postcode=RG11AA",
+    "totalresults": 2
+  },
+  "results": [
+    {
+      "DPA": {
+        "UPRN": "100000000001",
+        "ADDRESS": "1, TEST STREET, READING, RG1 1AA",
+        "BUILDING_NUMBER": "1",
+        "THOROUGHFARE_NAME": "TEST STREET",
+        "POST_TOWN": "READING",
+        "POSTCODE": "RG1 1AA",
+        "X_COORDINATE": 471500.0,
+        "Y_COORDINATE": 173400.0
+      }
+    },
+    {
+      "DPA": {
+        "UPRN": "100000000002",
+        "ADDRESS": "2, TEST STREET, READING, RG1 1AA",
+        "BUILDING_NUMBER": "2",
+        "THOROUGHFARE_NAME": "TEST STREET",
+        "POST_TOWN": "READING",
+        "POSTCODE": "RG1 1AA",
+        "X_COORDINATE": 471510.0,
+        "Y_COORDINATE": 173410.0
+      }
+    }
+  ]
+}

@@ -29,8 +29,7 @@ Then, with the server running (npm run dev), visit:
 To run E2E tests, ensure the database is up and running, you can do this with docker `docker compose up -d mongodb`, then once you trigger the tests, Playwright will use that container.
 
 Running full E2E test suite
-`npm run test:e2e` 
+`npm run test:e2e`
 
 Running E2E smoke tests only
 `npm run test:e2e:smoke`
-
