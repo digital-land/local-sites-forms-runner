@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './test-support/test.js'
 import { stepsToSiteBoundaryPage } from './test-support/cfs-steps.js'
 
 const BASE = '/call-for-sites'

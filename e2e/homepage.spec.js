@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './test-support/test.js'
 
 test('homepage loads and starts the call for sites journey', async ({ page }) => {
   // The errors check is because Content Security Policy (CSP) violations
