@@ -1,7 +1,6 @@
-ARG PARENT_VERSION=2.5.2-node22.13.1
+ARG PARENT_VERSION=3.2.3-node22.23.3
 ARG PARENT_RUNTIME_VERSION=${PARENT_VERSION}
 ARG PARENT_DEV_VERSION=${PARENT_VERSION}
-ARG NPM_VERSION=11.21.0
 ARG PORT=3000
 ARG PORT_DEBUG=9229
 
@@ -10,7 +9,6 @@ FROM defradigital/node-development:${PARENT_DEV_VERSION} AS development
 ENV TZ="Europe/London"
 
 ARG PARENT_DEV_VERSION
-ARG NPM_VERSION
 LABEL uk.gov.defra.ffc.parent-image=defradigital/node-development:${PARENT_DEV_VERSION}
 
 ARG PORT
@@ -23,9 +21,6 @@ USER root
 # trivy:ignore:AVD-DS-0017 upgrade-only pass to patch existing packages; nothing new to install here
 RUN apk update && apk upgrade --no-cache
 USER node
-
-# Setup stable global package tools
-RUN npm install --global npm@${NPM_VERSION} && npm cache clean --force
 
 WORKDIR /home/node
 
@@ -49,17 +44,12 @@ ENV TZ="Europe/London"
 
 # Force Alpine runtime layer upgrades to ensure 0 OS vulnerabilities
 USER root
-ARG NPM_VERSION
-RUN apk update && apk upgrade --no-cache \
-    && apk add --no-cache curl \
-    && npm install --global --prefix=/usr/local npm@${NPM_VERSION} \
-    && npm cache clean --force
+RUN apk update && apk upgrade --no-cache
 
 # AWS CA bundle for validating DocumentDB's TLS certificate — see
 # MONGO_TLS_CA_FILE in mongo-client.js. Public, not a secret.
-RUN mkdir -p /home/node/certs \
-    && curl -sSf -o /home/node/certs/global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem \
-    && chown -R node:node /home/node/certs
+# Fetched with ADD rather than curl so curl/libcurl never enter the image and fixes Wiz issue.
+ADD --chown=node:node https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /home/node/certs/global-bundle.pem
 
 USER node
 WORKDIR /home/node
