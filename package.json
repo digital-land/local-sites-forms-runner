@@ -171,6 +171,7 @@
     "http-cache-semantics": "^4.3.0",
     "sass": {
       "chokidar": "^5.0.0"
-    }
+    },
+    "lunr-languages": "^1.23.0"
   }
 }
