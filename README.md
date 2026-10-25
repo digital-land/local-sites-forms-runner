@@ -33,3 +33,5 @@ Running full E2E test suite
 
 Running E2E smoke tests only
 `npm run test:e2e:smoke`
+
+For more information on how the E2E tests are set up and run, see [e2e/README.md](e2e/README.md).
