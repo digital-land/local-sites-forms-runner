@@ -104,6 +104,12 @@ export const config = convict({
       default: isProduction ? 'ecs' : 'pino-pretty',
       env: 'LOG_FORMAT'
     },
+    requestMode: {
+      doc: 'Request logging detail level',
+      format: ['full', 'compact'],
+      default: 'full',
+      env: 'LOG_REQUEST_MODE'
+    },
     redact: {
       doc: 'Log paths to redact',
       format: Array,
@@ -149,6 +155,13 @@ export const config = convict({
     default: 'ORDNANCE_SURVEY_API_SECRET',
     env: 'ORDNANCE_SURVEY_API_SECRET'
   },
+  notifyApiUrl: /** @type {SchemaObj<string | null>} */ ({
+    doc: 'GOV.UK Notify API address. Leave empty to use the real Notify. The e2e tests set it to the mock server.',
+    format: String,
+    nullable: true,
+    default: null,
+    env: 'NOTIFY_API_URL'
+  }),
   tenants: {
     doc: 'JSON object mapping request Host header values to tenant-specific styling, service identity, and email configuration (see src/server/common/helpers/tenancy/tenants.js). Loaded from AWS Secrets Manager in production.',
     format: String,

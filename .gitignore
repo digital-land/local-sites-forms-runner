@@ -12,7 +12,12 @@ coverage
 tsconfig.tsbuildinfo
 .env
 
-# any word related
+# Any word related
 documentation/architecture_docs/to_convert_to_word/*
-playwright-report/
-test-results/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

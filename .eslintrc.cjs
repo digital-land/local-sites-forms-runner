@@ -2,7 +2,13 @@
  * @type {ESLint.ConfigData}
  */
 module.exports = {
-  ignorePatterns: ['.server', '.public', 'coverage'],
+  ignorePatterns: [
+    '.server',
+    '.public',
+    'coverage',
+    'playwright-report',
+    'test-results'
+  ],
   overrides: [
     {
       extends: [
@@ -80,7 +86,8 @@ module.exports = {
               'clean-webpack-plugin',
               'copy-webpack-plugin',
               'terser-webpack-plugin',
-              'webpack-assets-manifest'
+              'webpack-assets-manifest',
+              '@playwright/test'
             ]
           }
         ],
