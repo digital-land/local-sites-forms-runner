@@ -34,6 +34,7 @@ For example having the text: "closes #1234" would connect the current pull
 request to issue 1234.  And when we merge the pull request, Github will
 automatically close the issue.
 -->
+
 - Ticket Link
 - Related Issue #
 - Closes #
@@ -45,6 +46,7 @@ on the devices and browsers this has been tested on, as well as any relevant
 images for UI changes._
 
 ## Added/updated tests?
+
 _We encourage you to keep the code coverage percentage at 80% and above. Please refer to the [Digital Land Testing Guidance](https://digital-land.github.io/technical-documentation/development/testing-guidance/) for more information._
 
 - [ ] Yes

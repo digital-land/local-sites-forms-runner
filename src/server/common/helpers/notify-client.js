@@ -1,5 +1,6 @@
 import { NotifyClient } from 'notifications-node-client'
 
+import { config } from '~/src/config/config.js'
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 
 const logger = createLogger()
@@ -21,7 +22,10 @@ export async function sendNotifyEmail(
     return null
   }
 
-  const client = new NotifyClient(apiKey)
+  const notifyApiUrl = config.get('notifyApiUrl')
+  const client = notifyApiUrl
+    ? new NotifyClient(notifyApiUrl, apiKey)
+    : new NotifyClient(apiKey)
   logger.info(`Sending email via Notify to ${email}`)
   return client.sendEmail(templateId, email, { personalisation })
 }

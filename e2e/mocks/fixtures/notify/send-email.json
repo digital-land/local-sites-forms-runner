@@ -1,0 +1,15 @@
+{
+  "id": "00000000-0000-0000-0000-000000000001",
+  "reference": null,
+  "content": {
+    "subject": "Test email",
+    "body": "This email was sent by the e2e mock server.",
+    "from_email": "noreply@example.gov.uk"
+  },
+  "uri": "http://localhost:4010/notify/v2/notifications/00000000-0000-0000-0000-000000000001",
+  "template": {
+    "id": "00000000-0000-0000-0000-000000000002",
+    "version": 1,
+    "uri": "http://localhost:4010/notify/v2/templates/00000000-0000-0000-0000-000000000002"
+  }
+}

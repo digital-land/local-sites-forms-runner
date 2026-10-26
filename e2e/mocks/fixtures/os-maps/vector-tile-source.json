@@ -1,0 +1,7 @@
+{
+  "name": "VTS_3857_e2e",
+  "tiles": [
+    "https://api.os.uk/maps/vector/v1/vts/tile/{z}/{y}/{x}.pbf?srs=3857"
+  ],
+  "maxzoom": 18
+}

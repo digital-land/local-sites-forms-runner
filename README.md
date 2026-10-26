@@ -23,3 +23,13 @@ Then, with the server running (npm run dev), visit:
 - http://borchester.example.gov.uk:3000 — same as above, explicit host match
 
 - http://tpximpact.example.gov.uk:3000 — blue header (#0252bb), white background, TPXimpact logo
+
+## Running E2E tests
+
+To run E2E tests, ensure the database is up and running, you can do this with docker `docker compose up -d mongodb`, then once you trigger the tests, Playwright will use that container.
+
+Running full E2E test suite
+`npm run test:e2e`
+
+Running E2E smoke tests only
+`npm run test:e2e:smoke`
