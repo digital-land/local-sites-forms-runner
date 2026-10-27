@@ -40,6 +40,7 @@
       "path": "/submitting-yourself",
       "title": "What type of person or organisation are you submitting this site on behalf of?",
       "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
+      "controller": "SubmittingYourselfController",
       "components": [
         {
           "type": "RadiosField",
@@ -49,7 +50,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what type of person you are submitting this site on behalf of"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69a"

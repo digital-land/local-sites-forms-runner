@@ -38,4 +38,24 @@ describe('call-for-sites custom validation messages', () => {
     // The engine's default message for yes/no fields.
     expect(res.payload).not.toContain(' - select yes or no')
   })
+
+  test('empty submit on /submitting-yourself shows the custom radios message', async () => {
+    const agent = makeAgent(server)
+
+    // Answer "Yes" on the first page, so the form moves on to this page
+    const first = await submit(agent, '/on-behalf-of-someone-else', {
+      behalfOfSomeoneElse: 'true'
+    })
+    expect(first.statusCode).toBe(303)
+    expect(first.headers.location).toBe('/call-for-sites/submitting-yourself')
+
+    const res = await submit(agent, '/submitting-yourself', {})
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain(
+      'Select what type of person you are submitting this site on behalf of'
+    )
+    // The engine's default message for this radios field
+    expect(res.payload).not.toContain('Select type of person')
+  })
 })
