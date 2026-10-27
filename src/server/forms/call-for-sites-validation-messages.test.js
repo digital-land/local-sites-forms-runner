@@ -60,6 +60,25 @@ describe('call-for-sites custom validation messages', () => {
     expect(res.payload).not.toContain(' - select yes or no')
   })
 
+  test('empty submit on /describes-you shows the custom radios message', async () => {
+    const agent = makeAgent(server)
+
+    const first = await submit(agent, '/on-behalf-of-someone-else', {
+      behalfOfSomeoneElse: 'false'
+    })
+    expect(first.statusCode).toBe(303)
+    expect(first.headers.location).toBe('/call-for-sites/describes-you')
+
+    const res = await submit(agent, '/describes-you', {})
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain(
+      'Select an option that best describes you or your organisation'
+    )
+    // The engine's default message for this radios field
+    expect(res.payload).not.toContain('Select type of submitter')
+  })
+
   test('empty submit on /submitting-yourself shows the custom radios message', async () => {
     const agent = makeAgent(server)
 

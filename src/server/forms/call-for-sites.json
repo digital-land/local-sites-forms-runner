@@ -214,6 +214,7 @@
       "path": "/describes-you",
       "title": "Which best describes you or your organisation?",
       "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
+      "controller": "DescribesYouController",
       "components": [
         {
           "type": "RadiosField",
@@ -223,7 +224,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select an option that best describes you or your organisation"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69e"
