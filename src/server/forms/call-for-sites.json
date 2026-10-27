@@ -268,7 +268,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter a supporting statement"
+            "customValidationMessage": "Your connection to the site must be 250 characters or less"
           },
           "schema": {
             "max": 250

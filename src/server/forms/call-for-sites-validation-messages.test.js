@@ -42,6 +42,30 @@ describe('call-for-sites custom validation messages', () => {
     )
   }
 
+  async function stepsToOtherSiteConnection(agent, type = 'Company') {
+    const onBehalf = await submit(agent, '/on-behalf-of-someone-else', {
+      behalfOfSomeoneElse: 'false'
+    })
+    expect(onBehalf.statusCode).toBe(303)
+    expect(onBehalf.headers.location).toBe('/call-for-sites/describes-you')
+
+    const describesYou = await submit(agent, '/describes-you', {
+      describesYou: type
+    })
+    expect(describesYou.statusCode).toBe(303)
+    expect(describesYou.headers.location).toBe(
+      '/call-for-sites/connection-to-site'
+    )
+
+    const connectionToSite = await submit(agent, '/connection-to-site', {
+      yourMainConnectionToTheSite: 'Other'
+    })
+    expect(connectionToSite.statusCode).toBe(303)
+    expect(connectionToSite.headers.location).toBe(
+      '/call-for-sites/other-site-connection'
+    )
+  }
+
   async function stepsToConnectionToSite(agent, type = 'Company') {
     const onBehalf = await submit(agent, '/on-behalf-of-someone-else', {
       behalfOfSomeoneElse: 'false'
@@ -107,6 +131,20 @@ describe('call-for-sites custom validation messages', () => {
     )
     // The engine's default message for this radios field
     expect(res.payload).not.toContain('Select connection to site')
+  })
+
+  test('empty submit on /other-site-connection shows the required error message', async () => {
+    const agent = makeAgent(server)
+    await stepsToOtherSiteConnection(agent)
+
+    const res = await submit(agent, '/other-site-connection', {})
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain(
+      'Your connection to the site must be 250 characters or less'
+    )
+    // The engine's default message for this radios field
+    expect(res.payload).not.toContain('Enter a supporting statement')
   })
 
   test('empty submit on /submitting-yourself shows the custom radios message', async () => {
