@@ -21,7 +21,10 @@ describe('call-for-sites custom validation messages', () => {
     await server.stop({ timeout: 0 })
   })
 
-  async function toTheirMainConnectionPage(agent, type = 'Parish council') {
+  async function stepsToTheirMainConnectionPage(
+    agent,
+    type = 'Parish council'
+  ) {
     const onBehalf = await submit(agent, '/on-behalf-of-someone-else', {
       behalfOfSomeoneElse: 'true'
     })
@@ -80,7 +83,7 @@ describe('call-for-sites custom validation messages', () => {
   test('empty submit on /their-main-connection-to-site shows the custom radios message', async () => {
     const agent = makeAgent(server)
 
-    await toTheirMainConnectionPage(agent)
+    await stepsToTheirMainConnectionPage(agent)
 
     const res = await submit(agent, '/their-main-connection-to-site', {})
 
@@ -95,7 +98,7 @@ describe('call-for-sites custom validation messages', () => {
   test('empty submit on /explain-their-connection shows the required error message', async () => {
     const agent = makeAgent(server)
 
-    await toTheirMainConnectionPage(agent)
+    await stepsToTheirMainConnectionPage(agent)
 
     const first = await submit(agent, '/their-main-connection-to-site', {
       theirConnectionToSite: 'Other'
@@ -112,6 +115,52 @@ describe('call-for-sites custom validation messages', () => {
     expect(res.statusCode).toBe(200)
     expect(res.payload).toContain(
       'Tell us what their connection to the site is'
+    )
+  })
+
+  test('empty submit on /their-contact-details shows the custom messages', async () => {
+    const agent = makeAgent(server)
+
+    await stepsToTheirMainConnectionPage(agent)
+
+    const first = await submit(agent, '/their-main-connection-to-site', {
+      theirConnectionToSite: 'Land owner'
+    })
+    expect(first.statusCode).toBe(303)
+    expect(first.headers.location).toBe('/call-for-sites/their-contact-details')
+
+    const empty = await submit(agent, '/their-contact-details', {})
+
+    expect(empty.statusCode).toBe(200)
+    expect(empty.payload).toContain('Enter their first name')
+    expect(empty.payload).toContain('Enter their last name')
+    expect(empty.payload).toContain('Enter their phone number')
+    expect(empty.payload).toContain('Enter their email address')
+    // The engine's default messages for these fields
+    expect(empty.payload).not.toContain('Select first name')
+    expect(empty.payload).not.toContain('Select last name')
+    expect(empty.payload).not.toContain('Select telephone number')
+    expect(empty.payload).not.toContain('Select email address')
+
+    // The format messages only show once the fields have a wrong value
+    const invalid = await submit(agent, '/their-contact-details', {
+      theirFirstName: 'John',
+      theirLastName: 'Doe',
+      theirPhone: 'not-a-phone-number',
+      theirEmail: 'not-an-email'
+    })
+
+    expect(invalid.statusCode).toBe(200)
+    expect(invalid.payload).toContain(
+      'Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192'
+    )
+    expect(invalid.payload).toContain(
+      'Enter an email address in the correct format, like name@example.com'
+    )
+    // The engine's default messages for these formats
+    expect(invalid.payload).not.toContain('Enter a valid telephone number')
+    expect(invalid.payload).not.toContain(
+      'Enter email address in the correct format'
     )
   })
 })
