@@ -5,6 +5,21 @@ function allComponents() {
 }
 
 const PHONE_FIELD_NAMES = ['theirPhone', 'phoneNumber']
+
+// Each phone field has its own wording, so keep the expected messages per field
+const EXPECTED_MESSAGES = {
+  theirPhone: {
+    required: 'Enter their phone number',
+    pattern:
+      'Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192'
+  },
+  phoneNumber: {
+    required: 'Enter a phone number',
+    pattern:
+      'Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789'
+  }
+}
+
 const PHONE_PATTERN = /^\+?[\s()-]{0,4}\d(?:[\s()-]{0,4}\d){9,14}[\s()-]{0,4}$/
 
 const phoneFields = allComponents().filter((c) =>
@@ -20,20 +35,22 @@ describe('call-for-sites phone number fields', () => {
 
   test.each(phoneFields.map((f) => [f.name, f]))(
     '%s is a TextField with a regex, tel autocomplete and custom messages',
-    (_name, field) => {
+    (name, field) => {
+      const expected = EXPECTED_MESSAGES[name]
+
       expect(field.type).toBe('TextField')
       expect(field.schema.regex).toBeTruthy()
       expect(field.options.required).toBe(true)
       expect(field.options.autocomplete).toBe('tel')
       expect(field.options.customValidationMessages['string.empty']).toBe(
-        'Enter a phone number'
+        expected.required
       )
       expect(field.options.customValidationMessages['any.required']).toBe(
-        'Enter a phone number'
+        expected.required
       )
       expect(
         field.options.customValidationMessages['string.pattern.base']
-      ).toEqual(expect.stringContaining('Enter a phone number in the correct'))
+      ).toBe(expected.pattern)
     }
   )
 
