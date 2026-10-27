@@ -64,6 +64,7 @@
       "path": "/their-main-connection-to-site",
       "title": "What is their main connection to the site?",
       "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
+      "controller": "TheirMainConnectionToSiteController",
       "components": [
         {
           "type": "RadiosField",
@@ -73,7 +74,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a2",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what their main connection to the site is"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69c"
