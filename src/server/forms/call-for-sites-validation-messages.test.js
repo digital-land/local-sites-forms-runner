@@ -21,6 +21,24 @@ describe('call-for-sites custom validation messages', () => {
     await server.stop({ timeout: 0 })
   })
 
+  async function toTheirMainConnectionPage(agent, type = 'Parish council') {
+    const onBehalf = await submit(agent, '/on-behalf-of-someone-else', {
+      behalfOfSomeoneElse: 'true'
+    })
+    expect(onBehalf.statusCode).toBe(303)
+    expect(onBehalf.headers.location).toBe(
+      '/call-for-sites/submitting-yourself'
+    )
+
+    const submittingYourself = await submit(agent, '/submitting-yourself', {
+      behalfOfSomeoneElseType: type
+    })
+    expect(submittingYourself.statusCode).toBe(303)
+    expect(submittingYourself.headers.location).toBe(
+      '/call-for-sites/their-main-connection-to-site'
+    )
+  }
+
   test('empty submit on /on-behalf-of-someone-else shows the custom yes/no message', async () => {
     const agent = makeAgent(server)
 
@@ -57,5 +75,20 @@ describe('call-for-sites custom validation messages', () => {
     )
     // The engine's default message for this radios field
     expect(res.payload).not.toContain('Select type of person')
+  })
+
+  test('empty submit on /their-main-connection-to-site shows the custom radios message', async () => {
+    const agent = makeAgent(server)
+
+    await toTheirMainConnectionPage(agent)
+
+    const res = await submit(agent, '/their-main-connection-to-site', {})
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain(
+      'Select what their main connection to the site is'
+    )
+    // The engine's default message for this radios field
+    expect(res.payload).not.toContain('Select their connection to site')
   })
 })
