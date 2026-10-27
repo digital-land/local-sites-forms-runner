@@ -1,6 +1,7 @@
 import Boom from '@hapi/boom'
 import callForSitesDefinition from './forms/call-for-sites.json' with { type: 'json' }
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
+import { config } from '~/src/config/config.js'
 import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
 import { getRequestBaseUrl } from '~/src/server/common/helpers/request-url.js'
 import { saveUserAnswers } from './common/helpers/mongo-client.js'
@@ -206,6 +207,24 @@ const outputService = {
       } catch (err) {
         logger.warn('Unable to compute CSV file size', err)
       }
+      const csvLinkExpiresAt = new Date(
+        Date.now() + config.get('exportLinkLifetimeMs')
+      )
+      const csvLinkExpiryDate = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(csvLinkExpiresAt)
+
+      const csvLinkExpiryTime = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      })
+        .format(csvLinkExpiresAt)
+        .replace(' ', '')
 
       await sendNotifyEmail(
         tenant.lpa.email,
@@ -214,7 +233,9 @@ const outputService = {
           lpa_name: tenant.lpa.name,
           download_link: csvLink,
           file_type: 'CSV',
-          file_size: fileSizeLabel
+          file_size: fileSizeLabel,
+          csv_link_expiry_date: csvLinkExpiryDate,
+          csv_link_expiry_time: csvLinkExpiryTime
         },
         tenant.notify.applicationReceivedLpaTemplateId,
         tenant.notify.apiKey
