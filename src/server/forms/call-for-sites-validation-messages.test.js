@@ -91,4 +91,27 @@ describe('call-for-sites custom validation messages', () => {
     // The engine's default message for this radios field
     expect(res.payload).not.toContain('Select their connection to site')
   })
+
+  test('empty submit on /explain-their-connection shows the required error message', async () => {
+    const agent = makeAgent(server)
+
+    await toTheirMainConnectionPage(agent)
+
+    const first = await submit(agent, '/their-main-connection-to-site', {
+      theirConnectionToSite: 'Other'
+    })
+    expect(first.statusCode).toBe(303)
+    expect(first.headers.location).toBe(
+      '/call-for-sites/explain-their-connection'
+    )
+
+    const res = await submit(agent, '/explain-their-connection', {
+      explainTheirConnection: ''
+    })
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain(
+      'Tell us what their connection to the site is'
+    )
+  })
 })

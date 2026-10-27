@@ -96,7 +96,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter a supporting statement"
+            "customValidationMessage": "Tell us what their connection to the site is"
           },
           "schema": {
             "max": 250
