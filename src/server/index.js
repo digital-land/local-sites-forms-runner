@@ -45,6 +45,7 @@ import { SiteDevelopmentCompleteController } from '~/src/server/site-development
 import { CheckYourAnswersController } from '~/src/server/summary/controller.js'
 import { SubmittingYourselfController } from '~/src/server/submitting-yourself/controller.js'
 import { TheirMainConnectionToSiteController } from '~/src/server/their-main-connection-to-site/controller.js'
+import { DescribesYouController } from '~/src/server/describes-you/controller.js'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -131,7 +132,8 @@ export async function createServer() {
         SiteDevelopmentCompleteController,
         CheckYourAnswersController,
         SubmittingYourselfController,
-        TheirMainConnectionToSiteController
+        TheirMainConnectionToSiteController,
+        DescribesYouController
       },
       baseUrl: `http://localhost:${config.get('port')}`,
       cache: config.get('session.cache.name'),
