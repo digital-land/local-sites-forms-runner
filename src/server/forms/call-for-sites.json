@@ -237,6 +237,7 @@
       "path": "/connection-to-site",
       "title": "What is your main connection to the site?",
       "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
+      "controller": "ConnectionToSiteController",
       "components": [
         {
           "type": "RadiosField",
@@ -246,7 +247,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a1",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what your main connection to the site is"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
