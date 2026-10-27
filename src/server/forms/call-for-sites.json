@@ -27,7 +27,8 @@
           "hint": "",
           "options": {
             "required": true,
-            "classes": ""
+            "classes": "",
+            "customValidationMessage": "Select yes if you are submitting this site on behalf of someone else"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363"

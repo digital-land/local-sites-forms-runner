@@ -1,0 +1,41 @@
+import { createServer } from '~/src/server/index.js'
+import {
+  makeAgent,
+  submit
+} from '~/src/server/common/test-helpers/cfs-journey.js'
+
+jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
+  saveUserAnswers: jest.fn()
+}))
+
+describe('call-for-sites custom validation messages', () => {
+  /** @type {import('@hapi/hapi').Server} */
+  let server
+
+  beforeAll(async () => {
+    server = await createServer()
+    await server.initialize()
+  })
+
+  afterAll(async () => {
+    await server.stop({ timeout: 0 })
+  })
+
+  test('empty submit on /on-behalf-of-someone-else shows the custom yes/no message', async () => {
+    const agent = makeAgent(server)
+
+    const res = await submit(agent, '/on-behalf-of-someone-else', {})
+
+    expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain(
+      'Select yes if you are submitting this site on behalf of someone else'
+    )
+    // Custom messages are showed with the helper withCustomValidationMessages
+    // without this helper the forms engine shows its own built-in default messages,
+    // so we assert that the default messages are not showed, if they are, then something
+    // is off.
+    //
+    // The engine's default message for yes/no fields.
+    expect(res.payload).not.toContain(' - select yes or no')
+  })
+})
