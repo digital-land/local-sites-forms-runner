@@ -139,7 +139,8 @@
           "name": "theirFirstName",
           "shortDescription": "First name",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter their first name"
           },
           "schema": {},
           "id": "3dd73199-c881-44e4-b211-f7815f5fc69c"
@@ -150,7 +151,8 @@
           "name": "theirLastName",
           "shortDescription": "Last name",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter their last name"
           },
           "schema": {},
           "id": "3dd71499-c881-44e4-b211-f7865f5fc69d"
@@ -177,9 +179,9 @@
             "autocomplete": "tel",
             "classes": "govuk-input--width-20",
             "customValidationMessages": {
-              "string.empty": "Enter a phone number",
-              "any.required": "Enter a phone number",
-              "string.pattern.base": "Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789"
+              "string.empty": "Enter their phone number",
+              "any.required": "Enter their phone number",
+              "string.pattern.base": "Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192"
             }
           },
           "schema": {
@@ -194,7 +196,12 @@
           "shortDescription": "Email address",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessages": {
+              "string.empty": "Enter their email address",
+              "any.required": "Enter their email address",
+              "string.email": "Enter an email address in the correct format, like name@example.com"
+            }
           },
           "schema": {},
           "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
