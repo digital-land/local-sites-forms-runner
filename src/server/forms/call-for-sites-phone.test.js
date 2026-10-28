@@ -14,9 +14,9 @@ const EXPECTED_MESSAGES = {
       'Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192'
   },
   phoneNumber: {
-    required: 'Enter a phone number',
+    required: 'Enter your phone number',
     pattern:
-      'Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789'
+      'Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192'
   }
 }
 

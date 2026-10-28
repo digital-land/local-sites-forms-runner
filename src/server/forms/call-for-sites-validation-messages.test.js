@@ -207,7 +207,6 @@ describe('call-for-sites custom validation messages', () => {
 
   test('empty submit on /their-contact-details shows the custom messages', async () => {
     const agent = makeAgent(server)
-
     await stepsToTheirMainConnectionPage(agent)
 
     const first = await submit(agent, '/their-main-connection-to-site', {
@@ -235,6 +234,51 @@ describe('call-for-sites custom validation messages', () => {
       theirLastName: 'Doe',
       theirPhone: 'not-a-phone-number',
       theirEmail: 'not-an-email'
+    })
+
+    expect(invalid.statusCode).toBe(200)
+    expect(invalid.payload).toContain(
+      'Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192'
+    )
+    expect(invalid.payload).toContain(
+      'Enter an email address in the correct format, like name@example.com'
+    )
+    // The engine's default messages for these formats
+    expect(invalid.payload).not.toContain('Enter a valid telephone number')
+    expect(invalid.payload).not.toContain(
+      'Enter email address in the correct format'
+    )
+  })
+
+  test('empty submit on /your-contact-details shows the custom validation messages', async () => {
+    const agent = makeAgent(server)
+    await stepsToConnectionToSite(agent)
+
+    const first = await submit(agent, '/connection-to-site', {
+      yourMainConnectionToTheSite: 'Land owner'
+    })
+    expect(first.statusCode).toBe(303)
+    expect(first.headers.location).toBe('/call-for-sites/your-contact-details')
+
+    const empty = await submit(agent, '/your-contact-details', {})
+
+    expect(empty.statusCode).toBe(200)
+    expect(empty.payload).toContain('Enter your first name')
+    expect(empty.payload).toContain('Enter your last name')
+    expect(empty.payload).toContain('Enter your phone number')
+    expect(empty.payload).toContain('Enter your email address')
+    // The engine's default messages for these fields
+    expect(empty.payload).not.toContain('Select first name')
+    expect(empty.payload).not.toContain('Select last name')
+    expect(empty.payload).not.toContain('Select telephone number')
+    expect(empty.payload).not.toContain('Select email address')
+
+    // The format messages only show once the fields have a wrong value
+    const invalid = await submit(agent, '/your-contact-details', {
+      firstName: 'John',
+      lastName: 'Doe',
+      phoneNumber: 'not-a-phone-number',
+      emailAddress: 'not-an-email'
     })
 
     expect(invalid.statusCode).toBe(200)
