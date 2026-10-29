@@ -1,7 +1,24 @@
 import Boom from '@hapi/boom'
 import services from '~/src/server/forms-service.js'
+import { config } from '~/src/config/config.js'
+import { sendNotifyEmail } from '~/src/server/common/helpers/notify-client.js'
+import {
+  buildCsvForReference,
+  createSignedExportUrl
+} from '~/src/server/export/index.js'
 
-const { formsService } = services
+jest.mock('~/src/server/common/helpers/mongo-client.js', () => ({
+  saveUserAnswers: jest.fn()
+}))
+jest.mock('~/src/server/common/helpers/notify-client.js', () => ({
+  sendNotifyEmail: jest.fn()
+}))
+jest.mock('~/src/server/export/index.js', () => ({
+  buildCsvForReference: jest.fn(),
+  createSignedExportUrl: jest.fn()
+}))
+
+const { formsService, outputService } = services
 
 const VALID_ID = '48158770-647d-4fde-a3c5-1fc1e28f780d'
 const VALID_SLUG = 'call-for-sites'
@@ -180,6 +197,119 @@ describe('formsService', () => {
       )
       expect(condition).toBeDefined()
       expect(condition.items[0].type).toBe('ListItemRef')
+    })
+  })
+
+  describe('outputService.submit LPA email', () => {
+    const DAY_MS = 24 * 60 * 60 * 1000
+    const LPA_TEMPLATE_ID = 'lpa-template-id'
+    const originalLifetime = config.get('exportLinkLifetimeMs')
+
+    const answers = {
+      firstName: 'Jane',
+      lastName: 'Smith',
+      emailAddress: 'jane@example.com'
+    }
+    const model = {
+      componentMap: new Map(
+        Object.entries(answers).map(([name, value]) => [
+          name,
+          { getFormValueFromState: () => value }
+        ])
+      )
+    }
+    const request = {
+      headers: {},
+      info: { host: 'localhost:3000' },
+      server: { info: { protocol: 'http' } },
+      logger: { error: jest.fn() },
+      app: {
+        tenant: {
+          lpa: { name: 'Test LPA', email: 'lpa@example.com' },
+          notify: {
+            apiKey: 'api-key',
+            applicationReceivedTemplateId: 'applicant-template-id',
+            applicationReceivedLpaTemplateId: LPA_TEMPLATE_ID
+          }
+        }
+      }
+    }
+    const context = {
+      referenceNumber: 'ABC-123-XYZ',
+      state: {},
+      relevantState: {}
+    }
+
+    /** Submit at `now` and return the personalisation sent to the LPA. */
+    async function lpaPersonalisationAt(now) {
+      jest.setSystemTime(new Date(now))
+      await outputService.submit(context, request, model)
+      const call = sendNotifyEmail.mock.calls.find(
+        ([, , templateId]) => templateId === LPA_TEMPLATE_ID
+      )
+      expect(call).toBeDefined()
+      return call[1]
+    }
+
+    beforeEach(() => {
+      jest.useFakeTimers({ doNotFake: ['nextTick'] })
+      jest.clearAllMocks()
+      config.set('exportLinkLifetimeMs', 7 * DAY_MS)
+      createSignedExportUrl.mockReturnValue('https://example.com/export.csv')
+      buildCsvForReference.mockResolvedValue({ byteLength: 2048 })
+    })
+
+    afterEach(() => {
+      jest.useRealTimers()
+      config.set('exportLinkLifetimeMs', originalLifetime)
+    })
+
+    test('sends the link expiry date and time separately, in UK time', async () => {
+      const personalisation = await lpaPersonalisationAt('2030-06-10T13:05:00Z')
+
+      expect(personalisation).toMatchObject({
+        reference_number: 'ABC-123-XYZ',
+        download_link: 'https://example.com/export.csv',
+        file_size: '2 KB',
+        // 13:05 UTC is 14:05 BST
+        csv_link_expiry_date: '17 June 2030',
+        csv_link_expiry_time: '2:05pm'
+      })
+    })
+
+    test('uses the configured exportLinkLifetimeMs', async () => {
+      config.set('exportLinkLifetimeMs', DAY_MS)
+
+      const personalisation = await lpaPersonalisationAt('2030-06-10T13:05:00Z')
+
+      expect(personalisation.csv_link_expiry_date).toBe('11 June 2030')
+      expect(personalisation.csv_link_expiry_time).toBe('2:05pm')
+    })
+
+    test('handles the change from BST to GMT', async () => {
+      // 09:30 UTC is 10:30 BST now, but 09:30 GMT a week later
+      const personalisation = await lpaPersonalisationAt('2030-10-20T09:30:00Z')
+
+      expect(personalisation.csv_link_expiry_date).toBe('27 October 2030')
+      expect(personalisation.csv_link_expiry_time).toBe('9:30am')
+    })
+
+    test('uses the UK date when UK time is past midnight', async () => {
+      // 23:30 UTC is 00:30 BST the next day
+      const personalisation = await lpaPersonalisationAt('2030-06-10T23:30:00Z')
+
+      expect(personalisation.csv_link_expiry_date).toBe('18 June 2030')
+      expect(personalisation.csv_link_expiry_time).toBe('12:30am')
+    })
+
+    test('still sends the expiry when the CSV size cannot be computed', async () => {
+      buildCsvForReference.mockRejectedValue(new Error('boom'))
+
+      const personalisation = await lpaPersonalisationAt('2030-01-10T12:00:00Z')
+
+      expect(personalisation.file_size).toBe('N/A')
+      expect(personalisation.csv_link_expiry_date).toBe('17 January 2030')
+      expect(personalisation.csv_link_expiry_time).toBe('12:00pm')
     })
   })
 })
