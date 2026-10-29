@@ -85,16 +85,18 @@ describe('admin server', () => {
       expect(res.statusCode).toBe(200)
     })
 
-    test.each(['/', '/manage-access', '/manage-access?tab=users'])(
-      '%s redirects to sign in when signed out',
-      async (url) => {
-        const res = await server.inject({ method: 'GET', url })
-        expect(res.statusCode).toBe(302)
-        expect(res.headers.location).toBe(
-          `/login?next=${encodeURIComponent(url)}`
-        )
-      }
-    )
+    test.each([
+      '/',
+      '/create-form',
+      '/manage-access',
+      '/manage-access?tab=users'
+    ])('%s redirects to sign in when signed out', async (url) => {
+      const res = await server.inject({ method: 'GET', url })
+      expect(res.statusCode).toBe(302)
+      expect(res.headers.location).toBe(
+        `/login?next=${encodeURIComponent(url)}`
+      )
+    })
 
     test('an unknown page returns 404 when signed out', async () => {
       const res = await server.inject({ method: 'GET', url: '/does-not-exist' })
@@ -162,7 +164,7 @@ describe('admin server', () => {
         expect(home.statusCode).toBe(302)
       })
 
-      test('with the admin email signs in and goes to Create form', async () => {
+      test('with the admin email signs in and goes to the dashboard', async () => {
         const agent = makeAgent(server)
         const res = await agent.signIn()
         expect(res.statusCode).toBe(302)
@@ -194,13 +196,36 @@ describe('admin server', () => {
         await agent.signIn()
       })
 
-      test('/ shows the Create form page', async () => {
+      test('/ shows the dashboard with a card for each screen', async () => {
         const res = await agent.get('/')
+        expect(res.statusCode).toBe(200)
+        expect(res.payload).toContain(
+          '<h1 class="govuk-heading-xl">Dashboard</h1>'
+        )
+        expect(res.payload).toContain(
+          'Dashboard — Create a call for sites form'
+        )
+
+        const cardLinks = [
+          ...res.payload.matchAll(
+            /class="[^"]*admin-card__link" href="([^"]+)">([^<]+)</g
+          )
+        ].map(([, href, text]) => [href, text])
+        expect(cardLinks).toEqual([
+          ['/create-form', 'Create form'],
+          ['/manage-access', 'Manage Access']
+        ])
+      })
+
+      test('/create-form shows the Create form page', async () => {
+        const res = await agent.get('/create-form')
         expect(res.statusCode).toBe(200)
         expect(res.payload).toContain(
           '<h1 class="govuk-heading-l">Create form</h1>'
         )
-        expect(res.payload).toContain('Create Form — Local Sites admin')
+        expect(res.payload).toContain(
+          'Create Form — Create a call for sites form'
+        )
       })
 
       test('/manage-access shows the Manage Access page', async () => {
@@ -209,12 +234,35 @@ describe('admin server', () => {
         expect(res.payload).toContain(
           '<h1 class="govuk-heading-l">Manage Access</h1>'
         )
-        expect(res.payload).toContain('Manage Access — Local Sites admin')
+        expect(res.payload).toContain(
+          'Manage Access — Create a call for sites form'
+        )
+      })
+
+      test('shows the service name and council in the header', async () => {
+        const res = await agent.get('/')
+        expect(res.payload).toMatch(
+          /<a href="\/" class="admin-header__service-name">Create a call for sites form<\/a>/
+        )
+        expect(res.payload).toContain(
+          '<p class="admin-header__council">Planhamshire District Council</p>'
+        )
+      })
+
+      test('marks the current section in the navigation', async () => {
+        const res = await agent.get('/manage-access')
+        expect(res.payload).toContain(
+          'href="/manage-access" aria-current="page">Manage access</a>'
+        )
+        expect(res.payload).not.toContain(
+          'href="/create-form" aria-current="page"'
+        )
       })
 
       test('shows the navigation and a sign out button', async () => {
         const res = await agent.get('/')
         expect(res.payload).toContain('href="/"')
+        expect(res.payload).toContain('href="/create-form"')
         expect(res.payload).toContain('href="/manage-access"')
         expect(res.payload).toContain('action="/logout"')
         expect(crumbOf(res.payload)).toBeTruthy()
