@@ -1,0 +1,72 @@
+{% extends "govuk/template.njk" %}
+
+
+{% block head %}
+  <link href="{{ getAssetPath('stylesheets/application.scss') }}" rel="stylesheet">
+  <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block pageTitle %}
+  {{ "Error: " if errorList | length }}{{ pageTitle }} — {{ serviceName }}
+{% endblock %}
+
+{% block header %}
+  {% set navigation = [
+    {
+      href: "/create-form",
+      text: "Create form",
+      active: currentPath and currentPath.startsWith("/create-form")
+    },
+    {
+      href: "/manage-access",
+      text: "Manage access",
+      active: currentPath and currentPath.startsWith("/manage-access")
+    }
+  ] %}
+
+  <header class="admin-header">
+    <div class="admin-header__bar">
+      <div class="govuk-width-container">
+        <a href="/" class="admin-header__service-name">{{ serviceName }}</a>
+      </div>
+    </div>
+
+    <div class="admin-header__band">
+      <div class="govuk-width-container">
+        {% if councilName %}
+          <p class="admin-header__council">{{ councilName }}</p>
+        {% endif %}
+
+        {% if isAuthenticated %}
+          <div class="admin-header__nav-row">
+            <nav aria-label="Menu">
+              <ul class="admin-header__list">
+                {% for item in navigation %}
+                  <li class="admin-header__item{{ ' admin-header__item--active' if item.active }}">
+                    <a class="admin-header__link" href="{{ item.href }}"{{ ' aria-current="page"' | safe if item.active }}>{{ item.text }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </nav>
+
+            <form method="post" action="/logout" class="admin-header__sign-out">
+              <input type="hidden" name="adminCrumb" value="{{ adminCrumb }}">
+              <button type="submit" class="admin-header__link admin-header__sign-out-button">Sign out</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block footer %}
+  {{ govukFooter({
+    meta: {
+      items: [],
+      html: "Internal use only"
+    }
+  }) }}
+{% endblock %}

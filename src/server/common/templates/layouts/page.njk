@@ -69,23 +69,30 @@
 {% block content %}{% endblock %}
 
 {% block footer %}
+  {% set footerItems = [
+    {
+      href: "/privacy-notice",
+      text: "Privacy Policy"
+    },
+    {
+      href: "https://www.gov.uk/help/cookies",
+      text: "Cookies Policy"
+    },
+    {
+      href: "https://www.gov.uk/help/accessibility-statement",
+      text: "Accessibility Statement"
+    }
+  ] %}
+  {% if adminUrl %}
+    {% set footerItems = footerItems.concat([{
+      href: adminUrl,
+      text: "Admin"
+    }]) %}
+  {% endif %}
   {{ govukFooter({
     rebrand: false,
     meta: {
-      items: [
-        {
-          href: "/privacy-notice",
-          text: "Privacy Policy"
-        },
-        {
-          href: "https://www.gov.uk/help/cookies",
-          text: "Cookies Policy"
-        },
-        {
-          href: "https://www.gov.uk/help/accessibility-statement",
-          text: "Accessibility Statement"
-        }
-      ]
+      items: footerItems
     }
   }) }}
 {% endblock %}
