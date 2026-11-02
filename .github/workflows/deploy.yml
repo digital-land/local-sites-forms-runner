@@ -177,10 +177,24 @@ jobs:
             --force-new-deployment
 
       - name: Wait for ECS deployment to complete
+        timeout-minutes: 30
         run: |
-          aws ecs wait services-stable \
-            --cluster "$ECS_CLUSTER" \
-            --services "$ECS_SERVICE"
+          # Canary + bake times and the ALB deregistration delay take longer than
+          # the 10 minutes.
+          TASK_DEFINITION_ARN="$(cat task-definition-arn.txt)"
+          while true; do
+            state=$(aws ecs describe-services \
+              --cluster "$ECS_CLUSTER" \
+              --services "$ECS_SERVICE" \
+              --query "services[0].deployments[?taskDefinition=='$TASK_DEFINITION_ARN'] | [0].rolloutState" \
+              --output text)
+            echo "$(date -u +%H:%M:%S) rollout state: $state"
+            case "$state" in
+              COMPLETED) exit 0 ;;
+              FAILED|None) echo "Deployment failed or was rolled back."; exit 1 ;;
+            esac
+            sleep 15
+          done
 
       - name: Show final ECS service status
         run: |
