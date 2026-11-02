@@ -10,21 +10,25 @@ function safeEqual(a, b) {
 }
 
 /**
- * Only follow same-site relative paths, so `next` can't be used as an open
- * redirect (e.g. `//evil.example`, or `/\evil.example` which browsers treat
- * the same way).
+ * The untrusted `next` value is used only as a lookup key into a fixed
+ * allowlist of admin pages.
+ * Add an entry here when adding an admin page
+ */
+const NEXT_DESTINATIONS = new Map([
+  ['/', '/'],
+  ['/create-form', '/create-form'],
+  ['/manage-access', '/manage-access']
+])
+
+/**
  * @param {unknown} next
+ * @returns {string}
  */
 export function safeNextPath(next) {
-  if (
-    typeof next !== 'string' ||
-    !next.startsWith('/') ||
-    next.startsWith('//') ||
-    next.startsWith('/\\')
-  ) {
+  if (typeof next !== 'string') {
     return '/'
   }
-  return next
+  return NEXT_DESTINATIONS.get(next) ?? '/'
 }
 
 /**

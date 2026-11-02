@@ -117,7 +117,7 @@ describe('isKnownConstraintSlug', () => {
 
   test('rejects unknown, removed, empty, and non-string values', () => {
     expect(isKnownConstraintSlug('tree-preservation-order')).toBe(false)
-    expect(isKnownConstraintSlug('https://evil.example')).toBe(false)
+    expect(isKnownConstraintSlug('https://external.example')).toBe(false)
     expect(isKnownConstraintSlug('')).toBe(false)
     expect(isKnownConstraintSlug(undefined)).toBe(false)
   })

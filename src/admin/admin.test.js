@@ -182,7 +182,7 @@ describe('admin server', () => {
 
       test('ignores a requested page on another site', async () => {
         const agent = makeAgent(server)
-        const res = await agent.signIn(ADMIN_EMAIL, '//evil.example')
+        const res = await agent.signIn(ADMIN_EMAIL, '//external.example')
         expect(res.headers.location).toBe('/')
       })
     })
@@ -298,11 +298,17 @@ describe('admin server', () => {
 
 describe('safeNextPath', () => {
   test.each([
+    ['/', '/'],
+    ['/create-form', '/create-form'],
     ['/manage-access', '/manage-access'],
-    ['/manage-access?tab=users', '/manage-access?tab=users'],
-    ['//evil.example', '/'],
-    ['/\\evil.example', '/'],
-    ['https://evil.example', '/'],
+    ['/manage-access?tab=users', '/'],
+    ['/not-an-admin-page', '/'],
+    ['//external.example', '/'],
+    ['/\\external.example', '/'],
+    ['/\t/external.example', '/'],
+    ['/\n/external.example', '/'],
+    ['\\\\external.example', '/'],
+    ['https://external.example', '/'],
     ['manage-access', '/'],
     [undefined, '/']
   ])('%s → %s', (next, expected) => {
