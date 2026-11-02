@@ -5,6 +5,11 @@ import {
   NOTIFY_API_KEY,
   NOTIFY_TEMPLATES
 } from './e2e/mocks/settings.js'
+import {
+  MONGO_COLLECTION,
+  MONGO_DB,
+  MONGO_URI
+} from './e2e/test-support/database.js'
 
 /**
  * Read environment variables from file.
@@ -101,10 +106,10 @@ export default defineConfig({
         DEV_AUTH_ENABLED: 'false',
         TENANTS: JSON.stringify(E2E_TENANTS),
         DEFAULT_TENANT_HOST: '',
-        // Use a local test MongoDB/database so e2e submissions never touch shared data.
-        // Start it locally with: `docker compose up -d mongodb` (CI starts it automatically).
-        MONGO_URI: 'mongodb://127.0.0.1:27017',
-        MONGO_DB: 'local-sites-e2e',
+        // Use the local test database (see e2e/test-support/database.js)
+        MONGO_URI,
+        MONGO_DB,
+        MONGO_COLLECTION,
         // Use the mock server instead of the real services
         ORDNANCE_SURVEY_API_URL: `${MOCK_SERVER_URL}/os-places`,
         PLANNING_DATA_ENTITY_URL: `${MOCK_SERVER_URL}/planning-data/entity.geojson`,
