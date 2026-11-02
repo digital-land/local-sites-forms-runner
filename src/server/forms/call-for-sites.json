@@ -27,7 +27,8 @@
           "hint": "",
           "options": {
             "required": true,
-            "classes": ""
+            "classes": "",
+            "customValidationMessage": "Select yes if you are submitting this site on behalf of someone else"
           },
           "schema": {},
           "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761363"
@@ -39,6 +40,7 @@
       "path": "/submitting-yourself",
       "title": "What type of person or organisation are you submitting this site on behalf of?",
       "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
+      "controller": "SubmittingYourselfController",
       "components": [
         {
           "type": "RadiosField",
@@ -48,7 +50,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what type of person you are submitting this site on behalf of"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69a"
@@ -61,6 +64,7 @@
       "path": "/their-main-connection-to-site",
       "title": "What is their main connection to the site?",
       "section": "463b26e6-6f19-4c39-81ed-6bd01c239b3f",
+      "controller": "TheirMainConnectionToSiteController",
       "components": [
         {
           "type": "RadiosField",
@@ -70,7 +74,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a2",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what their main connection to the site is"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69c"
@@ -91,7 +96,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter a supporting statement"
+            "customValidationMessage": "Tell us what their connection to the site is"
           },
           "schema": {
             "max": 250
@@ -134,7 +139,8 @@
           "name": "theirFirstName",
           "shortDescription": "First name",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter their first name"
           },
           "schema": {},
           "id": "3dd73199-c881-44e4-b211-f7815f5fc69c"
@@ -145,7 +151,8 @@
           "name": "theirLastName",
           "shortDescription": "Last name",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter their last name"
           },
           "schema": {},
           "id": "3dd71499-c881-44e4-b211-f7865f5fc69d"
@@ -172,9 +179,9 @@
             "autocomplete": "tel",
             "classes": "govuk-input--width-20",
             "customValidationMessages": {
-              "string.empty": "Enter a phone number",
-              "any.required": "Enter a phone number",
-              "string.pattern.base": "Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789"
+              "string.empty": "Enter their phone number",
+              "any.required": "Enter their phone number",
+              "string.pattern.base": "Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192"
             }
           },
           "schema": {
@@ -189,7 +196,12 @@
           "shortDescription": "Email address",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessages": {
+              "string.empty": "Enter their email address",
+              "any.required": "Enter their email address",
+              "string.email": "Enter an email address in the correct format, like name@example.com"
+            }
           },
           "schema": {},
           "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
@@ -202,6 +214,7 @@
       "path": "/describes-you",
       "title": "Which best describes you or your organisation?",
       "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
+      "controller": "DescribesYouController",
       "components": [
         {
           "type": "RadiosField",
@@ -211,7 +224,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a0",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select an option that best describes you or your organisation"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69e"
@@ -223,6 +237,7 @@
       "path": "/connection-to-site",
       "title": "What is your main connection to the site?",
       "section": "658c9a34-e777-4363-a3ae-4a09b9d40989",
+      "controller": "ConnectionToSiteController",
       "components": [
         {
           "type": "RadiosField",
@@ -232,7 +247,8 @@
           "hint": "",
           "list": "f3cd1316-3d94-463c-92b0-3f6cac3011a1",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Select what your main connection to the site is"
           },
           "schema": {},
           "id": "3dd72499-c881-44e4-b212-f7865f5fc69b"
@@ -252,7 +268,7 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Enter a supporting statement"
+            "customValidationMessage": "Your connection to the site must be 250 characters or less"
           },
           "schema": {
             "max": 250
@@ -295,7 +311,8 @@
           "name": "firstName",
           "shortDescription": "First name",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter your first name"
           },
           "schema": {},
           "id": "3dd73499-c881-44e4-b211-f7865f5fc69c"
@@ -306,7 +323,8 @@
           "name": "lastName",
           "shortDescription": "Last name",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessage": "Enter your last name"
           },
           "schema": {},
           "id": "3dd74499-c881-44e4-b211-f7865f5fc69d"
@@ -333,9 +351,9 @@
             "autocomplete": "tel",
             "classes": "govuk-input--width-20",
             "customValidationMessages": {
-              "string.empty": "Enter a phone number",
-              "any.required": "Enter a phone number",
-              "string.pattern.base": "Enter a phone number in the correct format, like 07123 456789 or +44 7123 456789"
+              "string.empty": "Enter your phone number",
+              "any.required": "Enter your phone number",
+              "string.pattern.base": "Enter a phone number, like 01623 960 001, 07700 900 982 or +44 808 157 0192"
             }
           },
           "schema": {
@@ -350,7 +368,12 @@
           "shortDescription": "Email address",
           "hint": "",
           "options": {
-            "required": true
+            "required": true,
+            "customValidationMessages": {
+              "string.empty": "Enter your email address",
+              "any.required": "Enter your email address",
+              "string.email": "Enter an email address in the correct format, like name@example.com"
+            }
           },
           "schema": {},
           "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"

@@ -1,4 +1,5 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
+import { withCustomValidationMessages } from '~/src/server/common/helpers/custom-validation-message-controller.js'
 
 /**
  * "Are you submitting this site on behalf of someone else?" page.
@@ -9,7 +10,9 @@ import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/i
  * h1 and repeats the question in the fieldset legend. Keep the legend for
  * screen readers, but hide it visually so the question is not shown twice.
  */
-export class OnBehalfOfSomeoneElseController extends QuestionPageController {
+export class OnBehalfOfSomeoneElseController extends withCustomValidationMessages(
+  QuestionPageController
+) {
   getViewModel(request, context) {
     const viewModel = super.getViewModel(request, context)
 
