@@ -327,6 +327,47 @@ export const config = convict({
       env: 'MONGO_TLS_CA_FILE'
     }
   },
+  postgres: {
+    host: {
+      doc: 'PostgreSQL host for the admin screens',
+      format: String,
+      default: 'localhost',
+      env: 'POSTGRES_HOST'
+    },
+    port: {
+      doc: 'PostgreSQL port',
+      format: 'port',
+      default: 5432,
+      env: 'POSTGRES_PORT'
+    },
+    database: {
+      doc: 'PostgreSQL database name',
+      format: String,
+      default: 'admin',
+      env: 'POSTGRES_DATABASE'
+    },
+    user: {
+      doc: 'PostgreSQL user',
+      format: String,
+      default: 'admin',
+      env: 'POSTGRES_USER'
+    },
+    password: {
+      doc: 'PostgreSQL password. Leave unset for the local compose database',
+      format: String,
+      nullable: true,
+      default: null,
+      sensitive: true,
+      env: 'POSTGRES_PASSWORD'
+    },
+    tlsCaFile: {
+      doc: 'Path to a CA bundle file required for AWS RDS',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'POSTGRES_TLS_CA_FILE'
+    }
+  },
   devAuth: {
     enabled: {
       doc: 'Enable password protection for the dev environment',

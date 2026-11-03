@@ -1,6 +1,8 @@
 import { config } from '~/src/config/config.js'
 
 import { createAdminServer } from '~/src/admin/index.js'
+import { runMigrations } from '~/src/admin/db/migrate.js'
+import { getPostgresPool } from '~/src/admin/db/postgres-client.js'
 import { createLogger } from '~/src/server/common/helpers/logging/logger.js'
 
 /**
@@ -16,6 +18,12 @@ async function startAdminServer() {
 
   try {
     server = await createAdminServer()
+
+    const applied = await runMigrations(getPostgresPool())
+    if (applied.length) {
+      server.logger.info(`Applied database migrations: ${applied.join(', ')}`)
+    }
+
     await server.start()
 
     server.logger.info('Admin server started successfully')
