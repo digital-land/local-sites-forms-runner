@@ -34,6 +34,7 @@ export function context(request) {
     cspNonce: request?.app?.cspNonce,
     serviceName: tenant.serviceName,
     serviceUrl: '/',
+    adminUrl: config.get('admin.url'),
     phase: tenant.phase,
     feedbackEmail: tenant.feedbackEmail,
     logoFilename: tenant.logoFilename,

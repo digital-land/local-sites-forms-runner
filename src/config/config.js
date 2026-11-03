@@ -342,6 +342,33 @@ export const config = convict({
       sensitive: true
     }
   },
+  admin: {
+    enabled: {
+      doc: 'Start the internal admin server alongside the public forms runner',
+      format: Boolean,
+      default: false,
+      env: 'ADMIN_ENABLED'
+    },
+    port: {
+      doc: 'The port the admin server binds to.',
+      format: 'port',
+      default: 3001,
+      env: 'ADMIN_PORT'
+    },
+    email: {
+      doc: 'Temporary shared email for the admin screens.',
+      format: String,
+      default: '',
+      env: 'ADMIN_EMAIL',
+      sensitive: true
+    },
+    url: {
+      doc: 'Public address of the admin screens, linked from the site footer.',
+      format: String,
+      default: '',
+      env: 'ADMIN_URL'
+    }
+  },
   planningData: {
     entityUrl: {
       doc: 'planning.data.gov.uk entity endpoint (GeoJSON) used to look up site constraints',
