@@ -4,6 +4,7 @@ import hapi from '@hapi/hapi'
 import yar from '@hapi/yar'
 
 import { config } from '~/src/config/config.js'
+import { closePostgresPool } from '~/src/admin/db/postgres-client.js'
 import { adminNunjucksConfig } from '~/src/admin/nunjucks.js'
 import { adminRouter } from '~/src/admin/router.js'
 import { contentSecurityPolicy } from '~/src/server/common/helpers/content-security-policy.js'
@@ -100,6 +101,7 @@ export async function createAdminServer() {
   ])
 
   server.ext('onPreResponse', catchAll)
+  server.ext('onPostStop', closePostgresPool)
 
   return server
 }

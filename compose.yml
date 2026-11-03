@@ -19,6 +19,25 @@ services:
       - mongodb-data:/data
     restart: always
 
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: admin
+      POSTGRES_USER: admin
+      POSTGRES_HOST_AUTH_METHOD: trust
+    networks:
+      - cdp-tenant
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'admin', '-d', 'admin']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
 ################################################################################
 
   local-plans-forms-runner:
@@ -32,12 +51,15 @@ services:
 #        condition: service_healthy
       redis:
         condition: service_started
+      postgres:
+        condition: service_healthy
 #    env_file:
 #      - 'compose/aws.env'
     environment:
       PORT: 3000
       NODE_ENV: development
       REDIS_HOST: redis
+      POSTGRES_HOST: postgres
 #      LOCALSTACK_ENDPOINT: http://localstack:4566
       USE_SINGLE_INSTANCE_CACHE: true
     networks:
@@ -68,6 +90,7 @@ services:
 
 volumes:
   mongodb-data:
+  postgres-data:
 
 networks:
   cdp-tenant:

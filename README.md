@@ -24,6 +24,30 @@ Then, with the server running (npm run dev), visit:
 
 - http://tpximpact.example.gov.uk:3000 — blue header (#0252bb), white background, TPXimpact logo
 
+## Admin screens database
+
+The admin screens (`ADMIN_ENABLED=true`) store their data in PostgreSQL. Start
+the local database with `docker compose up -d postgres`
+
+Tables are created by the SQL files in `src/admin/db/migrations`, which run
+automatically when the admin server starts.
+
+In AWS, the database is an RDS instance from `local-plans-infrastructure`
+(`modules/postgres`); its connection details reach the app through the
+Secrets Manager secret.
+
+# Admin database migrations
+
+Plain `.sql` files are applied in filename order when the admin server starts.
+Each runs once, in its own transaction, and is recorded
+in the `schema_migrations` table.
+
+- Name files with a zero-padded number first: `0001-master-ref-data.sql`,
+  `0002-add-form-roles.sql`.
+- Never edit a file once it has been applied in any environment. Add a new
+  file instead.
+
+
 ## Running E2E tests
 
 To run E2E tests, ensure the database is up and running, you can do this with docker `docker compose up -d mongodb`, then once you trigger the tests, Playwright will use that container.
