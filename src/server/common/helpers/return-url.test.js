@@ -8,10 +8,13 @@ describe('#safeReturnUrl', () => {
   })
 
   test.each([
-    ['an absolute http URL', 'https://evil.com'],
-    ['a protocol-relative URL', '//evil.com'],
-    ['a protocol-relative URL under the prefix', '/call-for-sites//evil.com'],
-    ['a backslash host trick', '/call-for-sites/\\evil.com'],
+    ['an absolute http URL', 'https://external.com'],
+    ['a protocol-relative URL', '//external.com'],
+    [
+      'a protocol-relative URL under the prefix',
+      '/call-for-sites//external.com'
+    ],
+    ['a backslash host trick', '/call-for-sites/\\external.com'],
     ['a path outside the app', '/other-app/summary'],
     ['an in-app path not on the allowlist', '/call-for-sites/some-other-page'],
     ['the app prefix without trailing slash', '/call-for-sites'],

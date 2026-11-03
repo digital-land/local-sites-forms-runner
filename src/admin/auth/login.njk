@@ -1,0 +1,42 @@
+{% extends 'layouts/admin.njk' %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">Sign in</h1>
+      <p class="govuk-body">These screens are for internal use. Enter the admin email to continue.</p>
+
+      <form method="post" action="/login" novalidate>
+        <input type="hidden" name="adminCrumb" value="{{ adminCrumb }}">
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ govukInput({
+          label: {
+            text: "Email",
+            classes: "govuk-label--m"
+          },
+          id: "email",
+          name: "email",
+          type: "email",
+          autocomplete: "email",
+          errorMessage: errorList[0] if errorList
+        }) }}
+
+        {{ govukButton({
+          text: "Sign in"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
