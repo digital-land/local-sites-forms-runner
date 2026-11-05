@@ -140,11 +140,36 @@ describe('call-for-sites custom validation messages', () => {
     const res = await submit(agent, '/other-site-connection', {})
 
     expect(res.statusCode).toBe(200)
+    expect(res.payload).toContain('Tell us what your connection to the site is')
+    // The length message only shows when the text is too long
+    expect(res.payload).not.toContain(
+      'Your connection to the site must be 250 characters or less'
+    )
+  })
+
+  test('too long submit on /other-site-connection shows the length error message', async () => {
+    const agent = makeAgent(server)
+    await stepsToOtherSiteConnection(agent)
+
+    const res = await submit(agent, '/other-site-connection', {
+      otherSiteConnection: 'a'.repeat(251)
+    })
+
+    expect(res.statusCode).toBe(200)
     expect(res.payload).toContain(
       'Your connection to the site must be 250 characters or less'
     )
-    // The engine's default message for this radios field
-    expect(res.payload).not.toContain('Enter a supporting statement')
+  })
+
+  test('submit with 250 characters on /other-site-connection is accepted', async () => {
+    const agent = makeAgent(server)
+    await stepsToOtherSiteConnection(agent)
+
+    const res = await submit(agent, '/other-site-connection', {
+      otherSiteConnection: 'a'.repeat(250)
+    })
+
+    expect(res.statusCode).toBe(303)
   })
 
   test('empty submit on /submitting-yourself shows the custom radios message', async () => {
