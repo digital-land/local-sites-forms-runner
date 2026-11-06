@@ -32,6 +32,8 @@ export default {
       '@defra/hapi-tracing', // Supports ESM only
       '@defra/forms-engine-plugin',
       '@defra/forms-model',
+      '@exodus/bytes', // ESM only, required by encoding-sniffer
+      'encoding-sniffer', // ESM only from 1.x, required by cheerio
       'nanoid',
       'slug',
       'uuid'
