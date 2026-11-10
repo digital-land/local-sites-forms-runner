@@ -268,7 +268,11 @@
           "hint": "",
           "options": {
             "required": true,
-            "customValidationMessage": "Your connection to the site must be 250 characters or less"
+            "customValidationMessages": {
+              "string.empty": "Tell us what your connection to the site is",
+              "any.required": "Tell us what your connection to the site is",
+              "string.max": "Your connection to the site must be 250 characters or less"
+            }
           },
           "schema": {
             "max": 250
