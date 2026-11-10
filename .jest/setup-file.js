@@ -17,4 +17,6 @@ process.env.DEV_AUTH_ENABLED = 'false'
 process.env.TENANTS = '{}'
 process.env.DEFAULT_TENANT_HOST = ''
 
+process.env.ENABLE_PLANNING_API = 'true'
+
 global.fetch = fetchMock

@@ -1,6 +1,7 @@
 import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/index.js'
 
 import { withCustomValidationMessages } from '~/src/server/common/helpers/custom-validation-message-controller.js'
+import { isPlanningApiEnabled } from '~/src/server/constraints/controller.js'
 
 /**
  * "Are you aware of any other constraints?" page, reached after the applicant has
@@ -20,6 +21,9 @@ export class AwareOfOtherConstraintsController extends withCustomValidationMessa
    * constraints list.
    */
   getBackLink() {
-    return { text: 'Back', href: '/call-for-sites/which-constraints-apply' }
+    const href = isPlanningApiEnabled()
+      ? '/call-for-sites/which-constraints-apply'
+      : '/call-for-sites/find-the-new-site'
+    return { text: 'Back', href }
   }
 }

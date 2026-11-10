@@ -411,6 +411,12 @@ export const config = convict({
     }
   },
   planningData: {
+    enabled: {
+      doc: 'Look up site constraints from planning.data.gov.uk.',
+      format: Boolean,
+      default: true,
+      env: 'ENABLE_PLANNING_API'
+    },
     entityUrl: {
       doc: 'planning.data.gov.uk entity endpoint (GeoJSON) used to look up site constraints',
       format: String,

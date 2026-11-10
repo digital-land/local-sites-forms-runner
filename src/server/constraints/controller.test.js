@@ -1,5 +1,6 @@
 import Wreck from '@hapi/wreck'
 
+import { config } from '~/src/config/config.js'
 import { createServer } from '~/src/server/index.js'
 import {
   makeAgent,
@@ -387,5 +388,41 @@ describe('#ConstraintsPageController', () => {
     expect(back.statusCode).toBe(200)
     expect(back.payload).toContain('Incomplete')
     expect(back.payload).not.toContain('Completed')
+  })
+})
+
+describe('#ConstraintsPageController with ENABLE_PLANNING_API=false', () => {
+  let server
+
+  beforeAll(async () => {
+    config.set('planningData.enabled', false)
+    server = await createServer()
+    await server.initialize()
+  })
+
+  afterAll(async () => {
+    config.set('planningData.enabled', true)
+    await server.stop({ timeout: 0 })
+  })
+
+  beforeEach(() => {
+    Wreck.get.mockClear()
+  })
+
+  test('skips the API and goes straight to aware-of-any-other-constraints', async () => {
+    const agent = makeAgent(server)
+    await walkToConstraints(agent)
+    const res = await agent.get(LIST)
+
+    expect(Wreck.get).not.toHaveBeenCalled()
+    expect(res.statusCode).toBe(302)
+    expect(res.headers.location).toBe(
+      '/call-for-sites/aware-of-any-other-constraints'
+    )
+
+    const next = await agent.get(res.headers.location)
+    expect(next.statusCode).toBe(200)
+    expect(next.payload).toContain('Are you aware of any other constraints?')
+    expect(next.payload).toContain('href="/call-for-sites/find-the-new-site"')
   })
 })
