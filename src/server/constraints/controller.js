@@ -214,7 +214,27 @@ function omit(state, keys) {
   return next
 }
 
+export function isPlanningApiEnabled() {
+  return config.get('planningData.enabled')
+}
+
 export class ConstraintsPageController extends QuestionPageController {
+  /**
+   * Planning API disabled, go to the next page.
+   */
+  async skipToNextPage(request, context, h) {
+    const cacheService = getCacheService(request)
+    if (cacheService) {
+      await cacheService.setState(request, {
+        ...omit(context.state, NO_CONSTRAINTS_BRANCH_KEYS),
+        constraintsFound: [],
+        constraintMitigation: {},
+        constraintsPresent: true
+      })
+    }
+    return h.redirect(takeReturnUrl(request) ?? NEXT_PATH)
+  }
+
   /**
    * Fetch + prune + persist, then render the list. Shared by GET and the failed
    * Continue re-render. `extraError` is shown above the list (e.g. gating).
@@ -306,6 +326,9 @@ export class ConstraintsPageController extends QuestionPageController {
 
   makeGetRouteHandler() {
     return async (request, context, h) => {
+      if (!isPlanningApiEnabled()) {
+        return this.skipToNextPage(request, context, h)
+      }
       return this.renderList(request, context, h)
     }
   }
@@ -315,6 +338,10 @@ export class ConstraintsPageController extends QuestionPageController {
       // Save and exit is intercepted here because we fully override the base POST.
       if (request.payload?.action === SAVE_AND_EXIT) {
         return this.handleSaveAndExit(request, context, h)
+      }
+
+      if (!isPlanningApiEnabled()) {
+        return this.skipToNextPage(request, context, h)
       }
 
       const features = context.state?.geoSpatialCoordinates
