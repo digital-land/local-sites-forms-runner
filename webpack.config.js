@@ -228,8 +228,10 @@ export default {
       apply(compiler) {
         new compiler.webpack.NormalModuleReplacementPlugin(
           /^\.\/map\.js$/,
+          // resource.context is the importing module's directory, which
+          // webpack already gives as an absolute, normalised path
           (resource) => {
-            if (path.resolve(resource.context) === defraFormsClientPath) {
+            if (resource.context === defraFormsClientPath) {
               resource.request = mapDefaultsPath
             }
           }
