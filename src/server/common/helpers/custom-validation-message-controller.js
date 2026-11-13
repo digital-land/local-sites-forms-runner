@@ -12,7 +12,7 @@
  */
 export function withCustomValidationMessages(Base) {
   return class extends Base {
-    getViewModel(request, context) {
+    getViewModel(request, context, translator) {
       context.errors?.forEach((error) => {
         const field = this.collection.fields.find(
           (item) => item.name === error.name
@@ -26,7 +26,7 @@ export function withCustomValidationMessages(Base) {
         }
       })
 
-      return super.getViewModel(request, context)
+      return super.getViewModel(request, context, translator)
     }
   }
 }

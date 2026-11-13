@@ -13,8 +13,8 @@ import { withCustomValidationMessages } from '~/src/server/common/helpers/custom
 export class OnBehalfOfSomeoneElseController extends withCustomValidationMessages(
   QuestionPageController
 ) {
-  getViewModel(request, context) {
-    const viewModel = super.getViewModel(request, context)
+  getViewModel(request, context, translator) {
+    const viewModel = super.getViewModel(request, context, translator)
 
     const legend = viewModel.components?.find(
       ({ isFormComponent }) => isFormComponent

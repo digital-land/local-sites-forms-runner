@@ -37,7 +37,7 @@ export function createMonthYearMessageController(
   const isBlank = (value) => value === undefined || String(value).trim() === ''
 
   return class extends Base {
-    getViewModel(request, context) {
+    getViewModel(request, context, translator) {
       const payload = context.payload ?? {}
       const isEmpty =
         emptyText !== undefined &&
@@ -51,7 +51,7 @@ export function createMonthYearMessageController(
         context.errors = context.errors.filter(
           (error) => !isThisField(error) || error === first
         )
-        return super.getViewModel(request, context)
+        return super.getViewModel(request, context, translator)
       }
 
       context.errors?.forEach((error) => {
@@ -77,7 +77,7 @@ export function createMonthYearMessageController(
           error.text = override.text
         }
       })
-      return super.getViewModel(request, context)
+      return super.getViewModel(request, context, translator)
     }
   }
 }

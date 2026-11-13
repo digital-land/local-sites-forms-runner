@@ -44,8 +44,9 @@ export class FindTheNewSiteController extends withCustomValidationMessages(
     )
     if (field) {
       const originalGetErrors = field.getErrors.bind(field)
-      field.getErrors = (errors) => {
-        const fieldErrors = originalGetErrors(errors)
+      // versions (v5 is getErrors(translator, errors)).
+      field.getErrors = (...args) => {
+        const fieldErrors = originalGetErrors(...args)
         fieldErrors?.forEach((err) => {
           if (err.name === 'description') {
             err.text = DESCRIPTION_REQUIRED_MESSAGE
@@ -60,8 +61,8 @@ export class FindTheNewSiteController extends withCustomValidationMessages(
    * Pass the chosen address's coordinate (from the address-lookup step) to the
    * view so the map can centre on it. Read client-side in maps.js.
    */
-  getViewModel(request, context) {
-    const viewModel = super.getViewModel(request, context)
+  getViewModel(request, context, translator) {
+    const viewModel = super.getViewModel(request, context, translator)
     const easting = Number(context.state?.[`${COMPONENT}__easting`])
     const northing = Number(context.state?.[`${COMPONENT}__northing`])
     if (
@@ -75,7 +76,7 @@ export class FindTheNewSiteController extends withCustomValidationMessages(
     return viewModel
   }
 
-  getBackLink(request, context) {
+  getBackLink(request, context, t) {
     const journey = request.yar.get(YAR_KEY) ?? {}
     if (journey.lastStep) {
       return {
@@ -83,7 +84,7 @@ export class FindTheNewSiteController extends withCustomValidationMessages(
         href: `${this.getHref('/find-an-address')}?step=${journey.lastStep}`
       }
     }
-    return super.getBackLink(request, context)
+    return super.getBackLink(request, context, t)
   }
 
   /**

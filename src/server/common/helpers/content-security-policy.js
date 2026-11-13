@@ -1,5 +1,8 @@
 import crypto from 'node:crypto'
 
+/** Serves the aerial map tiles (see esri-aerial.json in the forms engine) */
+const ESRI_IMAGERY_ORIGIN = 'https://services.arcgisonline.com'
+
 /**
  * Generates a fresh, cryptographically random nonce per request and sends a
  * Content-Security-Policy header built from it. The templates
@@ -20,6 +23,8 @@ import crypto from 'node:crypto'
  * nonce'd or hashed. Declaring style-src-attr on its own — without a nonce —
  * keeps 'unsafe-inline' live for attributes only; style-src itself stays
  * nonce-gated for <style> blocks.
+ *
+ * connect-src allows Esri's imagery host for the map's "Aerial"
  * @satisfies {ServerRegisterPluginObject<void>}
  */
 export const contentSecurityPolicy = {
@@ -41,7 +46,7 @@ export const contentSecurityPolicy = {
           "style-src-attr 'self' 'unsafe-inline'",
           "img-src 'self' data:",
           "font-src 'self'",
-          "connect-src 'self'",
+          `connect-src 'self' ${ESRI_IMAGERY_ORIGIN}`,
           "worker-src 'self' blob:",
           "object-src 'none'",
           "base-uri 'self'",
