@@ -123,6 +123,13 @@ export async function drawSiteBoundary(page, boundary = {}) {
     )
   }
   await page.getByRole('button', { name: 'Close How to use this map' }).click()
+  // The real map (on Dev) needs time to load before we can click to draw
+  // a shape. There is also no sign in the page when it is ready, so we need
+  // to wait until there are no network requests.
+  //
+  // Playwright advises against 'networkidle', so we need to replace this
+  // if the map ever adds a ready marker.
+  await page.waitForLoadState('networkidle')
   await page.getByRole('button', { name: 'Add shape' }).click()
   for (const position of points) {
     await page.locator('canvas').click({ position })

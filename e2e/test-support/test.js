@@ -4,18 +4,21 @@ import {
   blockExternalRequests,
   mockMapRequests
 } from '../mocks/browser-routes.js'
+import { isRemote } from './target.js'
 
 /**
  * Use this `test` instead of the one from '@playwright/test'.
  *
- * It fakes the map's requests, and fails the test if the browser tries to
- * call an outside website.
+ * It fakes the map's requests locally and uses the real map on deployed
+ * environments.
  */
 export const test = base.extend({
   page: async ({ page }, use) => {
     const blockedUrls = []
     await blockExternalRequests(page, blockedUrls)
-    await mockMapRequests(page)
+    if (!isRemote) {
+      await mockMapRequests(page)
+    }
 
     await use(page)
 
