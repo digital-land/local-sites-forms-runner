@@ -2,7 +2,7 @@ import { test as setup, expect } from '@playwright/test'
 
 import { DEV_AUTH_STATE } from './test-support/target.js'
 
-// Login to the password-protected environment (Dev/Staging) once, 
+// Login to the password-protected environment (Dev/Staging) once,
 // and save the session so that every test starts already logged in.
 setup('log in to the Dev site', async ({ page }) => {
   const password = process.env.E2E_ENV_PASSWORD
