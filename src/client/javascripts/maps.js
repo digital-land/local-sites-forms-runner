@@ -1,25 +1,25 @@
-import { initMaps, map as fmap } from '@defra/forms-engine-plugin/shared.js'
+import { initMaps } from '@defra/forms-engine-plugin/shared.js'
 
-import { configureMapLibreWorker } from './maplibre-worker-url.js'
+import { configureMapLibreWorker, WORKER_URL } from './maplibre-worker-url.js'
 
 import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
+import { eastingNorthingToLatLong, setMapDefaults } from './map-defaults.js'
 
 let hasAddressCentre = false
 
 // Centre the geospatial map on the address chosen in the address-lookup step.
-// The server renders the easting/northing into #map-initial-center; mutate the
-// shared defaultConfig before initMaps so processGeospatial picks up the centre.
+// The server renders the easting/northing into #map-initial-center; set it as a
+// map default before initMaps so processGeospatial picks up the centre.
 const centerEl = document.getElementById('map-initial-center')
 if (centerEl?.textContent) {
   try {
     const { easting, northing } = JSON.parse(centerEl.textContent)
-    const { lat, long } = fmap.eastingNorthingToLatLong({
+    const { lat, long } = eastingNorthingToLatLong({
       easting: Number(easting),
       northing: Number(northing)
     })
     if (Number.isFinite(lat) && Number.isFinite(long)) {
-      fmap.defaultConfig.center = [long, lat]
-      fmap.defaultConfig.zoom = '16'
+      setMapDefaults({ center: [long, lat], zoom: '16' })
       hasAddressCentre = true
     }
   } catch {
@@ -29,18 +29,19 @@ if (centerEl?.textContent) {
 
 // Keep the map within the LPA, and open on the whole LPA when there's no
 // address to centre on. The engine sets `bounds` to any shapes already drawn,
-// which takes precedence over `extent`.
+// which takes precedence over `extent`. `maxBounds` is passed straight through
+// to MapLibre (interactive-map's own `maxExtent` isn't a MapLibre option).
 const lpaBounds = readLpaBounds()
 if (lpaBounds) {
-  fmap.defaultConfig.maxBounds = toMaxBounds(lpaBounds)
+  setMapDefaults({ maxBounds: toMaxBounds(lpaBounds) })
   if (!hasAddressCentre) {
-    fmap.defaultConfig.extent = lpaBounds
+    setMapDefaults({ extent: lpaBounds })
   }
 }
 
 // Leave the map's height to the .map-container CSS rule rather than an inline
 // style, so it matches the space the page reserves before the map loads.
-fmap.defaultConfig.containerHeight = ''
+setMapDefaults({ containerHeight: '' })
 
 // initMaps() is a no-op when neither field class is present on the page, so
 // only pay for the MapLibre worker setup when a map is actually going to load.
@@ -51,6 +52,7 @@ const hasMap =
 const mapsConfig = {
   assetPath: '/assets',
   apiPath: '/api',
+  workerPath: WORKER_URL,
   data: {
     VTS_OUTDOOR_URL: '/api/maps/vts/OS_VTS_3857_Outdoor.json',
     VTS_DARK_URL: '/api/maps/vts/OS_VTS_3857_Dark.json',

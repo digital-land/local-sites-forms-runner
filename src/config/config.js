@@ -45,7 +45,8 @@ export const config = convict({
   staticCacheTimeout: {
     doc: 'Static cache timeout in milliseconds',
     format: Number,
-    default: oneWeekMs,
+    // `no-cache`: the browser revalidates with the ETag and gets a 304.
+    default: isProduction ? oneWeekMs : 0,
     env: 'STATIC_CACHE_TIMEOUT'
   },
   exportLinkLifetimeMs: {

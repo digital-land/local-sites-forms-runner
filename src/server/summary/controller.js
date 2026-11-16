@@ -176,8 +176,8 @@ function constraintRow(group, entity, mitigation) {
  * bookkeeping field, which is not a user answer.
  */
 export class CheckYourAnswersController extends SummaryPageController {
-  getSummaryViewModel(request, context) {
-    const viewModel = super.getSummaryViewModel(request, context)
+  getSummaryViewModel(request, context, translator) {
+    const viewModel = super.getSummaryViewModel(request, context, translator)
     const { state } = context
     this.applyVisuallyHiddenTextOverrides(viewModel)
     this.applySummaryHeadingOverrides(viewModel)

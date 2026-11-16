@@ -44,6 +44,16 @@ describe('#contentSecurityPolicy', () => {
     )
   })
 
+  test('lets the map fetch aerial tiles from Esri and nothing else external', async () => {
+    const res = await server.inject({ method: 'GET', url: '/ok' })
+
+    expect(res.headers['content-security-policy']).toEqual(
+      expect.stringContaining(
+        "connect-src 'self' https://services.arcgisonline.com;"
+      )
+    )
+  })
+
   test('the same nonce is used in both the header and request.app.cspNonce', async () => {
     const res = await server.inject({ method: 'GET', url: '/ok' })
 

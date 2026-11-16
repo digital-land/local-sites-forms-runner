@@ -1,6 +1,6 @@
 import { map as formsMap } from '@defra/forms-engine-plugin/shared.js'
 
-import { configureMapLibreWorker } from './maplibre-worker-url.js'
+import { configureMapLibreWorker, WORKER_URL } from './maplibre-worker-url.js'
 
 import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
 
@@ -8,6 +8,7 @@ import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
 const MAP_CONFIG = {
   assetPath: '/assets',
   apiPath: '/api',
+  workerPath: WORKER_URL,
   data: {
     VTS_OUTDOOR_URL: '/api/maps/vts/OS_VTS_3857_Outdoor.json',
     VTS_DARK_URL: '/api/maps/vts/OS_VTS_3857_Dark.json',

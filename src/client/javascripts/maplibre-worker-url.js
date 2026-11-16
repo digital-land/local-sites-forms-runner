@@ -3,10 +3,8 @@
 // webpack code-splits it into a dynamically-loaded chunk, so auto-detection
 // silently yields an empty worker URL and `new Worker('')` fails. Point it at
 // the worker file explicitly instead; copied to this fixed path by webpack.config.js.
-// (@defra/interactive-map's own `workerUrl` provider option predates this
-// MapLibre v6 API change and calls the removed `mapFramework.workerUrl = ...`
-// setter, so it can't be used here — see providers/maplibre/src/index.js.)
-const WORKER_URL = '/public/javascripts/maplibre-gl-worker.mjs'
+// Map config must pass `workerPath: WORKER_URL`, or the provider overrides the URL
+export const WORKER_URL = '/public/javascripts/maplibre-gl-worker.mjs'
 
 let configured
 

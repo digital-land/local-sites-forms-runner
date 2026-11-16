@@ -28,6 +28,17 @@ const defraFormsPath = path.dirname(
 
 const maplibreGlPath = path.dirname(require.resolve('maplibre-gl/package.json'))
 
+// The engine's client scripts, and the app's stand-in for its `map.js`
+// (see src/client/javascripts/map-defaults.js)
+const defraFormsClientPath = path.join(
+  defraFormsPath,
+  '.server/client/javascripts'
+)
+const mapDefaultsPath = path.join(
+  dirname,
+  'src/client/javascripts/map-defaults.js'
+)
+
 const ruleTypeAssetResource = 'asset/resource'
 
 /**
@@ -77,7 +88,11 @@ export default {
   },
   resolve: {
     alias: {
-      '/public/assets': path.join(govukFrontendPath, 'dist/govuk/assets')
+      '/public/assets': path.join(govukFrontendPath, 'dist/govuk/assets'),
+
+      // @defra/interactive-map's for the Esri and OpenLayers providers.
+      '@arcgis/core': false,
+      ol: false
     }
   },
   module: {
@@ -204,6 +219,26 @@ export default {
   },
   plugins: [
     new WebpackAssetsManifest(),
+
+    // Route the engine's own `./map.js` imports (from its location and
+    // geospatial maps) through map-defaults.js, so the app can set their
+    // initial centre and bounds.
+    {
+      /** @param {Compiler} compiler */
+      apply(compiler) {
+        new compiler.webpack.NormalModuleReplacementPlugin(
+          /^\.\/map\.js$/,
+          // resource.context is the importing module's directory, which
+          // webpack already gives as an absolute, normalised path
+          (resource) => {
+            if (resource.context === defraFormsClientPath) {
+              resource.request = mapDefaultsPath
+            }
+          }
+        ).apply(compiler)
+      }
+    },
+
     new CopyPlugin({
       patterns: [
         {
@@ -261,5 +296,5 @@ export default {
 }
 
 /**
- * @import { Configuration } from 'webpack'
+ * @import { Compiler, Configuration } from 'webpack'
  */

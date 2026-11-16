@@ -25,7 +25,7 @@ export default {
   ],
   coverageDirectory: '<rootDir>/coverage',
   transform: {
-    '^.+\\.[jt]s$': 'babel-jest'
+    '^.+\\.m?[jt]s$': 'babel-jest'
   },
   transformIgnorePatterns: [
     `node_modules/(?!${[
@@ -33,6 +33,8 @@ export default {
       '@defra/forms-engine-plugin',
       '@defra/forms-model',
       '@exodus/bytes', // ESM only, required by encoding-sniffer
+      '@joi/date', // ESM only (.mjs), required by @defra/forms-model 4.x
+      'geodesy', // ESM only, required by @defra/forms-engine-plugin 5.x
       'encoding-sniffer', // ESM only from 1.x, required by cheerio
       'nanoid',
       'slug',

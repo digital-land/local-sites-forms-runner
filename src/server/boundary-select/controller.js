@@ -5,8 +5,8 @@ import { QuestionPageController } from '@defra/forms-engine-plugin/controllers/i
  * Standard radios page, but the submit button reads "Find address".
  */
 export class BoundarySelectController extends QuestionPageController {
-  getViewModel(request, context) {
-    const viewModel = super.getViewModel(request, context)
+  getViewModel(request, context, translator) {
+    const viewModel = super.getViewModel(request, context, translator)
     viewModel.submitButtonText = 'Find address'
     return viewModel
   }

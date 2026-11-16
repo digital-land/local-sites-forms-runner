@@ -166,7 +166,7 @@
             "required": false
           },
           "schema": {},
-          "id": "3dd75499-c881-41e4-b211-f7865f5fc69d"
+          "id": "250e7634-21a6-4957-a1ff-0654c6fbdc87"
         },
         {
           "type": "TextField",
@@ -187,7 +187,7 @@
           "schema": {
             "regex": "^\\+?[\\s()-]{0,4}\\d(?:[\\s()-]{0,4}\\d){9,14}[\\s()-]{0,4}$"
           },
-          "id": "3dd76499-c881-44e4-b211-f1865f5fc69d"
+          "id": "9bcc8bcc-fb06-4ad3-bfd4-f2b6925467e8"
         },
         {
           "type": "EmailAddressField",
@@ -204,7 +204,7 @@
             }
           },
           "schema": {},
-          "id": "3dd77499-c881-44e4-b211-f7865f5fa61d"
+          "id": "3117d161-f2f0-4b01-a69f-b24cdd1a9f44"
         }
       ],
       "condition": "6696addd-8827-4a71-9241-69679c7bf888",
@@ -1248,7 +1248,7 @@
           "value": "Community group"
         },
         {
-          "id": "3fd4a42f-dd9c-4507-b773-ede566448022",
+          "id": "fd446bbc-b1b4-43de-966f-2983b451023d",
           "text": "Developer",
           "value": "Developer"
         },
@@ -1258,7 +1258,7 @@
           "value": "Land agent"
         },
         {
-          "id": "a0579775-d87d-4da5-9e17-3ce001c0e168",
+          "id": "22bd16f2-414c-4adc-8621-4fe5d9330844",
           "text": "Land owner",
           "value": "Land owner"
         },
@@ -1268,7 +1268,7 @@
           "value": "Local resident"
         },
         {
-          "id": "84193154-ead8-4be9-aed2-0309ce1a3361",
+          "id": "64725e47-eee9-451d-bc95-34a80d6cb0de",
           "text": "Property owner",
           "value": "Property owner"
         },
