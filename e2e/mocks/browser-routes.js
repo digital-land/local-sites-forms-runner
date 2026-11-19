@@ -20,7 +20,8 @@ export async function mockMapRequests(page) {
   await page.route(
     (url) => url.pathname === '/api/map-proxy',
     (route) => {
-      const osUrl = new URL(route.request().url()).searchParams.get('url') ?? ''
+      const osUrl =
+        new URL(route.request().url()).searchParams.get('path') ?? ''
 
       if (osUrl.endsWith('/maps/vector/v1/vts')) {
         return route.fulfill({
