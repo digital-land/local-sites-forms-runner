@@ -47,7 +47,6 @@ in the `schema_migrations` table.
 - Never edit a file once it has been applied in any environment. Add a new
   file instead.
 
-
 ## Running E2E tests
 
 To run E2E tests, ensure the database is up and running, you can do this with docker `docker compose up -d mongodb`, then once you trigger the tests, Playwright will use that container.

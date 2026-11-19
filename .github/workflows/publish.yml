@@ -105,3 +105,10 @@ jobs:
     with:
       environment: development
       image-uri: ${{ needs.build-and-push-dev.outputs.image-uri }}
+
+  e2e-dev:
+    needs: [deploy-dev]
+    uses: ./.github/workflows/e2e-remote.yml
+    with:
+      environment: development
+    secrets: inherit

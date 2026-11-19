@@ -8,11 +8,18 @@ import {
 } from './test-support/cfs-steps.js'
 import { findSubmission } from './test-support/database.js'
 import { getSentEmails, uniqueEmail } from './test-support/emails.js'
+import { LOCAL_ONLY, isRemote } from './test-support/target.js'
 
 const BASE = '/call-for-sites'
 const continueButton = (page) => page.getByRole('button', { name: 'Continue' })
 
 test('select site boundary using the map', { tag: '@smoke' }, async ({ page }) => {
+  // The real Planning Data finds no constraints at this boundary, so the
+  // 'Potential site constraints' page is skipped, we need to come back to this
+  // test and update with existing boundaries so that we can run the test
+  // successfully both locally and on Dev environment
+  test.skip(isRemote, LOCAL_ONLY)
+
   await stepsToSiteBoundaryPage(page)
   await howToFindSite(page)
   await drawSiteBoundary(page)
@@ -27,6 +34,10 @@ test('select site boundary using the map', { tag: '@smoke' }, async ({ page }) =
 })
 
 test('select site boundary using a postcode', { tag: '@smoke' }, async ({ page }) => {
+  // Uses fake addresses from the mock OS Places fixtures so we skip it
+  // on Dev environment
+  test.skip(isRemote, LOCAL_ONLY)
+
   await stepsToSiteBoundaryPage(page)
   await howToFindSite(page, 'Enter a postcode')
   await findAddressByPostcode(page)
@@ -54,6 +65,11 @@ test(
   'select site boundary using the map and submit',
   { tag: '@smoke' },
   async ({ page, request }) => {
+    // Uses the fake SSSI constraint, the Notify mock and the test database,
+    // and would create a real submission on a deployed site so we skip it
+    // on Dev environment
+    test.skip(isRemote, LOCAL_ONLY)
+
     // Own email address, so this test only sees its own emails
     const emailAddress = uniqueEmail()
 

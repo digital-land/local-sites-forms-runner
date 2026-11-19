@@ -1,6 +1,9 @@
 import { loadFixture } from './fixtures.js'
 
-const LOCAL_HOSTS = ['localhost', '127.0.0.1']
+import { BASE_URL } from '../test-support/target.js'
+
+// Allow localhost or deployed environment (Dev)
+const ALLOWED_HOSTS = ['localhost', '127.0.0.1', new URL(BASE_URL).hostname]
 
 /**
  * Mock map requests to Ordnance Survey for E2E tests.
@@ -52,14 +55,14 @@ export async function mockMapRequests(page) {
 }
 
 /**
- * Prevent the browser from making requests to anything except our local server.
+ * Prevent the browser from making requests to anything except our own site.
  * Any blocked URLs are added to `blockedUrls` so the test can fail if needed.
  * @param {Page} page
  * @param {string[]} blockedUrls
  */
 export async function blockExternalRequests(page, blockedUrls) {
   await page.route(
-    (url) => !LOCAL_HOSTS.includes(url.hostname),
+    (url) => !ALLOWED_HOSTS.includes(url.hostname),
     (route) => {
       blockedUrls.push(route.request().url())
       return route.abort()
