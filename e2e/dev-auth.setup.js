@@ -13,6 +13,10 @@ setup('log in to the Dev site', async ({ page }) => {
   }
 
   await page.goto('/dev-auth/login')
+
+  // Check we were not sent to another page first (e.g. a wrong base URL
+  // or a firewall page), so the error shows where we actually landed
+  await expect(page).toHaveURL(/\/dev-auth\/login/)
   await expect(
     page.getByRole('heading', { name: 'Development environment' })
   ).toBeVisible()
