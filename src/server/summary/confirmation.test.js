@@ -88,6 +88,30 @@ describe('Application sent confirmation page', () => {
     expect(status.payload).toContain('data-print-page')
   })
 
+  test('service error is shown when when progress cannnot be saved to the database', async () => {
+    const agent = makeAgent(server)
+    await walkToChoice(agent)
+    await submit(agent, '/how-do-you-want-to-select-your-site-boundary', {
+      boundarySelect: 'Find on a map',
+      action: 'save-and-exit'
+    })
+
+    createSaveAndExitRecord.mockRejectedValueOnce(new Error('DB down'))
+
+    const res = await submit(agent, '/save-and-exit', {
+      email: 'john@example.com',
+      confirmEmail: 'john@example.com',
+      securityQuestion: 'memorable-place',
+      securityAnswer: 'Paris'
+    })
+
+    expect(res.statusCode).toBe(500)
+    expect(res.payload).toContain('Sorry, there is a problem with the service')
+    expect(res.payload).toContain('We cannot save your progress.')
+    expect(res.payload).not.toContain('Your progress has been saved')
+    expect(sendNotifyEmail).not.toHaveBeenCalled()
+  })
+
   test('the application reference is tied to the magic link end to end', async () => {
     // 1. Start a journey and save-and-exit part-way through
     const agent = makeAgent(server)
