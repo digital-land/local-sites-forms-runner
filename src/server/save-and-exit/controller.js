@@ -131,6 +131,11 @@ export const saveAndExitSubmitController = {
       })
     } catch (error) {
       request.logger.error(error, 'Failed to create save_and_exit record')
+      return h
+        .view('save-progress/error', {
+          pageTitle: 'Sorry, there is a problem with the service'
+        })
+        .code(500)
     }
 
     const baseUrl = getRequestBaseUrl(request)

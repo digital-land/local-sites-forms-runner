@@ -117,19 +117,21 @@ export const saveProgressSubmitController = {
       request.logger.error(
         'Unable to save usersAnswers: $$__referenceNumber not found in stashed state'
       )
-    } else {
-      try {
-        await saveUserAnswers(
-          referenceNumber,
-          usersAnswers,
-          request.app.tenant.lpa.name
-        )
-        request.logger.info(
-          `Saved usersAnswers to MongoDB document _id=${referenceNumber}`
-        )
-      } catch (error) {
-        request.logger.error(error, 'Failed to save usersAnswers to MongoDB')
-      }
+      return showDbServiceError(h)
+    }
+
+    try {
+      await saveUserAnswers(
+        referenceNumber,
+        usersAnswers,
+        request.app.tenant.lpa.name
+      )
+      request.logger.info(
+        `Saved usersAnswers with document _id=${referenceNumber}`
+      )
+    } catch (error) {
+      request.logger.error(error, 'Failed to save usersAnswers to database')
+      return showDbServiceError(h)
     }
 
     request.yar.clear('saveProgress')
@@ -140,6 +142,14 @@ export const saveProgressSubmitController = {
       expiryDays
     })
   }
+}
+
+function showDbServiceError(h) {
+  return h
+    .view('save-progress/error', {
+      pageTitle: 'Sorry, there is a problem with the service'
+    })
+    .code(500)
 }
 
 /**
