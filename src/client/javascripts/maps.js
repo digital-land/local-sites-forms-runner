@@ -4,6 +4,7 @@ import { configureMapLibreWorker, WORKER_URL } from './maplibre-worker-url.js'
 
 import { readLpaBounds, toMaxBounds } from './lpa-bounds.js'
 import { eastingNorthingToLatLong, setMapDefaults } from './map-defaults.js'
+import { initSiteArea } from './site-area.js'
 
 let hasAddressCentre = false
 
@@ -69,6 +70,15 @@ if (hasMap) {
   configureMapLibreWorker().catch((error) => {
     console.error('Failed to configure the MapLibre worker URL', error)
   })
+}
+
+// Show the site size on /find-the-new-site.
+const siteAreaOutput = document.getElementById('site-area')
+const siteBoundaryInput = document.querySelector(
+  '.app-geospatial-field textarea'
+)
+if (siteAreaOutput && siteBoundaryInput instanceof HTMLTextAreaElement) {
+  initSiteArea(siteBoundaryInput, siteAreaOutput)
 }
 
 initMaps(mapsConfig)

@@ -55,6 +55,12 @@
       <div class="govuk-grid-column-two-thirds">
         <div id="site-boundary-list-slot"></div>
 
+        <div aria-live="polite">
+          <p id="site-area" class="govuk-body" hidden>
+            Site size: <strong data-site-area-value></strong>
+          </p>
+        </div>
+
         <div class="govuk-button-group">
           {{ govukButton({
             text: submitButtonText or "Continue",

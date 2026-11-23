@@ -51,6 +51,7 @@
     "@hapi/inert": "^7.1.0",
     "@hapi/vision": "^7.0.3",
     "@hapi/yar": "^11.0.3",
+    "@turf/area": "^7.4.0",
     "argon2": "^0.44.0",
     "aws-embedded-metrics": "^4.2.1",
     "convict": "^6.2.5",
