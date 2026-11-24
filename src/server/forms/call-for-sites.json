@@ -524,14 +524,23 @@
     },
     {
       "path": "/no-constraints",
-      "title": "Our records show there are no constraints on your site",
+      "title": "We do not have any information about constraints on the site",
       "section": "e4b2c323-a133-4649-b5f0-ae3ab3e7b970",
       "controller": "NoConstraintsController",
       "components": [
         {
+          "type": "Html",
+          "name": "noConstraintsHint",
+          "title": "Supporting text",
+          "content": "<p class=\"govuk-hint\">We identify potential constraints by checking your site with the <a href=\"https://www.planning.data.gov.uk\" class=\"govuk-link\" target=\"_blank\" rel=\"noopener noreferrer\">Planning Data Platform (link opens in a new tab)</a>.</p>",
+          "options": {},
+          "schema": {},
+          "id": "5315fd9b-1eb9-4cdd-8ae2-737f8e761314"
+        },
+        {
           "type": "YesNoField",
           "name": "noConstraints",
-          "title": "Do you know of any constraints on your site?",
+          "title": "Are you aware of any constraints?",
           "hint": "",
           "options": {
             "required": true,
