@@ -107,7 +107,7 @@ describe('Application sent confirmation page', () => {
 
     expect(res.statusCode).toBe(500)
     expect(res.payload).toContain('Sorry, there is a problem with the service')
-    expect(res.payload).toContain('We cannot save your progress.')
+    expect(res.payload).toContain('Try again later.')
     expect(res.payload).not.toContain('Your progress has been saved')
     expect(sendNotifyEmail).not.toHaveBeenCalled()
   })
