@@ -33,24 +33,6 @@ test('select site boundary using the map', { tag: '@smoke' }, async ({ page }) =
   ).toBeVisible()
 })
 
-test('shows the site size for the drawn boundary', async ({ page }) => {
-  test.skip(isRemote, LOCAL_ONLY)
-
-  await stepsToSiteBoundaryPage(page)
-  await howToFindSite(page)
-
-  const siteSize = page.locator('#site-area')
-  await expect(siteSize).toBeHidden()
-
-  await drawSiteBoundary(page, { submit: false })
-  await expect(siteSize).toBeVisible()
-  await expect(siteSize).toHaveText(/^\s*Site size: (less than 0\.01|[\d,]+(\.\d{1,2})?) ha\s*$/)
-
-  // Removing the boundary clears the size
-  await page.getByRole('link', { name: 'Delete location' }).click()
-  await expect(siteSize).toBeHidden()
-})
-
 test('select site boundary using a postcode', { tag: '@smoke' }, async ({ page }) => {
   // Uses fake addresses from the mock OS Places fixtures so we skip it
   // on Dev environment

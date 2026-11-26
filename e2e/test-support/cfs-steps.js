@@ -113,8 +113,7 @@ export async function drawSiteBoundary(page, boundary = {}) {
   const {
     points = readingSitePoints,
     description = 'Reading site',
-    centreOnReading = true,
-    submit = true
+    centreOnReading = true
   } = boundary
 
   await expect(page.getByText('Select the site boundary')).toBeVisible()
@@ -139,9 +138,7 @@ export async function drawSiteBoundary(page, boundary = {}) {
   await page
     .getByRole('textbox', { name: 'Location 1 description' })
     .fill(description)
-  if (submit) {
-    await next(page)
-  }
+  await next(page)
 }
 
 export async function stepsToSiteBoundaryPage(page, contactDetails = {}) {
