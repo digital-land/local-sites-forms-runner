@@ -1,13 +1,23 @@
 import { createServer } from '~/src/server/index.js'
 import { statusCodes } from '~/src/server/common/constants/status-codes.js'
 import { catchAll } from '~/src/server/common/helpers/errors.js'
+import { resolveTenant } from '~/src/server/common/helpers/tenancy/tenants.js'
+import Boom from '@hapi/boom'
 
 describe('#errors', () => {
   /** @type {Server} */
   let server
+  const lpaEmail = resolveTenant(undefined)?.lpa.email
 
   beforeAll(async () => {
     server = await createServer()
+    server.route({
+      method: 'GET',
+      path: '/admin/forbidden',
+      handler: () => {
+        throw Boom.forbidden()
+      }
+    })
     await server.initialize()
   })
 
@@ -26,7 +36,37 @@ describe('#errors', () => {
         'Page not found — Submit a site for the local plan'
       )
     )
+    expect(result).toEqual(
+      expect.stringContaining(
+        'If you typed the web address, check it is correct.'
+      )
+    )
+    expect(result).toEqual(
+      expect.stringContaining(
+        'If you pasted the web address, check you copied the entire address.'
+      )
+    )
+    expect(result).toEqual(
+      expect.stringContaining(
+        `If the web address is correct, contact <a class="govuk-link" href="mailto:${lpaEmail}">${lpaEmail}</a>.`
+      )
+    )
     expect(statusCode).toBe(statusCodes.notFound)
+  })
+
+  test('Should render the passed message when the status code is not 404', async () => {
+    const { result, statusCode } = await server.inject({
+      method: 'GET',
+      url: '/admin/forbidden'
+    })
+
+    expect(result).toEqual(expect.stringContaining('<p>Forbidden</p>'))
+    expect(result).not.toEqual(
+      expect.stringContaining(
+        'If you typed the web address, check it is correct.'
+      )
+    )
+    expect(statusCode).toBe(statusCodes.forbidden)
   })
 })
 

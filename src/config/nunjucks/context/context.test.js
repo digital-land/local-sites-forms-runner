@@ -1,3 +1,5 @@
+import { resolveTenant } from '~/src/server/common/helpers/tenancy/tenants.js'
+
 const mockReadFileSync = jest.fn()
 const mockLoggerError = jest.fn()
 
@@ -11,6 +13,7 @@ jest.mock('~/src/server/common/helpers/logging/logger.js', () => ({
 
 describe('#context', () => {
   const mockRequest = { path: '/' }
+  const lpaEmail = resolveTenant(undefined)?.lpa.email
   let contextResult
 
   describe('When webpack manifest file read succeeds', () => {
@@ -44,6 +47,7 @@ describe('#context', () => {
         logoFilename: '',
         logoAltText: 'Planhamshire District Council',
         lpaName: 'Planhamshire District Council',
+        lpaEmail,
         brandColourPrimary: '#0c0c0c',
         brandColourSecondary: '',
         brandColourBackground: ''
@@ -90,6 +94,7 @@ describe('#context', () => {
 
 describe('#context cache', () => {
   const mockRequest = { path: '/' }
+  const lpaEmail = resolveTenant(undefined)?.lpa.email
   let contextResult
 
   describe('Webpack manifest file cache', () => {
@@ -131,6 +136,7 @@ describe('#context cache', () => {
         logoFilename: '',
         logoAltText: 'Planhamshire District Council',
         lpaName: 'Planhamshire District Council',
+        lpaEmail,
         brandColourPrimary: '#0c0c0c',
         brandColourSecondary: '',
         brandColourBackground: ''
