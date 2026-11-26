@@ -40,6 +40,7 @@ export function context(request) {
     logoFilename: tenant.logoFilename,
     logoAltText: tenant.logoAltText,
     lpaName: tenant.lpa.name,
+    lpaEmail: tenant.lpa.email,
     brandColourPrimary: tenant.brandColourPrimary,
     brandColourSecondary: tenant.brandColourSecondary,
     brandColourBackground: tenant.brandColourBackground,

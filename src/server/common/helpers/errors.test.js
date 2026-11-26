@@ -1,11 +1,13 @@
 import { createServer } from '~/src/server/index.js'
 import { statusCodes } from '~/src/server/common/constants/status-codes.js'
 import { catchAll } from '~/src/server/common/helpers/errors.js'
+import { resolveTenant } from '~/src/server/common/helpers/tenancy/tenants.js'
 import Boom from '@hapi/boom'
 
 describe('#errors', () => {
   /** @type {Server} */
   let server
+  const lpaEmail = resolveTenant(undefined)?.lpa.email
 
   beforeAll(async () => {
     server = await createServer()
@@ -45,7 +47,9 @@ describe('#errors', () => {
       )
     )
     expect(result).toEqual(
-      expect.stringContaining('If the web address is correct, contact.')
+      expect.stringContaining(
+        `If the web address is correct, contact <a class="govuk-link" href="mailto:${lpaEmail}">${lpaEmail}</a>.`
+      )
     )
     expect(statusCode).toBe(statusCodes.notFound)
   })
