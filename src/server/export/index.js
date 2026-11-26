@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 
 import { config } from '~/src/config/config.js'
 import { getUserAnswers } from '~/src/server/common/helpers/mongo-client.js'
+import { siteAreaHectares } from '~/src/server/common/helpers/site-area.js'
 
 function getSignaturePayload(reference, expires) {
   return `${reference}.${expires}`
@@ -29,51 +30,8 @@ function isValidSignature(reference, expires, signature) {
   return expected.length === actual.length && timingSafeEqual(expected, actual)
 }
 
-/**
- * Build CSV string and return byte length for a given reference id
- * @param {string} reference
- * @returns {Promise<{csv:string,byteLength:number}>}
- */
-export async function buildCsvForReference(reference) {
-  const doc = await getUserAnswers(reference)
-  if (!doc) {
-    return { csv: '', byteLength: 0 }
-  }
-
-  const data = doc.usersAnswers ?? doc
-
-  function flatten(obj, prefix = '', res = {}) {
-    if (obj === null || obj === undefined) {
-      res[prefix] = ''
-      return res
-    }
-
-    if (typeof obj !== 'object' || Array.isArray(obj)) {
-      res[prefix] = Array.isArray(obj) ? JSON.stringify(obj) : String(obj)
-      return res
-    }
-
-    for (const [k, v] of Object.entries(obj)) {
-      const key = prefix ? `${prefix}.${k}` : k
-      flatten(v, key, res)
-    }
-
-    return res
-  }
-
-  const flat = flatten(data)
-  const header = ['Heading', 'Value']
-  const rows = [header.join(',')]
-
-  for (const [pathKey, value] of Object.entries(flat)) {
-    const safeValue = String(value).replace(/"/g, '""')
-    rows.push(`"${pathKey}","${safeValue}"`)
-  }
-
-  const csv = rows.join('\n')
-  const byteLength = Buffer.byteLength(csv, 'utf8')
-  return { csv, byteLength }
-}
+const SITE_BOUNDARY_KEY = 'geoSpatialCoordinates'
+const SITE_AREA_HEADING = 'siteAreaHectares'
 
 /**
  * Flatten nested object into path => value map
@@ -98,6 +56,52 @@ function flatten(obj, prefix = '', res = {}) {
   }
 
   return res
+}
+
+/**
+ * @param {string} heading
+ * @param {unknown} value
+ */
+function csvRow(heading, value) {
+  const safeValue = String(value).replace(/"/g, '""')
+  return `"${heading}","${safeValue}"`
+}
+
+/**
+ * show site area after the site boundary row.
+ * @param {Record<string, any>} data
+ */
+export function buildCsv(data) {
+  const rows = ['Heading,Value']
+
+  for (const [pathKey, value] of Object.entries(flatten(data))) {
+    rows.push(csvRow(pathKey, value))
+
+    if (pathKey === SITE_BOUNDARY_KEY) {
+      const hectares = siteAreaHectares(data[SITE_BOUNDARY_KEY])
+      if (hectares !== null) {
+        rows.push(csvRow(SITE_AREA_HEADING, hectares.toFixed(2)))
+      }
+    }
+  }
+
+  return rows.join('\n')
+}
+
+/**
+ * Build CSV string and return byte length for a given reference id
+ * @param {string} reference
+ * @returns {Promise<{csv:string,byteLength:number}>}
+ */
+export async function buildCsvForReference(reference) {
+  const doc = await getUserAnswers(reference)
+  if (!doc) {
+    return { csv: '', byteLength: 0 }
+  }
+
+  const csv = buildCsv(doc.usersAnswers ?? doc)
+  const byteLength = Buffer.byteLength(csv, 'utf8')
+  return { csv, byteLength }
 }
 
 /**
@@ -127,20 +131,7 @@ export const exportPlugin = {
           return h.response('Not found').code(404)
         }
 
-        const data = doc.usersAnswers ?? doc
-        const flat = flatten(data)
-
-        // Build CSV: header row
-        const header = ['Heading', 'Value']
-        const rows = [header.join(',')]
-
-        for (const [pathKey, value] of Object.entries(flat)) {
-          // escape quotes and commas
-          const safeValue = String(value).replace(/"/g, '""')
-          rows.push(`"${pathKey}","${safeValue}"`)
-        }
-
-        const csv = rows.join('\n')
+        const csv = buildCsv(doc.usersAnswers ?? doc)
 
         const filename = `${referenceId}.csv`
         return h
