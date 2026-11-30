@@ -1,7 +1,7 @@
 import { createServer } from '~/src/server/index.js'
 import { statusCodes } from '~/src/server/common/constants/status-codes.js'
 
-describe('#homeController', () => {
+describe('#home', () => {
   /** @type {Server} */
   let server
 
@@ -14,16 +14,14 @@ describe('#homeController', () => {
     await server.stop({ timeout: 0 })
   })
 
-  test('Should provide expected response', async () => {
-    const { result, statusCode } = await server.inject({
+  test('Should redirect the site root to the first question', async () => {
+    const { headers, statusCode } = await server.inject({
       method: 'GET',
       url: '/'
     })
 
-    expect(result).toEqual(
-      expect.stringContaining('Submit a site for the local plan —')
-    )
-    expect(statusCode).toBe(statusCodes.ok)
+    expect(statusCode).toBe(statusCodes.movedPermanently)
+    expect(headers.location).toBe('/call-for-sites/on-behalf-of-someone-else')
   })
 })
 

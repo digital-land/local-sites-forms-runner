@@ -5,7 +5,7 @@ Checkout the repo and run:
 - `npm install`
 - `npm run dev`
 
-App home page should be running on `http://localhost:3000/`
+App home page should be running on `http://localhost:3000/` which will re-direct you to the first question of the call for sites journey.
 
 Note: Postcode lookup and geospatial maps will only work after setting `ORDNANCE_SURVEY_API_KEY` and `ORDNANCE_SURVEY_API_SECRET`
 
