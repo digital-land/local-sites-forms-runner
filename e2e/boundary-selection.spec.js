@@ -246,7 +246,18 @@ test(
         name: 'Is there existing vehicle access to and from the public highway?'
       })
     ).toBeVisible()
-    await page.getByRole('radio', { name: 'Yes', exact: true }).check()
+    await page.getByRole('radio', { name: 'No', exact: true }).check()
+    await continueButton(page).click()
+
+    // 'Will you provide new vehicle access to the site?' page/step
+    await expect(page).toHaveURL(`${BASE}/provide-new-vehicle-access-to-site`)
+    await expect(
+      page.getByRole('heading', {
+        name: 'Will you provide new vehicle access to the site?'
+      })
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Save and exit' })).toBeVisible()
+    await page.getByRole('radio', { name: 'No', exact: true }).check()
     await continueButton(page).click()
 
     // 'Does the site have any contamination or pollution constraints?' page/step
