@@ -951,6 +951,29 @@
       "id": "a4e63a1f-f207-4bb0-8bb1-a23331811322"
     },
     {
+      "path": "/provide-new-vehicle-access-to-site",
+      "title": "Will you provide new vehicle access to the site?",
+      "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
+      "controller": "ProvideNewVehicleAccessToSiteController",
+      "components": [
+        {
+          "type": "RadiosField",
+          "name": "provideNewVehicleAccess",
+          "title": "Will you provide new vehicle access to the site?",
+          "hint": "",
+          "list": "5bca7699-d546-4dda-a025-9d39cf2e19a3",
+          "options": {
+            "required": true,
+            "customValidationMessage": "Select yes if you will provide new vehicle access to the site"
+          },
+          "schema": {},
+          "id": "3d3671f8-7a84-4e96-af16-ff66b09ee24b"
+        }
+      ],
+      "id": "3bcd14f1-a02d-4f6e-b9c2-38658f17d53f",
+      "condition": "6696addd-8827-4a71-9241-69679c7bf210"
+    },
+    {
       "path": "/explain-vehicle-access-to-public-highway",
       "title": "Explain how you will provide vehicle access to and from the public highway",
       "section": "69351b90-10d0-43fc-aa2f-8a4f489dc985",
@@ -971,7 +994,7 @@
         }
       ],
       "id": "a4e63a1f-f207-4bb0-8bb1-b23331811322",
-      "condition": "6696addd-8827-4a71-9241-69679c7bf210"
+      "condition": "bf31369b-f51c-4ff5-9628-d5d8956466de"
     },
     {
       "path": "/contamination-or-pollution-constraints",
@@ -1395,6 +1418,24 @@
         }
       ],
       "id": "f3cd1316-3d94-463c-92b0-3f6cac3011c1"
+    },
+    {
+      "title": "List for question provideNewVehicleAccess",
+      "name": "pNvAcS",
+      "type": "string",
+      "items": [
+        {
+          "id": "e4b4b673-04e0-480f-b741-e8ae5a60ec96",
+          "text": "Yes",
+          "value": "Yes"
+        },
+        {
+          "id": "a437a6a2-b158-4c9b-a8b8-2ee85c5d2946",
+          "text": "No",
+          "value": "No"
+        }
+      ],
+      "id": "5bca7699-d546-4dda-a025-9d39cf2e19a3"
     },
     {
       "title": "List for question currentSiteUsage",
@@ -2010,6 +2051,27 @@
       ],
       "displayName": "No existing vehicle access",
       "id": "6696addd-8827-4a71-9241-69679c7bf210"
+    },
+    {
+      "items": [
+        {
+          "id": "0ffd50fc-ae2f-45cb-9858-76075224a35b",
+          "componentId": "5315fd9b-1eb9-4cad-8ae2-737f4a761313",
+          "operator": "is",
+          "value": "No",
+          "type": "StringValue"
+        },
+        {
+          "id": "2b64f72c-2446-488c-b611-4d78b0650043",
+          "componentId": "3d3671f8-7a84-4e96-af16-ff66b09ee24b",
+          "operator": "is",
+          "value": "Yes",
+          "type": "StringValue"
+        }
+      ],
+      "coordinator": "and",
+      "displayName": "No existing vehicle access but will provide new access",
+      "id": "bf31369b-f51c-4ff5-9628-d5d8956466de"
     },
     {
       "items": [
