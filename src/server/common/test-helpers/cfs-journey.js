@@ -194,7 +194,13 @@ export async function walkUsageToSummary(agent) {
     anySiteAccessIssues: 'false'
   })
   await submit(agent, '/existing-vehicle-access-to-site', {
-    existingVehicleAccess: 'Yes'
+    existingVehicleAccess: 'No'
+  })
+  await submit(agent, '/provide-new-vehicle-access-to-site', {
+    provideNewVehicleAccess: 'Yes'
+  })
+  await submit(agent, '/explain-vehicle-access-to-public-highway', {
+    provideVehicleAccessExplanation: 'A new driveway onto the main road'
   })
   await submit(agent, '/contamination-or-pollution-constraints', {
     contaminationOrPollutionConstraints: 'false'

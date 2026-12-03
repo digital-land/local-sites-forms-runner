@@ -32,6 +32,7 @@ import { SiteCurrentlyUsedForController } from '~/src/server/site-currently-used
 import { SiteMultipleOwnersController } from '~/src/server/site-multiple-owners/controller.js'
 import { AnySiteAccessIssuesController } from '~/src/server/any-site-access-issues/controller.js'
 import { ExistingVehicleAccessToSiteController } from '~/src/server/existing-vehicle-access-to-site/controller.js'
+import { ProvideNewVehicleAccessToSiteController } from '~/src/server/provide-new-vehicle-access-to-site/controller.js'
 import { ContaminationOrPollutionConstraintsController } from '~/src/server/contamination-or-pollution-constraints/controller.js'
 import { HasTheSiteBeenMarketedController } from '~/src/server/has-the-site-been-marketed/controller.js'
 import { ExplainConstraintsController } from '~/src/server/explain-constraints/controller.js'
@@ -126,6 +127,7 @@ export async function createServer() {
         SiteMultipleOwnersController,
         AnySiteAccessIssuesController,
         ExistingVehicleAccessToSiteController,
+        ProvideNewVehicleAccessToSiteController,
         ContaminationOrPollutionConstraintsController,
         HasTheSiteBeenMarketedController,
         SiteReadyForDevelopmentController,
