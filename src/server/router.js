@@ -3,6 +3,7 @@ import inert from '@hapi/inert'
 import { health } from '~/src/server/health/index.js'
 import { home } from '~/src/server/home/index.js'
 import { privacyNotice } from '~/src/server/privacy-notice/index.js'
+import { cookies } from '~/src/server/cookies/index.js'
 import { resume } from '~/src/server/resume/index.js'
 import { saveAndExit } from '~/src/server/save-and-exit/index.js'
 import { exportPlugin } from '~/src/server/export/index.js'
@@ -29,6 +30,9 @@ export const router = {
 
       // Privacy notice page
       await server.register([privacyNotice])
+
+      // Cookies page
+      await server.register([cookies])
 
       // Save and exit flow
       await server.register([saveAndExit])
