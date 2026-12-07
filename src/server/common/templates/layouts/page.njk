@@ -83,12 +83,6 @@
       text: "Accessibility Statement"
     }
   ] %}
-  {% if adminUrl %}
-    {% set footerItems = footerItems.concat([{
-      href: adminUrl,
-      text: "Admin"
-    }]) %}
-  {% endif %}
   {{ govukFooter({
     rebrand: false,
     meta: {
