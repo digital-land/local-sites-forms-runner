@@ -72,23 +72,13 @@
   {% set footerItems = [
     {
       href: "/privacy-notice",
-      text: "Privacy Policy"
+      text: "Privacy policy"
     },
     {
-      href: "https://www.gov.uk/help/cookies",
-      text: "Cookies Policy"
-    },
-    {
-      href: "https://www.gov.uk/help/accessibility-statement",
-      text: "Accessibility Statement"
+      href: "/cookies",
+      text: "Cookies policy"
     }
   ] %}
-  {% if adminUrl %}
-    {% set footerItems = footerItems.concat([{
-      href: adminUrl,
-      text: "Admin"
-    }]) %}
-  {% endif %}
   {{ govukFooter({
     rebrand: false,
     meta: {

@@ -27,7 +27,8 @@ describe('#privacyNoticeController', () => {
     expect(statusCode).toBe(statusCodes.ok)
   })
 
-  describe('footer admin link', () => {
+  // Skipping this test suit for now since the "Admin" section work is not yet approved
+  describe.skip('footer admin link', () => {
     const originalAdminUrl = config.get('admin.url')
 
     afterEach(() => {
